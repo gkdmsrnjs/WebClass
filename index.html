@@ -3,13 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moonlight Café · 달빛 카페</title>
-<meta http-equiv="refresh" content="0; url=cafe/">
-<link rel="canonical" href="cafe/">
-<script>location.replace('cafe/' + location.search + location.hash);</script>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#2E2A27;color:#F7F3EC;font-family:Helvetica,Arial,'Noto Sans KR',sans-serif}a{color:#F0C275}</style>
+<title>소프트웨어학과 Department of Software</title>
+<meta name="description" content="소프트웨어학과 임시 홈페이지 (수업 실습용)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="software.css">
 </head>
 <body>
-<p><a href="cafe/">Moonlight Café · 달빛 카페로 이동합니다 / Redirecting…</a></p>
+
+<header class="top" id="top">
+  <div class="inner">
+    <a class="logo" href="#top"><span class="mark">&lt;/&gt;</span> Software</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="inner">
+      <p class="eyebrow">Department of Software</p>
+      <h1>코드로 세상을<br>설계하는 사람들</h1>
+      <p class="lead">소프트웨어학과는 탄탄한 컴퓨터 과학 기초 위에서 실제로 동작하는 서비스를 만드는 힘을 기릅니다.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#curriculum">Curriculum</a>
+        <a class="btn ghost" href="#news">News</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="inner">
+      <p class="kicker">About</p>
+      <h2>학과 소개</h2>
+      <p class="body">프로그래밍, 자료구조, 알고리즘 같은 기초부터 인공지능, 웹·모바일, 클라우드까지 소프트웨어 개발 전 과정을 배웁니다. 팀 프로젝트와 산학 연계 과제로 졸업 전에 실제 서비스를 만들어 봅니다.</p>
+      <ul class="stats">
+        <li><strong>4</strong><span>년제 학사 과정</span></li>
+        <li><strong>3</strong><span>개 전공 트랙</span></li>
+        <li><strong>12+</strong><span>개 팀 프로젝트</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section class="section alt" id="curriculum">
+    <div class="inner">
+      <p class="kicker">Curriculum</p>
+      <h2>교육과정</h2>
+      <div class="grid four">
+        <article class="card">
+          <p class="year">1학년</p>
+          <h3>기초 다지기</h3>
+          <p>프로그래밍 기초, 컴퓨터 개론, 이산수학</p>
+        </article>
+        <article class="card">
+          <p class="year">2학년</p>
+          <h3>핵심 이론</h3>
+          <p>자료구조, 객체지향 프로그래밍, 운영체제, 데이터베이스</p>
+        </article>
+        <article class="card">
+          <p class="year">3학년</p>
+          <h3>전공 심화</h3>
+          <p>알고리즘, 소프트웨어공학, 웹 프로그래밍, 인공지능 기초</p>
+        </article>
+        <article class="card">
+          <p class="year">4학년</p>
+          <h3>실전 프로젝트</h3>
+          <p>캡스톤 디자인, 산학 프로젝트, 클라우드 서비스 개발</p>
+        </article>
+      </div>
+      <h3 class="sub">전공 트랙</h3>
+      <div class="tracks">
+        <span class="tag">AI &amp; Data</span>
+        <span class="tag">Web &amp; Mobile</span>
+        <span class="tag">Cloud &amp; Systems</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section class="section" id="faculty">
+    <div class="inner">
+      <p class="kicker">Faculty</p>
+      <h2>교수진</h2>
+      <div class="grid three">
+        <article class="person">
+          <div class="avatar" aria-hidden="true">A</div>
+          <h3>교수 A</h3>
+          <p class="role">인공지능, 머신러닝</p>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true">B</div>
+          <h3>교수 B</h3>
+          <p class="role">웹 서비스, 소프트웨어공학</p>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true">C</div>
+          <h3>교수 C</h3>
+          <p class="role">운영체제, 클라우드</p>
+        </article>
+      </div>
+      <p class="note">교수진 정보는 예시입니다.</p>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section alt" id="news">
+    <div class="inner">
+      <p class="kicker">News</p>
+      <h2>공지사항</h2>
+      <ul class="news">
+        <li><time datetime="2026-11-26">2026.11.26</time><a href="#news">학과 홈페이지를 임시로 오픈했습니다</a></li>
+        <li><time datetime="2026-11-20">2026.11.20</time><a href="#news">2026학년도 2학기 캡스톤 디자인 발표회 안내</a></li>
+        <li><time datetime="2026-11-12">2026.11.12</time><a href="#news">겨울방학 프로그래밍 집중 캠프 참가자 모집</a></li>
+        <li><time datetime="2026-11-03">2026.11.03</time><a href="#news">산학 협력 인턴십 설명회 일정</a></li>
+      </ul>
+      <p class="note">공지 내용은 예시입니다.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="inner">
+      <p class="kicker">Contact</p>
+      <h2>학과 사무실</h2>
+      <dl class="contact">
+        <div><dt>위치</dt><dd>공학관 3층 (예시)</dd></div>
+        <div><dt>전화</dt><dd>000-000-0000 (예시)</dd></div>
+        <div><dt>이메일</dt><dd>software@example.com (예시)</dd></div>
+        <div><dt>운영 시간</dt><dd>평일 09:00 – 17:00</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <p class="logo"><span class="mark">&lt;/&gt;</span> Software</p>
+    <p>소프트웨어학과 임시 홈페이지입니다. 수업 실습용으로 만든 페이지이며 내용은 예시입니다.</p>
+    <p class="links"><a href="cafe/">Moonlight Café</a><a href="portfolio.html">Portfolio</a></p>
+  </div>
+</footer>
+
+<script>
+  // 모바일 메뉴 열기/닫기
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('nav');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? 'Close' : 'Menu';
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', false);
+      toggle.textContent = 'Menu';
+    }
+  });
+</script>
 </body>
 </html>
