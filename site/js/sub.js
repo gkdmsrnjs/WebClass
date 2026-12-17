@@ -4,6 +4,35 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 영문 페이지(en/)면 영어 문구. 지역 값('서울' 등)은 데이터 키라 그대로 두고 화면에 보일 때만 영어로
+  const EN = document.documentElement.lang === 'en';
+  const RG = { 서울: 'Seoul', 인천: 'Incheon', 경기: 'Gyeonggi', 강원: 'Gangwon', 충북: 'Chungbuk', 충남: 'Chungnam', 대전: 'Daejeon', 세종: 'Sejong', 전북: 'Jeonbuk', 전남: 'Jeonnam', 광주: 'Gwangju', 경북: 'Gyeongbuk', 경남: 'Gyeongnam', 대구: 'Daegu', 울산: 'Ulsan', 부산: 'Busan', 제주: 'Jeju', 전체: 'All' };
+  const rn = r => EN ? (RG[r] || r) : r;
+  const TX = {
+    '기술 공법': 'Technology', '기술공법': 'Technology', '이벤트': 'Event', '특허, 인증': 'Patents', '시공 전후': 'Before and after',
+    '협력 기업': 'Partners', '고객 지원': 'Support', '회사 소개': 'Company', '메인': 'Home',
+    '지붕방수': 'Roof waterproofing', '외벽보수/방수': 'Exterior wall repair and waterproofing', '바닥재 (바닥 포장)': 'Floor paving',
+    '에어레카 AI 외벽 진단': 'AIREKA AI exterior wall diagnosis', '에어레카 PROJECT 50 무료 AI 진단 신청': 'AIREKA PROJECT 50, apply for a free AI diagnosis',
+    '특허 및 인증 21건': '21 patents and certificates', '시공 전후 비교 체험': 'Before and after comparison', '시공 전후 비교': 'Before and after comparison',
+    '협약사 모집, 협약 문의': 'Partner recruitment, partnership inquiry', '협약사 리스트 92곳': 'Partner list, 92 partners',
+    '시공 상담, 견적 (1599-7041)': 'Consultation and quote (1599-7041)', '회사 소개, CEO 인사말, 비전': "Company, CEO's message, vision",
+    '연혁': 'History', 'ESG 경영, 사랑의 파란우산': 'ESG management, Blue Umbrella of Love', '오시는 길, 본사, 제2공장': 'Location, head office, Plant 2',
+    '루프가드, 월터가드, 펜터가드, 로드가드, 폴리우레아 공법': 'Roof Guard, Wallter Guard, Penter Guard, Road Guard, Polyurea',
+    '시공 영상 (옥상남TV) 유튜브': 'Videos (Oksangnam TV) on YouTube', '자주 묻는 질문 (FAQ)': 'FAQ',
+    '자료 다운로드, 루프가드 시방서 (PDF)': 'Downloads, Roof Guard specification (PDF)',
+    'CEO 인사말': "CEO's message", '비전': 'Vision', '루프가드 지붕방수': 'Roof Guard roof waterproofing',
+    '월터가드 외벽보수/방수': 'Wallter Guard exterior wall repair and waterproofing', '펜터가드 지하주차장 바닥': 'Penter Guard underground parking floors',
+    '로드가드 미끄럼방지 포장': 'Road Guard anti-slip paving', '폴리우레아 친환경 방수재': 'Polyurea eco-friendly waterproofing',
+    '특허 및 인증': 'Patents and certificates', '협약 문의': 'Partnership inquiry', '무료 AI 진단 (PROJECT 50)': 'Free AI diagnosis (PROJECT 50)',
+    '외벽': 'Exterior wall', '바닥재': 'Floor', '바닥': 'Floor', '에어레카': 'AIREKA', '프로젝트 50': 'PROJECT 50', '특허': 'Patent', '협약사': 'Partners', 'ESG': 'ESG'
+  };
+  const tx = t => EN ? (TX[t] || t) : t;
+  const NO_HIT = EN ? '<li class="is-empty">No results. Call us at 1599-7041.</li>' : '<li class="is-empty">검색 결과가 없습니다. 전화 상담 1599-7041로 문의해 주세요.</li>';
+  const NEED = EN ? 'Please fill in the fields marked * and agree to the collection of personal information.' : '* 표시 항목과 개인정보 수집 동의를 확인해 주세요.';
+  const DONE = label => EN
+    ? `[${label}] This is a sample confirmation screen. In actual operation, our team would review your request and contact you. (This is a demo, so nothing you enter is sent or stored.)`
+    : `[${label}] 접수 화면 예시입니다. 실제 운영 시 담당자가 확인 후 연락드립니다. (시연용 화면이라 입력 내용은 전송되거나 저장되지 않습니다)`;
+  const BASE = (document.querySelector('script[src*="sub.js"]') || {}).src?.replace(/js\/sub\.js.*$/, '') || '';   // en/ 안에서도 이미지 경로가 맞게
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tabsBar = $('.subtabs');
   const offset = () => 62;   // 상단 메뉴 높이(세로 메뉴는 본문 옆이라 빼지 않음)
@@ -151,7 +180,7 @@
 
   /* ---------- 숫자 롤링 (메인과 같은 슬롯머신 효과) ---------- */
   $$('[data-roll]').forEach(el => {
-    const val = el.dataset.roll, unit = el.dataset.unit || '';
+    const val = el.dataset.roll, unit = EN ? '' : (el.dataset.unit || '');   // 영문은 숫자만
     const digits = [...val];
     el.innerHTML = `<span class="sr-only">${val}${unit}</span>` +
       digits.map((d, i) => `<span class="roll" aria-hidden="true"><span class="roll__size">${d}</span><span class="roll__col">${
@@ -274,7 +303,7 @@
       sq.setAttribute('x', -h); sq.setAttribute('y', -h);
       sq.setAttribute('width', h * 2); sq.setAttribute('height', h * 2);
       $('text', g).textContent = n;
-      g.setAttribute('aria-label', `${g.dataset.region} 협약사 ${n}곳`);
+      g.setAttribute('aria-label', EN ? `${rn(g.dataset.region)}, ${n} partners` : `${g.dataset.region} 협약사 ${n}곳`);
       return true;
     });
     // 지도 확대: 고른 지역이 가운데에 꽉 차도록 지역 면은 키우고, 숫자 네모는 크기 그대로 자리만 옮김
@@ -305,12 +334,12 @@
     const mark = (t, q) => { const s = esc(t); return q ? s.split(esc(q)).join(`<mark>${esc(q)}</mark>`) : s; };
     function render() {
       const q = search.value.trim();
-      const list = partners.filter(p => (region === '전체' || p[0] === region) && (!q || (p[1] + ' ' + p[3] + ' ' + p[0]).includes(q)));
+      const list = partners.filter(p => (region === '전체' || p[0] === region) && (!q || (p[1] + ' ' + p[3] + ' ' + p[0] + ' ' + rn(p[0]).toLowerCase()).includes(EN ? q.toLowerCase() : q)));
       const pages = Math.max(1, Math.ceil(list.length / PAGE));
       page = Math.min(page, pages);
       rows.innerHTML = list.slice((page - 1) * PAGE, page * PAGE).map(p =>
-        `<tr data-region="${esc(p[0])}"><td>${esc(p[0])}</td><td>${mark(p[1], q)}</td><td><a href="tel:${esc(p[2].replace(/[^0-9]/g, ''))}">${esc(p[2])}</a></td><td>${mark(p[3], q)}</td></tr>`).join('');
-      count.innerHTML = `${region === '전체' ? '전국' : esc(region)} 협약사 <b>${list.length}</b>곳`;
+        `<tr data-region="${esc(p[0])}"><td>${esc(rn(p[0]))}</td><td>${mark(p[1], q)}</td><td><a href="tel:${esc(p[2].replace(/[^0-9]/g, ''))}">${esc(p[2])}</a></td><td>${mark(p[3], q)}</td></tr>`).join('');
+      count.innerHTML = EN ? `<b>${list.length}</b> partners${region === '전체' ? ' nationwide' : ' in ' + esc(rn(region))}` : `${region === '전체' ? '전국' : esc(region)} 협약사 <b>${list.length}</b>곳`;
       resetBtn.hidden = region === '전체';   // 확대된 지도 위에서 전국으로 돌아가는 버튼
       empty.hidden = list.length > 0;
       // 페이지 번호: 한 페이지로 끝나면 숨김
@@ -318,12 +347,12 @@
       pager.hidden = pages <= 1;
       const BLOCK = 5, first = Math.max(1, Math.min(page - 2, pages - BLOCK + 1));   // 번호 5개, 지금 페이지를 가운데에 두고 따라 움직임(5 → 3 4 5 6 7)
       pager.innerHTML = pages <= 1 ? '' :
-        `<button type="button" class="plist__page plist__page--arrow" data-page="1" aria-label="맨 앞 페이지"${page === 1 ? ' disabled' : ''}>${arrow('M9.5 2.5L6 6l3.5 3.5M5.5 2.5L2 6l3.5 3.5')}</button>` +
-        `<button type="button" class="plist__page plist__page--arrow" data-page="${page - 1}" aria-label="이전 페이지"${page === 1 ? ' disabled' : ''}>${arrow('M7.5 2.5L4 6l3.5 3.5')}</button>` +
+        `<button type="button" class="plist__page plist__page--arrow" data-page="1" aria-label="${EN ? 'First page' : '맨 앞 페이지'}"${page === 1 ? ' disabled' : ''}>${arrow('M9.5 2.5L6 6l3.5 3.5M5.5 2.5L2 6l3.5 3.5')}</button>` +
+        `<button type="button" class="plist__page plist__page--arrow" data-page="${page - 1}" aria-label="${EN ? 'Previous page' : '이전 페이지'}"${page === 1 ? ' disabled' : ''}>${arrow('M7.5 2.5L4 6l3.5 3.5')}</button>` +
         Array.from({ length: Math.min(BLOCK, pages - first + 1) }, (_, i) => first + i).map(n =>
           `<button type="button" class="plist__page" data-page="${n}"${n === page ? ' aria-current="page"' : ''}>${n}</button>`).join('') +
-        `<button type="button" class="plist__page plist__page--arrow" data-page="${page + 1}" aria-label="다음 페이지"${page === pages ? ' disabled' : ''}>${arrow('M4.5 2.5L8 6l-3.5 3.5')}</button>` +
-        `<button type="button" class="plist__page plist__page--arrow" data-page="${pages}" aria-label="맨 뒤 페이지"${page === pages ? ' disabled' : ''}>${arrow('M2.5 2.5L6 6l-3.5 3.5M6.5 2.5L10 6l-3.5 3.5')}</button>`;
+        `<button type="button" class="plist__page plist__page--arrow" data-page="${page + 1}" aria-label="${EN ? 'Next page' : '다음 페이지'}"${page === pages ? ' disabled' : ''}>${arrow('M4.5 2.5L8 6l-3.5 3.5')}</button>` +
+        `<button type="button" class="plist__page plist__page--arrow" data-page="${pages}" aria-label="${EN ? 'Last page' : '맨 뒤 페이지'}"${page === pages ? ' disabled' : ''}>${arrow('M2.5 2.5L6 6l-3.5 3.5M6.5 2.5L10 6l-3.5 3.5')}</button>`;
       pmap.classList.toggle('is-filtered', region !== '전체');
       [...areas, ...pins].forEach(el => el.classList.toggle('is-on', el.dataset.region === region));
       pins.forEach(g => g.setAttribute('aria-pressed', g.dataset.region === region));
@@ -400,10 +429,11 @@
       { t: '무료 AI 진단 (PROJECT 50)', d: '고객 지원', u: 'support.html?type=project50#form' },
       { t: '자주 묻는 질문 (FAQ)', d: '고객 지원', u: 'support.html#faq' },
       { t: '자료 다운로드, 루프가드 시방서 (PDF)', d: '고객 지원', u: 'support.html#download' },
-      ...partners.map(p => ({ t: p[1], d: `${p[0]} 협약사`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
+      ...partners.map(p => ({ t: p[1], d: EN ? `${rn(p[0])} partner` : `${p[0]} 협약사`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
     ];
+    if (EN) index.forEach(x => { x.t = tx(x.t); x.d = tx(x.d); });
     const KEYS = ['지붕방수', '외벽', '바닥', '에어레카', '연혁', 'ESG', '협약사'];
-    $('#searchKeys').innerHTML = KEYS.map(k => `<button type="button">${k}</button>`).join('');
+    $('#searchKeys').innerHTML = KEYS.map(k => `<button type="button">${tx(k)}</button>`).join('');
     $('#searchKeys').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       sInput.value = b.textContent; render(); sInput.focus();
@@ -415,7 +445,7 @@
       hits = index.filter(x => (x.t + x.d).replace(/\s+/g, '').toLowerCase().includes(q)).slice(0, 30);
       sResults.innerHTML = hits.length
         ? hits.map(x => `<li><a href="${esc(x.u)}"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></a></li>`).join('')
-        : '<li class="is-empty">검색 결과가 없습니다. 전화 상담 1599-7041로 문의해 주세요.</li>';
+        : NO_HIT;
     }
     // 같은 페이지 안의 결과는 창을 닫고 그 자리로 이동
     sResults.addEventListener('click', e => {
@@ -457,7 +487,7 @@
     // 깊이(R)와 부위(G)를 담은 지도 읽기
     let map = null, MW = 0, MH = 0;
     const mapImg = new Image();
-    mapImg.src = 'images/pt_tech_bldg_map.png';
+    mapImg.src = BASE + 'images/pt_tech_bldg_map.png';
     const at = (u, v) => {
       if (!map) return [0, 0];
       const x = Math.min(MW - 1, Math.max(0, Math.round(u * MW))), y = Math.min(MH - 1, Math.max(0, Math.round(v * MH)));
@@ -591,13 +621,13 @@
   if (form) {
     const box = $('#form'), msg = $('#formMsg'), partSelect = $('#partSelect');
     partSelect.addEventListener('change', () => partSelect.classList.toggle('has-value', !!partSelect.value));
-    const SUBMIT = { estimate: '시공 상담 신청하기', project50: '무료 AI 진단 신청하기' };
+    const SUBMIT = EN ? { estimate: 'Request a consultation', project50: 'Apply for a free AI diagnosis' } : { estimate: '시공 상담 신청하기', project50: '무료 AI 진단 신청하기' };
     const syncSubmit = () => { $('#submitLabel').textContent = SUBMIT[form.elements.type.value] || SUBMIT.estimate; };
     form.addEventListener('change', e => { if (e.target.name === 'type') syncSubmit(); });
     const preset = ({ type, part }) => {
       if (type) { const r = form.querySelector(`input[name="type"][value="${type}"]`); if (r) r.checked = true; }
       syncSubmit();
-      if (part) { partSelect.value = part; partSelect.classList.toggle('has-value', !!partSelect.value); }
+      if (part) { partSelect.value = EN ? ({ 지붕: 'Roof', 외벽: 'Exterior Wall', 바닥: 'Floor' }[part] || part) : part; partSelect.classList.toggle('has-value', !!partSelect.value); }
       msg.textContent = ''; msg.className = 'form__msg';
       box.classList.remove('is-flash'); void box.offsetWidth; box.classList.add('is-flash');
     };
@@ -620,9 +650,9 @@
       agree.closest('.check').classList.toggle('is-error', !agree.checked);
       if (!agree.checked) ok = false;
       msg.className = 'form__msg ' + (ok ? 'is-ok' : 'is-error');
-      if (!ok) { msg.textContent = '* 표시 항목과 개인정보 수집 동의를 확인해 주세요.'; return; }
+      if (!ok) { msg.textContent = NEED; return; }
       const label = form.querySelector('input[name="type"]:checked + span').textContent;
-      msg.textContent = `[${label}] 접수 화면 예시입니다. 실제 운영 시 담당자가 확인 후 연락드립니다. (시연용 화면이라 입력 내용은 전송되거나 저장되지 않습니다)`;
+      msg.textContent = DONE(label);
       form.reset(); syncSubmit(); partSelect.classList.remove('has-value');
     });
     form.addEventListener('input', e => {

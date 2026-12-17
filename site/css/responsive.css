@@ -56,10 +56,9 @@
   .nav__extra { padding-top: 14px; }
 
   /* 상담 배지는 조금 작게 */
-  .consult-badge.is-fixed { width: 84px; height: 84px; font-size: 12px; right: 16px; bottom: 16px; }
-  .consult-badge--tv.is-fixed { width: 104px; height: 104px; padding-bottom: 12px; }
-  .consult-badge--tv .badge-worker { width: 70px; margin-left: -35px; bottom: 42px; }
-  .badge-tv__lb { font-size: 12px; }
+  .consult-badge.is-fixed:not(.consult-badge--tv) { width: 84px; height: 84px; font-size: 12px; right: 16px; bottom: 16px; }
+  /* 옥상남TV 배지: 동그라미, 작업자, 글자를 통째로 같은 비율로 줄여 서로 겹치지 않게 */
+  .consult-badge--tv.is-fixed { zoom: .85; }
 }
 
 /* ================= 1024px 이하: 태블릿 ================= */
@@ -205,8 +204,9 @@
   .sub { font-size: 15px; }
 
   .nav__drop--end { display: none; }
-  .consult-badge.is-fixed { width: 72px; height: 72px; font-size: 11px; gap: 2px; right: 12px; bottom: 12px; }
-  .consult-badge.is-fixed svg { width: 12px; height: 12px; }   /* 스토어(준비 중) 아이콘은 숨김 */
+  .consult-badge.is-fixed:not(.consult-badge--tv) { width: 72px; height: 72px; font-size: 11px; gap: 2px; right: 12px; bottom: 12px; }
+  .consult-badge.is-fixed:not(.consult-badge--tv) svg { width: 12px; height: 12px; }
+  .consult-badge--tv.is-fixed { zoom: .7; right: 16px; bottom: 16px; }   /* 스토어(준비 중) 아이콘은 숨김 */
   .nav__icons { gap: 20px; }
 
   .subtabs { padding-top: 36px; }
@@ -402,4 +402,12 @@
   .steps, .steps[style] { grid-template-columns: 1fr; }
   .tv, .tv--grid { grid-template-columns: 1fr; }
   .contact__tel { font-size: 38px; }
+}
+
+/* ================= 영문 페이지: 영어는 글자가 길어 큰 제목과 칩을 조금 더 줄임 ================= */
+html[lang="en"] .tech__name { font-size: min(84px, 5.4vw); letter-spacing: -2.4px; }
+@media (max-width: 1024px) { html[lang="en"] .tech__name { font-size: 48px; } }
+@media (max-width: 768px) {
+  html[lang="en"] .tech__name { font-size: 28px; letter-spacing: -.8px; }
+  html[lang="en"] .certs .chips { flex-wrap: wrap; }
 }
