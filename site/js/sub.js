@@ -89,7 +89,7 @@
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
   }, { threshold: 0.2 });
-  $$('.reveal, .steps, .regions').forEach(el => io.observe(el));
+  $$('.reveal, .steps').forEach(el => io.observe(el));
 
   /* ---------- 숫자 롤링 (메인과 같은 슬롯머신 효과) ---------- */
   $$('[data-roll]').forEach(el => {
@@ -153,20 +153,24 @@
     if (d.open) $$('details', d.parentElement).forEach(o => { if (o !== d) o.open = false; });
   }));
 
-  /* ---------- 협력 기업: 지역 막대 + 전체 목록 ---------- */
+  /* ---------- 협력 기업: 지역 지도 + 목록 ---------- */
   const partners = window.PENTECH_PARTNERS || [];
-  const bars = $('#regionBars');
+  const pmap = $('.pmap');
   const rows = $('#plistRows');
-  if (bars && rows && partners.length) {
+  if (pmap && rows && partners.length) {
     const counts = {};
     partners.forEach(p => { counts[p[0]] = (counts[p[0]] || 0) + 1; });
-    const regionList = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-    const max = counts[regionList[0]];
-    bars.innerHTML = regionList.map(r =>
-      `<button type="button" class="rbar" data-region="${esc(r)}" aria-pressed="false"><span class="rbar__name">${esc(r)}</span><span class="rbar__track"><span class="rbar__fill" style="--w:${(counts[r] / max * 100).toFixed(1)}%"></span></span><span class="rbar__num">${counts[r]}</span></button>`).join('');
-    const chips = $('#plistChips');
-    chips.innerHTML = ['전체', ...regionList].map(r =>
-      `<button type="button" class="chip${r === '전체' ? ' is-active' : ''}" data-region="${esc(r)}">${esc(r)} ${r === '전체' ? partners.length : counts[r]}</button>`).join('');
+    const areas = $$('.pmap__area', pmap);
+    areas.forEach(a => { if (counts[a.dataset.area]) { a.classList.add('has'); a.dataset.region = a.dataset.area; } });
+    // 협약사가 있는 지역만 원을 남기고, 많을수록 크게
+    const pins = $$('.pmap__pin', pmap).filter(g => {
+      const n = counts[g.dataset.region] || 0;
+      if (!n) { g.style.display = 'none'; return false; }
+      $('circle', g).setAttribute('r', (9 + Math.sqrt(n) * 2.6).toFixed(1));
+      $('text', g).textContent = n;
+      g.setAttribute('aria-label', `${g.dataset.region} 협약사 ${n}곳`);
+      return true;
+    });
     const search = $('#plistSearch'), count = $('#plistCount'), empty = $('#plistEmpty'), more = $('#plistMore');
     const PAGE = 20;
     let region = '전체', shown = PAGE;
@@ -175,25 +179,28 @@
       const q = search.value.trim();
       const list = partners.filter(p => (region === '전체' || p[0] === region) && (!q || (p[1] + ' ' + p[3] + ' ' + p[0]).includes(q)));
       rows.innerHTML = list.slice(0, shown).map(p =>
-        `<tr><td>${esc(p[0])}</td><td>${mark(p[1], q)}</td><td><a href="tel:${esc(p[2].replace(/[^0-9]/g, ''))}">${esc(p[2])}</a></td><td>${mark(p[3], q)}</td></tr>`).join('');
-      count.innerHTML = `${region === '전체' ? '전국' : esc(region)} 협약사 <b>${list.length}</b>곳`;
+        `<tr data-region="${esc(p[0])}"><td>${esc(p[0])}</td><td>${mark(p[1], q)}</td><td><a href="tel:${esc(p[2].replace(/[^0-9]/g, ''))}">${esc(p[2])}</a></td><td>${mark(p[3], q)}</td></tr>`).join('');
+      count.innerHTML = `${region === '전체' ? '전국' : esc(region)} 협약사 <b>${list.length}</b>곳` +
+        (region !== '전체' ? '<button type="button" class="plist__reset">전체 보기</button>' : '');
       empty.hidden = list.length > 0;
       more.hidden = list.length <= shown;
-      $$('.chip', chips).forEach(c => c.classList.toggle('is-active', c.dataset.region === region));
-      $$('.rbar', bars).forEach(b => {
-        const on = b.dataset.region === region;
-        b.classList.toggle('is-on', on);
-        b.classList.toggle('is-dim', region !== '전체' && !on);
-        b.setAttribute('aria-pressed', on);
-      });
+      pmap.classList.toggle('is-filtered', region !== '전체');
+      [...areas, ...pins].forEach(el => el.classList.toggle('is-on', el.dataset.region === region));
+      pins.forEach(g => g.setAttribute('aria-pressed', g.dataset.region === region));
     }
-    const pick = r => { region = r; shown = PAGE; render(); };
-    chips.addEventListener('click', e => { const b = e.target.closest('[data-region]'); if (b) pick(b.dataset.region); });
-    bars.addEventListener('click', e => {
-      const b = e.target.closest('[data-region]'); if (!b) return;
-      pick(region === b.dataset.region ? '전체' : b.dataset.region);
-      scrollToEl($('#list'));
+    const pick = r => { region = region === r ? '전체' : r; shown = PAGE; render(); };
+    pmap.addEventListener('click', e => { const el = e.target.closest('[data-region]'); if (el) pick(el.dataset.region); });
+    pmap.addEventListener('keydown', e => {
+      const g = e.target.closest('.pmap__pin');
+      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.region); }
     });
+    count.addEventListener('click', e => { if (e.target.closest('.plist__reset')) { region = '전체'; shown = PAGE; render(); } });
+    // 지도 위 지역이나 목록의 행에 올리면 그 지역을 살짝 강조
+    const hint = r => [...areas, ...pins].forEach(el => el.classList.toggle('is-hint', !!r && el.dataset.region === r));
+    pmap.addEventListener('mouseover', e => { const el = e.target.closest('[data-region]'); hint(el && el.dataset.region); });
+    pmap.addEventListener('mouseleave', () => hint(null));
+    rows.addEventListener('mouseover', e => { const tr = e.target.closest('tr'); hint(tr && tr.dataset.region); });
+    rows.addEventListener('mouseleave', () => hint(null));
     search.addEventListener('input', () => { shown = PAGE; render(); });
     $('button', more).addEventListener('click', () => { shown += 40; render(); });
     const q0 = new URLSearchParams(location.search).get('q');

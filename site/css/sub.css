@@ -248,22 +248,31 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 /* =========================================================
    협력 기업
    ========================================================= */
-.regions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
-.regions__bars { display: flex; flex-direction: column; gap: 4px; }
-.rbar { display: grid; grid-template-columns: 90px 1fr 44px; gap: 16px; align-items: center; padding: 8px 0; text-align: left; }
-.rbar__name { font-size: 15px; transition: color .25s; }
-.rbar__track { height: 10px; background: #eef0f5; position: relative; overflow: hidden; }
-.rbar__fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--navy); transition: width 1.1s var(--ease); opacity: .85; }
-.regions.is-in .rbar__fill { width: var(--w); }
-.rbar__num { font-family: var(--en); font-size: 15px; text-align: right; color: var(--gray); }
-.rbar:hover .rbar__name, .rbar.is-on .rbar__name { color: var(--navy); font-weight: 500; }
-.rbar:hover .rbar__fill, .rbar.is-on .rbar__fill { opacity: 1; }
-.rbar.is-dim .rbar__fill { opacity: .25; }
-
+/* 지도 + 목록: 왼쪽 지도는 스크롤해도 따라오고, 오른쪽에 목록 */
+.plist__grid { display: grid; grid-template-columns: 360px 1fr; gap: 80px; align-items: start; }
+.pmap { position: sticky; top: 146px; }
+.pmap__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pmap__area { fill: #eef0f4; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; transition: fill .3s, opacity .3s; }
+.pmap__area.has { fill: #d6d9e8; cursor: var(--cursor-brush-down); }
+.pmap__area.has:hover, .pmap__area.is-hint { fill: #b9bed8; }
+.pmap__area.is-on { fill: var(--navy); }
+.pmap.is-filtered .pmap__area.has:not(.is-on):not(:hover) { fill: #e3e5ee; }
+.pmap__pin { cursor: var(--cursor-brush-down); outline: none; }
+.pmap__pin circle { fill: var(--navy); stroke: #fff; stroke-width: 2; transition: fill .3s, transform .4s var(--ease); }
+.pmap__pin text { fill: #fff; font-family: var(--en); font-weight: 500; font-size: 12px; text-anchor: middle; pointer-events: none; transition: fill .3s; }
+.pmap__pin:hover circle, .pmap__pin.is-hint circle, .pmap__pin:focus-visible circle { transform: scale(1.12); }
+.pmap__pin:focus-visible circle { stroke: var(--navy); stroke-width: 3; }
+.pmap__pin.is-on circle { fill: #fff; stroke: var(--navy); stroke-width: 2; transform: scale(1.15); }
+.pmap__pin.is-on text { fill: var(--navy); }
+.pmap.is-filtered .pmap__pin:not(.is-on) { opacity: .55; }
+.pmap__facts { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; border-top: 1px solid var(--line); }
+.pmap__facts .fact { padding-top: 20px; }
+.pmap__facts .fact__num { font-size: 40px; }
+.plist__reset { margin-left: 10px; font-size: 14px; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 .plist__tools { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.plist__search { width: 300px; flex: none; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(10,10,10,.3); font: 16px var(--kr); outline: none; background: transparent; }
+.plist__search { width: 260px; flex: none; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(10,10,10,.3); font: 16px var(--kr); outline: none; background: transparent; }
 .plist__search:focus { border-color: var(--navy); }
-.plist__count { margin-top: 36px; font-size: 15px; color: var(--gray); }
+.plist__count { font-size: 15px; color: var(--gray); }
 .plist__count b { font-family: var(--en); font-weight: 500; color: var(--navy); font-size: 18px; }
 .plist .ptable { margin-top: 14px; border-top: 1px solid var(--black); font-size: 15px; }
 .plist .ptable td { padding: 16px 10px; }
