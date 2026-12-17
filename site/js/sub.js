@@ -219,9 +219,10 @@
       // 페이지 번호: 한 페이지로 끝나면 숨김
       const arrow = d => `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`;
       pager.hidden = pages <= 1;
+      const BLOCK = 5, first = Math.floor((page - 1) / BLOCK) * BLOCK + 1;   // 번호는 5개씩 묶어서(1–5, 6–10)
       pager.innerHTML = pages <= 1 ? '' :
         `<button type="button" class="plist__page plist__page--arrow" data-page="${page - 1}" aria-label="이전 페이지"${page === 1 ? ' disabled' : ''}>${arrow('M7.5 2.5L4 6l3.5 3.5')}</button>` +
-        Array.from({ length: pages }, (_, i) => i + 1).map(n =>
+        Array.from({ length: Math.min(BLOCK, pages - first + 1) }, (_, i) => first + i).map(n =>
           `<button type="button" class="plist__page" data-page="${n}"${n === page ? ' aria-current="page"' : ''}>${n}</button>`).join('') +
         `<button type="button" class="plist__page plist__page--arrow" data-page="${page + 1}" aria-label="다음 페이지"${page === pages ? ' disabled' : ''}>${arrow('M4.5 2.5L8 6l-3.5 3.5')}</button>`;
       pmap.classList.toggle('is-filtered', region !== '전체');
