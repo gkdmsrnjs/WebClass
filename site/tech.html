@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>펜테크</title>
+  <meta name="description" content="루프가드 지붕방수, 월터가드 외벽보수, 펜터가드, 로드가드 바닥재, 폴리우레아, 에어레카 AI 진단 공법과 시공 사례">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sub.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="page-tech">
+
+  <!-- ===== 상단 메뉴 (메인과 동일) ===== -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="펜테크 홈">
+        <img src="images/logo.svg" alt="PENTECH" width="22" height="16">
+      </a>
+      <nav class="nav__menu" aria-label="주 메뉴">
+          <div class="nav__item"><a href="about.html">회사 소개</a>
+            <ul class="nav__sub"><li style="--i:0"><a href="about.html#overview">회사 개요</a></li><li style="--i:1"><a href="about.html#ceo">CEO 인사말</a></li><li style="--i:2"><a href="about.html#vision">비전</a></li><li style="--i:3"><a href="about.html#history">연혁</a></li><li style="--i:4"><a href="about.html#esg">ESG 경영</a></li><li style="--i:5"><a href="about.html#location">오시는 길</a></li></ul></div>
+          <div class="nav__item"><a href="tech.html" aria-current="page">기술공법</a>
+            <ul class="nav__sub nav__sub--group"><li style="--i:0" class="nav__grp"><a class="nav__grp-title" href="tech.html#roof">지붕</a><span class="nav__grp-items"><a href="tech.html#roof">루프가드</a><a href="tech.html#polyurea">폴리우레아</a></span></li><li style="--i:1" class="nav__grp"><a class="nav__grp-title" href="tech.html#wall">외벽</a><span class="nav__grp-items"><a href="tech.html#wall">월터가드</a></span></li><li style="--i:2" class="nav__grp"><a class="nav__grp-title" href="tech.html#floor">바닥</a><span class="nav__grp-items"><a href="tech.html#floor">펜터가드</a><a href="tech.html#road">로드가드</a><a href="tech.html#polyurea-floor">폴리우레아</a></span></li><li style="--i:3" class="nav__grp"><a class="nav__grp-title" href="tech.html#airreka">진단</a><span class="nav__grp-items"><a href="tech.html#airreka">에어레카</a></span></li><li style="--i:4" class="nav__extra"><a href="tech.html#tv">시공 영상 (옥상남TV)</a></li></ul></div>
+          <div class="nav__item"><a href="partners.html">협력 기업</a>
+            <ul class="nav__sub"><li style="--i:0"><a href="partners.html#list">협약사 리스트</a></li><li style="--i:1"><a href="partners.html#join">협약 문의</a></li></ul></div>
+          <div class="nav__item"><a href="support.html">고객 지원</a>
+            <ul class="nav__sub"><li style="--i:0"><a href="support.html#consult">시공 상담</a></li><li style="--i:1"><a href="support.html#faq">자주 묻는 질문</a></li><li style="--i:2"><a href="support.html#download">자료 다운로드</a></li></ul></div>
+        </nav>
+        <div class="nav__panel" aria-hidden="true"></div>
+      <div class="nav__icons">
+        <div class="nav__drop">
+          <button type="button" class="nav__icon" aria-label="언어 선택" aria-haspopup="true"><img src="images/language.svg" alt="" width="22" height="22" /></button>
+          <div class="nav__pop nav__pop--lang">
+            <span class="is-current" aria-current="true" lang="ko">KR</span>
+            <a href="en/tech.html" lang="en" hreflang="en" data-lang>EN</a>
+          </div>
+        </div>
+        <div class="nav__drop nav__drop--end">
+          <button type="button" class="nav__icon" aria-label="스토어 (준비 중)" aria-haspopup="true"><img src="images/store.svg" alt="" width="22" height="22" /></button>
+          <div class="nav__pop nav__pop--note">
+            <p class="nav__pop-label">안내</p>
+            <p class="nav__pop-title">준비 중인 서비스입니다</p>
+            <p class="nav__pop-text">펜테크 스토어를 준비하고 있어요.<br />조금만 기다려 주세요.</p>
+          </div>
+        </div>
+        <div class="nav__drop">
+          <button type="button" class="nav__icon" id="searchOpen" aria-label="검색" aria-describedby="searchTip"><img src="images/search.svg" alt="" width="22" height="22" /></button>
+          <div class="nav__pop nav__pop--tip" id="searchTip" role="tooltip">검색</div>
+        </div>
+        <button type="button" class="nav__burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="sublayout sublayout--tech" data-view="">
+    <h1 class="sr-only">기술공법</h1>
+
+    <!-- ===== 건물로 공법 고르기 ===== -->
+    <section class="sec bldg" id="building">
+      <div class="container bldg__in">
+        <div class="bldg__text">
+          <p class="eyebrow bldg__eyebrow">TECHNOLOGY</p>
+          <h2 class="title-56">궁금한 곳을 눌러 보세요<i class="sq-dot" aria-hidden="true"></i></h2>
+          <p class="bldg__desc">지붕, 외벽, 바닥, 드론 중 하나를 누르면 맞는 공법을 바로 보여 드립니다.</p>
+        </div>
+        <div class="bldg__stage reveal">
+          <div class="bv">
+            <img class="bv__img" src="images/pt_tech_bldg.webp" alt="" width="1024" height="1024">
+            <canvas class="bv__gl" width="1024" height="1024" aria-hidden="true"></canvas>
+            <div class="bv__drone" data-part="drone" aria-hidden="true"><div class="bv__bob"><img src="images/pt_tech_drone.webp" alt="" width="360" height="209"><i class="bv__tint"></i><i class="bv__pt" data-pt="drone" style="left:50%;top:50%"></i></div></div>
+            <i class="bv__pt" data-pt="roof" style="left:38%;top:16%"></i>
+            <i class="bv__pt" data-pt="wall" style="left:76%;top:44%"></i>
+            <i class="bv__pt" data-pt="floor" style="left:25%;top:73%"></i>
+          </div>
+          <div class="bldg__marks"><a class="mk mk--l" href="#roof" data-part="roof" data-mk="roof" aria-label="지붕, 루프가드, 폴리우레아로 이동"><i class="mk__dot"></i><i class="mk__line"></i><span class="mk__lb"><b>01</b>지붕<small>루프가드, 폴리우레아</small></span></a><a class="mk mk--r" href="#wall" data-part="wall" data-mk="wall" aria-label="외벽, 월터가드로 이동"><i class="mk__dot"></i><i class="mk__line"></i><span class="mk__lb"><b>02</b>외벽<small>월터가드</small></span></a><a class="mk mk--l" href="#floor" data-part="floor" data-mk="floor" aria-label="바닥, 펜터가드, 로드가드, 폴리우레아로 이동"><i class="mk__dot"></i><i class="mk__line"></i><span class="mk__lb"><b>03</b>바닥<small>펜터가드, 로드가드, 폴리우레아</small></span></a><a class="mk mk--r" href="#airreka" data-part="drone" data-mk="drone" aria-label="진단, 에어레카로 이동"><i class="mk__dot"></i><i class="mk__line"></i><span class="mk__lb"><b>04</b>진단<small>에어레카</small></span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 01 지붕: 루프가드 ===== -->
+    <section class="sec has-tabs" id="roof">
+      <div class="container">
+        <nav class="tech-tabs" aria-label="지붕 공법"><a href="#roof" class="tech-tab is-on" aria-current="true">루프가드</a><a href="#polyurea" class="tech-tab">폴리우레아</a></nav>
+        <div class="tech-sec__top">
+          <div class="reveal">
+            <p class="tech-sec__cat"><b>지붕</b><span>ROOF GUARD</span></p>
+            <h2 class="title-56">루프가드<i class="sq-dot" aria-hidden="true"></i></h2>
+            <p class="tech-sec__catch">노후 옥상 문제를 한 번에 해결하는 복합 방수 시스템</p>
+            <p class="tech-sec__problem">옥상은 1년에 50℃가 넘는 온도차를 견딥니다. 기존 우레탄 도막은 이 팽창, 수축을 버티지 못해 균열, 들뜸, 누수, 박리, 배수 불량이 생깁니다. 루프가드는 보강 시트에 방수재를 스며들게 하는 노출식 차열 복합시트 공법으로 이 다섯 가지 하자에 함께 대응합니다.</p>
+            <div class="tech-sec__meta"><span class="tag">슁글(박공) 지붕</span><span class="tag">슬라브</span><span class="tag">기와</span><span class="tag">칼라강판</span><span class="tag">파라펫</span></div>
+          </div>
+          <figure class="photo tech-sec__img reveal"><img src="images/pt_roof_work.webp" alt="금속 지붕 위에서 시공하는 작업자"></figure>
+        </div>
+
+        <div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">01</p><h3 class="tk-h__t">노후 옥상, 왜 문제가 반복될까요</h3><p class="tk-h__lead">부적절한 공법 선택, 부실 시공, 그리고 연간 50℃가 넘는 온도차로 기존 도막 방수층이 열화, 파단되는 것이 주된 원인입니다. 태풍, 폭우, 폭설 같은 이상기후로 옥상 방수는 더 중요해졌습니다.</p></div><ol class="tk-why reveal" style="--n:5"><li class="tk-why__item"><span class="tk-why__en">CRACK</span><b>균열</b><p>열팽창과 수축으로 미세 균열이 생기고, 얼었다 녹으며 커집니다.</p></li><li class="tk-why__item"><span class="tk-why__en">BLISTERING</span><b>들뜸</b><p>방수층 안의 수분이 증발하며 부풀어 방수 성능이 급격히 떨어집니다.</p></li><li class="tk-why__item"><span class="tk-why__en">LEAKAGE</span><b>누수</b><p>균열, 파단부로 물이 스며 결로와 곰팡이가 생깁니다.</p></li><li class="tk-why__item"><span class="tk-why__en">DELAMINATION</span><b>박리</b><p>접착력이 떨어져 방수층이 분리, 탈락할 위험이 있습니다.</p></li><li class="tk-why__item"><span class="tk-why__en">WATER POOLING</span><b>배수 불량</b><p>경사, 배수 문제로 물이 고여 구조체가 오래 손상됩니다.</p></li></ol><div class="tk-photos" style="--n:2"><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_01/02.webp" alt="슬라브 지붕(우레탄 공법) 하자" loading="lazy"><figcaption>슬라브 지붕(우레탄 공법) 하자</figcaption></figure><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_01/03.webp" alt="아스팔트 슁글 지붕 하자" loading="lazy"><figcaption>아스팔트 슁글 지붕 하자</figcaption></figure></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">02</p><h3 class="tk-h__t">다섯 가지 하자를 한 번에, 노출식 차열 복합시트 공법</h3><p class="tk-h__lead">기존 우레탄, 시트 방수의 단점을 보완하려고 개발한 특허 공법입니다. 하도, 보강시트, 함침, 중도, 차열 상도를 하나로 결합했습니다.</p></div><div class="tk-keys"><div class="tk-key reveal has-img"><div class="tk-key__txt"><p class="tk-key__t">보강시트 + 함침</p><ul class="ticks"><li>보강시트를 기존 도막 위에 깔고 방수재를 충분히 적셔, 시트와 바탕면을 완전히 밀착시킵니다.</li><li>접착력과 신장률을 높여 들뜸, 박리, 파단을 막습니다.</li><li>이음부가 견고해 걷거나 오래 써도 잘 갈라지지 않습니다.</li></ul></div><figure class="tk-key__img"><img src="https://www.pentech.kr/images/technology/list_01/01_kor.webp" alt="루프가드 7공정 층 구조" loading="lazy"><figcaption>루프가드 7공정 층 구조</figcaption></figure></div><div class="tk-key reveal has-img"><div class="tk-key__txt"><p class="tk-key__t">차열 상도</p><ul class="ticks"><li>햇빛 속 적외선을 반사해 표면 온도가 오르는 것을 막고 열 흡수를 줄입니다.</li><li>옥상 열화를 늦추고 여름철 냉방비를 줄입니다.</li><li>슁글 지붕 모형 실험(외부 31.5℃, 직사광선 1시간)에서 차열 상도를 바른 쪽이 약 15℃ 낮았습니다.</li></ul></div><figure class="tk-key__img"><img src="https://www.pentech.kr/images/technology/list_01/06.webp" alt="열화상 카메라로 본 표면 온도 차이" loading="lazy"><figcaption>열화상 카메라로 본 표면 온도 차이</figcaption></figure></div></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">03</p><h3 class="tk-h__t">시공 순서, 7공정</h3><p class="tk-h__lead">공정마다 도료 색이 달라 진행 상황을 눈으로 확인할 수 있습니다. 슬라브 지붕 시공 사진입니다.</p></div><ol class="tk-steps" style="--n:6"><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_01/step_01_18.webp" alt="하도 도포" loading="lazy"></div><span class="tk-step__no">1차</span><b>하도 도포</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_01/step_01_19.webp" alt="코너, 취약 지점 띠 작업" loading="lazy"></div><span class="tk-step__no">2차</span><b>코너, 취약 지점 띠 작업</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_01/step_01_20.webp" alt="시트 부착, 중도 함침" loading="lazy"></div><span class="tk-step__no">3~4차</span><b>시트 부착, 중도 함침</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_01/step_01_21.webp" alt="중도 1차 도포" loading="lazy"></div><span class="tk-step__no">5차</span><b>중도 1차 도포</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_01/step_01_22.webp" alt="중도 2차 도포" loading="lazy"></div><span class="tk-step__no">6차</span><b>중도 2차 도포</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_01/step_01_23.webp" alt="상도 차열 코팅" loading="lazy"></div><span class="tk-step__no">7차</span><b>상도 차열 코팅</b></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">04</p><h3 class="tk-h__t">일반 우레탄 방수와 비교</h3></div><table class="tk-table tk-vs reveal"><thead><tr><th scope="col">구분</th><th scope="col">일반 도막방수 (우레탄)</th><th scope="col" class="is-ours">루프가드 복합시트 공법</th></tr></thead><tbody><tr><th scope="row">균열 대응</th><td>낮음</td><td class="is-ours">보강시트로 균열 추종성 향상</td></tr><tr><th scope="row">내구성</th><td>3~5년</td><td class="is-ours">10년 이상</td></tr><tr><th scope="row">시공 안정성</th><td>기후, 습도에 민감</td><td class="is-ours">공정이 안정적이고 품질 편차가 적음</td></tr><tr><th scope="row">유지보수</th><td>부분 파손 시 재도장 필요</td><td class="is-ours">중도나 상도만 보수</td></tr></tbody></table><div class="tk-specs" style="--n:2"><table class="tk-table tk-spec reveal"><caption>루프가드 중도</caption><thead><tr><th scope="col">시험 항목</th><th scope="col">품질 기준</th><th scope="col" class="is-ours">결과</th></tr></thead><tbody><tr><th scope="row">인장강도 (N/mm²)</th><td>1.5 이상</td><td class="is-ours">3.3</td></tr><tr><th scope="row">파단 시 신장률 (%)</th><td>300 이상</td><td class="is-ours">618</td></tr><tr><th scope="row">인열강도 (N/mm)</th><td>6.9 이상</td><td class="is-ours">7.0</td></tr></tbody></table><table class="tk-table tk-spec reveal"><caption>루프가드 차열 상도</caption><thead><tr><th scope="col">시험 항목</th><th scope="col">품질 기준</th><th scope="col" class="is-ours">결과</th></tr></thead><tbody><tr><th scope="row">인장강도 (N/mm²)</th><td>1.5 이상</td><td class="is-ours">2.3</td></tr><tr><th scope="row">파단 시 신장률 (%)</th><td>300 이상</td><td class="is-ours">425</td></tr><tr><th scope="row">인열강도 (N/mm)</th><td>6.9 이상</td><td class="is-ours">7.2</td></tr></tbody></table></div><p class="tk-note">펜테크 비교표와 시험성적 기준. 현장 조건에 따라 달라질 수 있습니다.</p></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">05</p><h3 class="tk-h__t">특허</h3></div><ul class="tk-pat has-img reveal"><li><img src="https://www.pentech.kr/images/technology/list/cert_01.webp" alt="특허증: 노출식 차열 복합방수공법" loading="lazy"><span>제 10-1134486호</span>노출식 차열 복합방수공법</li><li><img src="https://www.pentech.kr/images/technology/list/cert_02.webp" alt="특허증: 습기유도로 적용 옥상방수공법" loading="lazy"><span>제 10-1606867호</span>습기유도로 적용 옥상방수공법</li><li><img src="https://www.pentech.kr/images/technology/list/cert_03.webp" alt="특허증: 무기질 복합 방수공법" loading="lazy"><span>제 10-1753604호</span>무기질 복합 방수공법</li><li><img src="https://www.pentech.kr/images/technology/list/cert_04.webp" alt="특허증: 건물 옥상면 반사차열공법" loading="lazy"><span>제 10-2119478호</span>건물 옥상면 반사차열공법</li><li><img src="https://www.pentech.kr/images/technology/list/cert_05.webp" alt="특허증: 탄성 복합방수공법" loading="lazy"><span>제 10-2470658호</span>탄성 복합방수공법</li></ul></div>
+
+        <div class="cases__head"><p class="sub-h">시공 사례</p><a class="link-underline" href="#tv" data-tv="roof">시공 영상 더 보기 →</a></div>
+        <div class="cases">
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_01/example_09.webp" alt="" loading="lazy"><figcaption>삼척 교동 코아루타워 아파트</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_01/example_10.webp" alt="" loading="lazy"><figcaption>고양 옥빛마을 일신 13단지</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_01/example_11.webp" alt="" loading="lazy"><figcaption>부산 LG메트로시티</figcaption></figure>
+        </div>
+        <div class="tech-sec__ctas">
+          <a href="support.html?type=estimate&amp;part=%EC%A7%80%EB%B6%95#form" class="pill pill--black">지붕 방수 상담하기 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="docs/roofguard_spec.pdf" target="_blank" rel="noopener" class="pill pill--outline" aria-label="루프가드 시방서 PDF 보기 (새 창)">루프가드 시방서 (PDF) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 외벽: 월터가드 ===== -->
+    <section class="sec sec--tint" id="wall">
+      <div class="container">
+        <div class="tech-sec__top">
+          <div class="reveal">
+            <p class="tech-sec__cat"><b>외벽</b><span>WALLTER GUARD</span></p>
+            <h2 class="title-56">월터가드<i class="sq-dot" aria-hidden="true"></i></h2>
+            <p class="tech-sec__catch">외벽의 금은 미관이 아니라 안전의 신호입니다</p>
+            <p class="tech-sec__problem">건조 수축, 온도 변화, 구조 변형으로 생긴 외벽 균열은 빗물을 끌어들여 누수, 결로, 곰팡이, 철근 부식으로 이어집니다. 월터가드는 균열 보수와 방수 도장을 한 공법으로 묶어, 갈라진 틈 위에도 끊기지 않는 방수막을 만듭니다.</p>
+            <div class="tech-sec__meta"><span class="tag">ALC</span><span class="tag">적벽돌</span><span class="tag">노출 콘크리트</span><span class="tag">타일</span><span class="tag">드라이비트</span></div>
+          </div>
+          <figure class="photo tech-sec__img reveal"><img src="https://www.pentech.kr/images/technology/list_02/example_05.webp" alt="월터가드로 외벽을 시공한 서초 래미안아파트"><figcaption>서초 래미안아파트</figcaption></figure>
+        </div>
+
+        <div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">01</p><h3 class="tk-h__t">외벽 균열은 왜 생길까요</h3><p class="tk-h__lead">외벽 재도장 주기가 5년에서 8년으로 늘면 하자를 고칠 기회도 그만큼 줄어듭니다. 그래서 균열 보수와 재도장 공법을 잘 골라야 합니다.</p></div><ol class="tk-why reveal" style="--n:4"><li class="tk-why__item"><span class="tk-why__en">DRYING</span><b>건조</b><p>콘크리트가 마르며 줄어드는 건조 수축</p></li><li class="tk-why__item"><span class="tk-why__en">TEMPERATURE</span><b>온도 변화</b><p>온도에 따라 팽창, 수축하며 생기는 변형</p></li><li class="tk-why__item"><span class="tk-why__en">STRUCTURE</span><b>구조 변형</b><p>구조체의 미세한 변형</p></li><li class="tk-why__item"><span class="tk-why__en">JOINT</span><b>접합부</b><p>창호, 슬라브 접합부에 몰리는 응력</p></li></ol><ol class="tk-chain reveal"><li>외벽 균열</li><li>빗물 침투</li><li>단열재 젖음, 결로, 곰팡이</li><li>철근 부식, 구조 내구성 저하</li></ol><div class="tk-photos" style="--n:3"><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_02/02.webp" alt="층간 조인트 균열" loading="lazy"><figcaption>층간 조인트 균열</figcaption></figure><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_02/03.webp" alt="ALC 블록 균열" loading="lazy"><figcaption>ALC 블록 균열</figcaption></figure><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_02/04.webp" alt="창문 코킹 균열" loading="lazy"><figcaption>창문 코킹 균열</figcaption></figure></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">02</p><h3 class="tk-h__t">외부 페인트의 세대별 진화</h3><p class="tk-h__lead">수성 페인트에서 발수, 실리콘 페인트를 거쳐 4세대 외부 방수페인트로 왔습니다. 외부 환경에 맞춘 지속형 방수페인트가 월터가드입니다.</p></div><ol class="tk-why tk-why--gen reveal" style="--n:4"><li class="tk-why__item"><span class="tk-why__en">1GEN</span><b>KS 1~2급 수성 페인트</b><p>기본 도장, 낮은 내후성</p></li><li class="tk-why__item"><span class="tk-why__en">2GEN</span><b>KS 1급 발수 페인트</b><p>수분 침투 방지 개선</p></li><li class="tk-why__item"><span class="tk-why__en">3GEN</span><b>실리콘, 써밋, 듀러블</b><p>내구성과 탄성 강화</p></li><li class="tk-why__item is-ours"><span class="tk-why__en">4GEN</span><b>외부 방수페인트, 월터가드</b><p>내후성, 내오염성, 차열을 갖춘 최상위 보호막</p></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">03</p><h3 class="tk-h__t">월터가드를 써야 하는 3가지 이유</h3><p class="tk-h__lead">고내후성 방수페인트로 날씨, 유지보수, 비용 문제에 함께 대응합니다.</p></div><ol class="tk-why reveal" style="--n:3"><li class="tk-why__item"><span class="tk-why__en">CLIMATE</span><b>지구 온난화, 게릴라성 폭우</b><p>고온, 자외선, 집중 강우로 인한 침투성 열화를 막습니다.</p></li><li class="tk-why__item"><span class="tk-why__en">DURABILITY</span><b>재도장 기간 8년으로 연장</b><p>오래가는 내구성으로 유지보수 부담을 줄입니다.</p></li><li class="tk-why__item"><span class="tk-why__en">COST</span><b>재료비 인상 요인 미미</b><p>단위 면적당 재료비 상승을 최소화합니다.</p></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">04</p><h3 class="tk-h__t">월터가드 핵심 기술</h3></div><div class="tk-keys"><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">고탄성 방수 페인트</p><ul class="ticks"><li>일반 수성, 실리콘 발수 페인트와 다른 고탄성 구조입니다.</li><li>미세 균열 위에서도 끊기지 않는 방수막을 만듭니다.</li><li>자외선, 비, 오염에 강한 외벽 전용 설계입니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">층간 조인트, 베란다 난간 균열 대응</p><ul class="ticks"><li>PC 구조, 드라이비트 외벽의 고질적인 균열에 대응합니다.</li><li>베란다 난간 하단 미세 틈에서 시작되는 누수를 막습니다.</li><li>지붕 방수에서 검증된 복합시트 공법을 외벽에 적용했습니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">미세 균열 차단 코팅</p><ul class="ticks"><li>100% 수성 아크릴 수지가 스스로 가교 구조를 만들어 인장강도, 표면강도를 높입니다.</li><li>내오염성, 내알칼리성, 내후성이 우수합니다.</li><li>재도장 주기를 기존 5년에서 8년으로 늘립니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">AI 균열 진단과 함께</p><ul class="ticks"><li>드론 촬영과 AI 분석으로 균열의 위치, 길이, 심각도를 찾습니다.</li><li>보수 범위를 과하게 잡거나 빠뜨리지 않습니다.</li><li>시공 전후를 비교한 감리 리포트를 드립니다.</li></ul></div></div></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">05</p><h3 class="tk-h__t">균열 보수, 일반 공법과 무엇이 다를까요</h3><p class="tk-h__lead">같은 균열이라도 보수재의 점도와 마감재에 따라 결과가 달라집니다.</p></div><div class="tk-ba"><div class="tk-ba__row reveal"><div class="tk-ba__lb"><span>일반 공법</span><b>매쉬 시트 보수,<br>일반 외벽 페인트 마감</b><p>점도가 높아 침투성과 부착력이 떨어집니다.</p></div><div class="tk-ba__imgs"><img src="images/pt_wall_other1.webp" alt="" loading="lazy"><img src="images/pt_wall_other2.webp" alt="" loading="lazy"><img src="images/pt_wall_other3.webp" alt="" loading="lazy"></div></div><div class="tk-ba__row is-ours reveal"><div class="tk-ba__lb"><span>펜테크</span><b>폴리시트 보수,<br>외벽 방수페인트 마감</b><p>방수재를 한 번 더 시공합니다. 점도가 묽어 깊이 스며들고 부착력이 우수합니다.</p></div><div class="tk-ba__imgs"><img src="images/pt_wall_ours1.webp" alt="" loading="lazy"><img src="images/pt_wall_ours2.webp" alt="" loading="lazy"><img src="images/pt_wall_ours3.webp" alt="" loading="lazy"><img src="images/pt_wall_ours4.webp" alt="" loading="lazy"></div></div></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">06</p><h3 class="tk-h__t">시공 순서, 6공정</h3><p class="tk-h__lead">건물 상태에 따라 퍼티, 중도, 시트 부착 공정을 조절합니다. 아파트 외벽 시공 사진입니다.</p></div><ol class="tk-steps" style="--n:6"><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_02/step_08.webp" alt="백업제 충전, 외부용 퍼티" loading="lazy"></div><span class="tk-step__no">1차</span><b>백업제 충전, 외부용 퍼티</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_02/step_09.webp" alt="하도 (월터가드)" loading="lazy"></div><span class="tk-step__no">2차</span><b>하도 (월터가드)</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_02/step_10.webp" alt="중도 1차 도포" loading="lazy"></div><span class="tk-step__no">3차</span><b>중도 1차 도포</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_02/step_11.webp" alt="시트 부착, 함침" loading="lazy"></div><span class="tk-step__no">4차</span><b>시트 부착, 함침</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_02/step_12.webp" alt="중도 2차 도포 (선택)" loading="lazy"></div><span class="tk-step__no">5차</span><b>중도 2차 도포 (선택)</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_02/step_13.webp" alt="상도" loading="lazy"></div><span class="tk-step__no">6차</span><b>상도</b></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">07</p><h3 class="tk-h__t">성능, 비교 데이터</h3></div><table class="tk-table tk-vs reveal"><caption>월터가드 주요 비교 데이터</caption><thead><tr><th scope="col">구분</th><th scope="col" class="is-ours">월터가드</th><th scope="col">외부 페인트 (1급 수성)</th><th scope="col">실리콘 페인트 (써밋, 듀러블)</th></tr></thead><tbody><tr><th scope="row">광택 (반사율 60도 기준)</th><td class="is-ours">34.1</td><td>2.8</td><td>2.5</td></tr><tr><th scope="row">신장률</th><td class="is-ours">105.9</td><td>15.9</td><td>23.5</td></tr><tr><th scope="row">발수도</th><td class="is-ours">R8</td><td>R0</td><td>R0</td></tr></tbody></table><div class="tk-photos tk-photos--auto" style="--n:2"><figure class="photo reveal"><img src="images/pt_wall_stretch.webp" alt="실리콘 페인트, 월터가드 방수페인트, 수성 페인트 시편을 당겨 끊어지는 시간을 비교하는 신장률 시험" loading="lazy"><figcaption>신장률 테스트: 실리콘 2초, 수성 4초, 월터가드 17초 만에 절단</figcaption></figure><figure class="photo reveal"><img src="images/pt_wall_water.webp" alt="수성 페인트 벽과 월터가드 벽에 물을 뿌려 비교하는 발수도 시험" loading="lazy"><figcaption>발수도 테스트: 수성 페인트(왼쪽)에는 흥건한 물자국</figcaption></figure></div><div class="compare reveal"><div class="compare__row"><span>일반 외벽 도장 재도장 주기</span><b>약 5<small>년</small></b></div><div class="compare__row is-ours"><span>월터가드 재도장 주기</span><b>8<small>년</small></b></div></div><div class="tk-specs" style="--n:1"><table class="tk-table tk-spec reveal"><caption>월터가드 시험성적 (모두 합격)</caption><thead><tr><th scope="col">시험 항목</th><th scope="col">품질 기준</th><th scope="col" class="is-ours">결과</th></tr></thead><tbody><tr><th scope="row">은폐율</th><td>96 이상</td><td class="is-ours">98</td></tr><tr><th scope="row">확산 반사율</th><td>87 이상</td><td class="is-ours">93</td></tr><tr><th scope="row">내세척성</th><td>1,000회 이상</td><td class="is-ours">이상 없음</td></tr><tr><th scope="row">촉진 내후성</th><td>500시간 이상 없을 것</td><td class="is-ours">이상 없음</td></tr><tr><th scope="row">내알칼리성, 내오염성</th><td>이상 없을 것</td><td class="is-ours">이상 없음</td></tr><tr><th scope="row">발수성</th><td>R8</td><td class="is-ours">R8</td></tr></tbody></table></div><p class="tk-note">펜테크 제시 기준과 시험성적서. 건물 상태와 환경에 따라 달라질 수 있습니다.</p></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">08</p><h3 class="tk-h__t">특허, 수상, 시공 실적</h3></div><p class="tk-cert reveal"><b>42건</b>2020~2025 월터가드 시공 실적</p><p class="tk-cert tk-cert--award reveal"><img src="images/pt_award_2023.webp" alt="2023 대한민국 우수특허대상 엠블럼" width="88" height="113" loading="lazy"><b>2023</b>대한민국 우수특허대상 (융복합형 차열방수페인트 조성물)</p><ul class="tk-pat has-img reveal"><li><img src="https://www.pentech.kr/images/technology/list_02/cert_01.webp" alt="특허증: 건축물 외벽 시트보수공법 및 고정장치" loading="lazy"><span>제 10-1857764호</span>건축물 외벽 시트보수공법 및 고정장치</li><li><img src="https://www.pentech.kr/images/technology/list_02/cert_02.webp" alt="특허증: 건물 외벽 보수 보강 및 방수공법" loading="lazy"><span>제 10-2470660호</span>건물 외벽 보수 보강 및 방수공법</li><li><img src="https://www.pentech.kr/images/technology/list_02/cert_03.webp" alt="특허증: 융복합형 차열방수페인트 조성물" loading="lazy"><span>제 10-2596351호</span>융복합형 차열방수페인트 조성물</li></ul></div>
+
+        <div class="cases__head"><p class="sub-h">시공 사례</p><a class="link-underline" href="#tv" data-tv="wall">시공 영상 더 보기 →</a></div>
+        <div class="cases">
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_02/example_01.webp" alt="" loading="lazy"><figcaption>DMC한양아파트</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_02/example_02.webp" alt="" loading="lazy"><figcaption>경주 삼익아파트</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_02/example_03.webp" alt="" loading="lazy"><figcaption>포항 삼도아파트</figcaption></figure>
+        </div>
+        <div class="tech-sec__ctas">
+          <a href="support.html?type=estimate&amp;part=%EC%99%B8%EB%B2%BD#form" class="pill pill--black">외벽 보수 상담하기 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 바닥: 펜터가드 (실내) ===== -->
+    <section class="sec has-tabs" id="floor">
+      <div class="container">
+        <nav class="tech-tabs" aria-label="바닥 공법"><a href="#floor" class="tech-tab is-on" aria-current="true">펜터가드</a><a href="#road" class="tech-tab">로드가드</a><a href="#polyurea-floor" class="tech-tab">폴리우레아</a></nav>
+        <div class="tech-sec__top">
+          <div class="reveal">
+            <p class="tech-sec__cat"><b>바닥</b><span>PENTER GUARD</span></p>
+            <h2 class="title-56">펜터가드<i class="sq-dot" aria-hidden="true"></i></h2>
+            <p class="tech-sec__catch">차가 달리는 실내 바닥을 더 단단하게</p>
+            <p class="tech-sec__problem">지하주차장은 차량 하중, 분진, 타이어 자국, 기름과 습기에 시달리는 건물에서 가장 가혹한 공간입니다. 펜터가드는 친환경 폴리우레탄계 고강도 포장으로 콘크리트를 보호하고, 미끄럼과 소음을 줄입니다.</p>
+            <div class="tech-sec__meta"><span class="tag">지하주차장</span><span class="tag">실험실</span><span class="tag">공장 바닥</span></div>
+          </div>
+          <figure class="photo tech-sec__img reveal"><img src="images/pt_floor_parking.webp" alt="시공을 마쳐 윤이 나는 지하주차장 바닥"></figure>
+        </div>
+
+        <div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">01</p><h3 class="tk-h__t">지하주차장 바닥이 망가지는 이유</h3><p class="tk-h__lead">차량 하중, 타이어 마찰, 오염물, 습기 때문에 손상과 안전 문제가 계속 생깁니다.</p></div><ol class="tk-why reveal" style="--n:3"><li class="tk-why__item"><span class="tk-why__en">DUST</span><b>분진</b><p>콘크리트 표면이 닳아 미세 분진이 계속 날리고 차량, 설비를 더럽힙니다.</p></li><li class="tk-why__item"><span class="tk-why__en">TIRE MARK</span><b>타이어 자국</b><p>급가속, 급제동 구간에 검은 타이어 자국이 남습니다.</p></li><li class="tk-why__item"><span class="tk-why__en">SLIP</span><b>미끄럼</b><p>습기, 기름, 비 오는 날 미끄럼 사고가 납니다.</p></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">02</p><h3 class="tk-h__t">펜터가드 핵심 기술</h3></div><div class="tk-keys"><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">고강도 바닥 포장</p><ul class="ticks"><li>반복되는 차량 하중을 견디는 고강도 수지 시스템입니다.</li><li>콘크리트를 보호하고 표면 마모를 줄입니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">미끄럼 방지, 저소음</p><ul class="ticks"><li>타이어가 구르고 꺾일 때 마찰 저항을 높입니다.</li><li>일반 에폭시 바닥보다 소음이 적습니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">냄새가 거의 없는 친환경</p><ul class="ticks"><li>유기화합물(VOC)이 거의 나오지 않습니다.</li><li>시공 중, 후 냄새 민원을 줄여 지하 공간에 알맞습니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">겨울에도 빠르게</p><ul class="ticks"><li>혹한기를 빼면 겨울에도 시공할 수 있습니다.</li><li>시공 후 약 하루면 차량이 다닐 수 있어 입주민 불편이 적습니다.</li></ul></div></div></div><div class="tk-photos" style="--n:3"><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_03/01.webp" alt="지하주차장 바닥을 연마하는 작업자" loading="lazy"><figcaption>바탕면 정리</figcaption></figure><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_03/02.webp" alt="지하주차장 바닥에 펜터가드를 바르는 작업자" loading="lazy"><figcaption>펜터가드 도포</figcaption></figure><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_03/03.webp" alt="시공을 마쳐 윤이 나는 지하주차장 바닥" loading="lazy"><figcaption>시공 완료</figcaption></figure></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">03</p><h3 class="tk-h__t">시공 순서, 3공정</h3></div><ol class="tk-steps" style="--n:3"><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_03/step_01.webp" alt="바탕면 균열 보수 (V커팅, 백업제 충전)" loading="lazy"></div><span class="tk-step__no">1차</span><b>바탕면 균열 보수 (V커팅, 백업제 충전)</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_03/step_02.webp" alt="펜터가드 하도" loading="lazy"></div><span class="tk-step__no">2차</span><b>펜터가드 하도</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_03/step_03.webp" alt="펜터가드 중도, 상도" loading="lazy"></div><span class="tk-step__no">3차</span><b>펜터가드 중도, 상도</b></li></ol><ul class="tk-pat has-img reveal"><li><img src="https://www.pentech.kr/images/technology/list_03/cert_02.webp" alt="특허증: 친환경 폴리우레탄계 포장도료" loading="lazy"><span>제 10-2864606호</span>친환경 폴리우레탄계 포장도료</li></ul></div>
+
+        <div class="cases__head"><p class="sub-h">시공 사례</p><a class="link-underline" href="#tv" data-tv="floor">시공 영상 더 보기 →</a></div>
+        <div class="cases">
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_03/example_01.webp" alt="" loading="lazy"><figcaption>아파트 지하주차장</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_03/example_03.webp" alt="" loading="lazy"><figcaption>쇼핑몰 주차장</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_03/example_04.webp" alt="" loading="lazy"><figcaption>물류센터 주차구역</figcaption></figure>
+        </div>
+        <div class="tech-sec__ctas">
+          <a href="support.html?type=estimate&amp;part=%EB%B0%94%EB%8B%A5#form" class="pill pill--black">바닥 공사 상담하기 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 03 바닥: 로드가드 (실외) ===== -->
+    <section class="sec has-tabs" id="road">
+      <div class="container">
+        <nav class="tech-tabs" aria-label="바닥 공법"><a href="#floor" class="tech-tab">펜터가드</a><a href="#road" class="tech-tab is-on" aria-current="true">로드가드</a><a href="#polyurea-floor" class="tech-tab">폴리우레아</a></nav>
+        <div class="tech-sec__top">
+          <div class="reveal">
+            <p class="tech-sec__cat"><b>바닥</b><span>ROAD GUARD</span></p>
+            <h2 class="title-56">로드가드<i class="sq-dot" aria-hidden="true"></i></h2>
+            <p class="tech-sec__catch">사람이 걷는 바깥 바닥을 더 안전하게</p>
+            <p class="tech-sec__problem">보도, 경사로, 어린이보호구역은 비나 눈이 오면 마찰력이 떨어져 미끄럼 사고가 납니다. 로드가드는 MMA 레진과 내마모 골재로 젖은 노면에서도 마찰력을 지키는 미끄럼방지 포장입니다.</p>
+            <div class="tech-sec__meta"><span class="tag">보도</span><span class="tag">경사로</span><span class="tag">어린이보호구역</span><span class="tag">학교 주변</span></div>
+          </div>
+          <figure class="photo tech-sec__img reveal"><img src="https://www.pentech.kr/images/technology/list_04/02.webp" alt="붉은색 미끄럼방지 포장을 시공한 도로"></figure>
+        </div>
+
+        <div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">01</p><h3 class="tk-h__t">미끄럼 사고는 마찰력 부족에서 시작됩니다</h3><p class="tk-h__lead">도로, 교차로, 어린이보호구역에서 미끄럼 사고가 자주 납니다. 학교 주변 도로는 특히 조심해야 합니다.</p></div><ol class="tk-why reveal" style="--n:3"><li class="tk-why__item"><span class="tk-why__en">FALL</span><b>낙상 사고</b><p>비, 눈, 결빙 때 마찰력이 급격히 떨어집니다.</p></li><li class="tk-why__item"><span class="tk-why__en">LOW FRICTION</span><b>마찰 부족</b><p>기존 아스팔트, 콘크리트 노면의 구조적 한계입니다.</p></li><li class="tk-why__item"><span class="tk-why__en">HYDROPLANING</span><b>빗길 사고</b><p>비 오는 날 수막이 생기고, 터널 출입부와 교차로에서 미끄럼이 늘어납니다.</p></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">02</p><h3 class="tk-h__t">로드가드 핵심 기술</h3></div><div class="tk-keys"><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">고마찰 표면 설계</p><ul class="ticks"><li>미세 골재의 입도를 정밀하게 설계해 보행자와 차량 모두에 맞는 마찰력을 냅니다.</li><li>젖은 노면에서도 마찰계수를 안정적으로 유지합니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">보행자 구간에 맞춤</p><ul class="ticks"><li>학교 주변 보도, 횡단보도, 경사로에 씁니다.</li><li>발에 걸리지 않는 표면 질감으로 마감합니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">MMA 레진 + 내마모 골재</p><ul class="ticks"><li>고강도 MMA 레진과 내마모 골재를 함께 써 골재가 잘 떨어지지 않습니다.</li><li>오랫동안 고른 마찰 성능을 유지합니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">내구성, 내약품성</p><ul class="ticks"><li>제설제, 오염물, 기름에 강합니다.</li><li>반복 통행에도 마찰 성능이 유지돼 관리 비용이 줄어듭니다.</li></ul></div></div></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">03</p><h3 class="tk-h__t">시공 순서</h3><p class="tk-h__lead">콘크리트면은 3공정, 아스팔트면은 MMA를 한 번 바르는 단일 공정입니다. 콘크리트면 시공 사진입니다.</p></div><ol class="tk-steps" style="--n:3"><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_04/step_06.webp" alt="작업 전 바탕 정리" loading="lazy"></div><span class="tk-step__no">준비</span><b>작업 전 바탕 정리</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_04/step_07.webp" alt="하도" loading="lazy"></div><span class="tk-step__no">1차</span><b>하도</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_04/step_08.webp" alt="MMA 도포" loading="lazy"></div><span class="tk-step__no">2차</span><b>MMA 도포</b></li></ol><ul class="tk-pat has-img reveal"><li><img src="https://www.pentech.kr/images/technology/list_03/cert_01.webp" alt="특허증: 바닥재 시공방법 및 바닥재" loading="lazy"><span>제 10-1924227호</span>바닥재 시공방법 및 바닥재</li><li><img src="https://www.pentech.kr/images/technology/list_04/cert_01.webp" alt="특허증: 내마모성 및 차열성 미끄럼방지 포장재" loading="lazy"><span>제 10-2485610호</span>내마모성 및 차열성 미끄럼방지 포장재</li></ul></div>
+
+        <div class="cases__head"><p class="sub-h">시공 사례</p><a class="link-underline" href="#tv" data-tv="floor">시공 영상 더 보기 →</a></div>
+        <div class="cases">
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_04/example_01.webp" alt="" loading="lazy"><figcaption>횡단보도, 어린이보호구역</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_04/example_02.webp" alt="" loading="lazy"><figcaption>경사 보행로</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_04/example_03.webp" alt="" loading="lazy"><figcaption>학교 주변 보도</figcaption></figure>
+        </div>
+        <div class="tech-sec__ctas">
+          <a href="support.html?type=estimate&amp;part=%EB%B0%94%EB%8B%A5#form" class="pill pill--black">바닥 공사 상담하기 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 폴리우레아 ===== -->
+    <section class="sec sec--tint has-tabs" id="polyurea">
+      <div class="container">
+        <nav class="tech-tabs" data-from="roof" aria-label="지붕 공법"><a href="#roof" class="tech-tab">루프가드</a><a href="#polyurea" class="tech-tab is-on" aria-current="true">폴리우레아</a></nav><nav class="tech-tabs" data-from="floor" aria-label="바닥 공법"><a href="#floor" class="tech-tab">펜터가드</a><a href="#road" class="tech-tab">로드가드</a><a href="#polyurea-floor" class="tech-tab is-on" aria-current="true">폴리우레아</a></nav>
+        <div class="tech-sec__top">
+          <div class="reveal">
+            <p class="tech-sec__cat"><b>지붕</b><b>바닥</b><span>POLYUREA</span></p>
+            <h2 class="title-56">폴리우레아<i class="sq-dot" aria-hidden="true"></i></h2>
+            <p class="tech-sec__catch">30초 만에 굳는 친환경 방수재</p>
+            <p class="tech-sec__problem">급하게 고쳐야 하는 현장, 습하거나 추운 현장에서는 에폭시나 우레탄이 제 성능을 내기 어렵습니다. 폴리우레아는 에폭시의 단단함과 우레탄의 탄성을 함께 갖춘 방수재로, 뿌리는 즉시 굳어 이음매 없는 막을 만듭니다.</p>
+            <div class="tech-sec__meta"><span class="tag">지하주차장</span><span class="tag">옥상</span><span class="tag">수영장, 수조</span><span class="tag">경기장 스탠드</span><span class="tag">관급 시설</span></div>
+          </div>
+          <figure class="photo tech-sec__img tech-sec__img--poly reveal"><img src="https://www.pentech.kr/images/technology/list_05/s01_bg.webp" alt="폴리우레아로 방수 시공한 경기장 스탠드"></figure>
+        </div>
+
+        <div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">01</p><h3 class="tk-h__t">기존 도막방수는 왜 한계에 부딪힐까요</h3><p class="tk-h__lead">시공 환경과 시간 제약 때문에 여러 현장에서 근본적인 한계가 드러납니다.</p></div><ol class="tk-why reveal" style="--n:3"><li class="tk-why__item"><span class="tk-why__en">STRUCTURE</span><b>구조</b><p>에폭시, 우레탄 방수의 구조적 한계</p></li><li class="tk-why__item"><span class="tk-why__en">TIME</span><b>시간</b><p>빨리 고쳐야 하는 긴급 보수 현장에 맞지 않음</p></li><li class="tk-why__item"><span class="tk-why__en">CONDITION</span><b>환경</b><p>습하거나 추운 환경에서 시공이 어려움</p></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">02</p><h3 class="tk-h__t">폴리우레아 핵심 기술</h3></div><div class="tk-facts reveal"><div class="facts facts--3" style="border-top-color:var(--black)">
+              <div class="fact"><p class="fact__num" data-roll="30" data-unit="초">30초</p><p class="fact__label">표면 경화</p></div>
+              <div class="fact"><p class="fact__num" data-roll="618" data-unit="%">618%</p><p class="fact__label">파단 신장률</p></div>
+              <div class="fact"><p class="fact__num">0<small>이음매</small></p><p class="fact__label">스프레이 일체 시공</p></div>
+            </div>
+            <p class="compare__note">경화 시간 약 20~30초. 신장률은 펜테크 시험성적(기준 300% 이상) 기준.</p></div><div class="tk-keys"><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">20~30초 초속경화</p><ul class="ticks"><li>뿌린 뒤 수십 초 안에 굳습니다.</li><li>보행, 차량 통행을 빨리 다시 열 수 있고 공정 사이 대기 시간이 짧습니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">이음매 없는 막</p><ul class="ticks"><li>스프레이로 뿌려 이음새 없는 도막을 만들어 누수 취약부를 없앱니다.</li><li>복잡한 모양과 곡면에도 고르게 시공합니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">강한 내화학성</p><ul class="ticks"><li>산, 알칼리, 기름, 오염물에 강합니다.</li><li>산업시설, 하수시설 같은 가혹한 환경에도 씁니다.</li></ul></div></div><div class="tk-key reveal"><div class="tk-key__txt"><p class="tk-key__t">어디에나, 친환경</p><ul class="ticks"><li>차량 하중이 반복되는 바닥, 교량, 슬라브, 기계실에 방수와 보호 코팅을 함께 합니다.</li><li>무독성, 친환경 인증 제품이라 수조, 저수조, 수영장에도 씁니다.</li></ul></div></div></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">03</p><h3 class="tk-h__t">시공 순서, 5공정</h3><p class="tk-h__lead"><span data-from="roof">지붕 시공 사진입니다.</span><span data-from="floor">바닥, 계단 시공 사진입니다.</span></p></div><ol class="tk-steps" data-from="roof" style="--n:5"><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_01.webp" alt="바탕면 균열 보수 (V커팅, 백업제 충전)" loading="lazy"></div><span class="tk-step__no">1차</span><b>바탕면 균열 보수 (V커팅, 백업제 충전)</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_02.webp" alt="폴리우레아 하도" loading="lazy"></div><span class="tk-step__no">2차</span><b>폴리우레아 하도</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_03.webp" alt="바탕 조정" loading="lazy"></div><span class="tk-step__no">3차</span><b>바탕 조정</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_04.webp" alt="폴리우레아 중도" loading="lazy"></div><span class="tk-step__no">4차</span><b>폴리우레아 중도</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_05.webp" alt="폴리우레아 상도 (차열)" loading="lazy"></div><span class="tk-step__no">5차</span><b>폴리우레아 상도 (차열)</b></li></ol><ol class="tk-steps" data-from="floor" style="--n:5"><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_17.webp" alt="바탕면 균열 보수 (V커팅, 백업제 충전)" loading="lazy"></div><span class="tk-step__no">1차</span><b>바탕면 균열 보수 (V커팅, 백업제 충전)</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_18.webp" alt="폴리우레아 하도" loading="lazy"></div><span class="tk-step__no">2차</span><b>폴리우레아 하도</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_19.webp" alt="바탕 조정" loading="lazy"></div><span class="tk-step__no">3차</span><b>바탕 조정</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_20.webp" alt="폴리우레아 중도" loading="lazy"></div><span class="tk-step__no">4차</span><b>폴리우레아 중도</b></li><li class="tk-step reveal"><div class="tk-step__img"><img src="https://www.pentech.kr/images/technology/list_05/step_21.webp" alt="폴리우레아 상도 (차열)" loading="lazy"></div><span class="tk-step__no">5차</span><b>폴리우레아 상도 (차열)</b></li></ol><div class="tk-photos" style="--n:3" data-from="roof"><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_05/step_06.webp" alt="폴리우레아 지붕 시공을 마친 모습" loading="lazy"><figcaption>지붕 시공 완료</figcaption></figure><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_05/step_07.webp" alt="폴리우레아 지붕 시공을 마친 모습" loading="lazy"><figcaption>지붕 시공 완료</figcaption></figure><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_05/step_08.webp" alt="시공한 폴리우레아 도막의 두께를 재는 모습" loading="lazy"><figcaption>두께 검측</figcaption></figure></div><div class="tk-photos" style="--n:2" data-from="floor"><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_05/step_22.webp" alt="폴리우레아 바닥 시공을 마친 모습" loading="lazy"><figcaption>바닥, 계단 시공 완료</figcaption></figure><figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_05/step_23.webp" alt="폴리우레아 계단 시공을 마친 모습" loading="lazy"><figcaption>바닥, 계단 시공 완료</figcaption></figure></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">04</p><h3 class="tk-h__t">인증, 특허</h3></div><p class="tk-cert reveal"><b>KS F 4922</b>폴리우레아 수지 도막방수재 산업표준심의 통과</p><ul class="tk-pat has-img reveal"><li><img src="https://www.pentech.kr/images/technology/list_05/cert_01.webp" alt="특허증: 차열특성의 폴리우레아 도막방수재" loading="lazy"><span>제 10-2340369호</span>차열특성의 폴리우레아 도막방수재</li></ul></div>
+
+        <div class="cases__head"><p class="sub-h">시공 사례</p></div>
+        <div class="cases">
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_05/example_01.webp" alt="" loading="lazy"><figcaption>광주시민체육관 야외 수영장</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_05/example_03.webp" alt="" loading="lazy"><figcaption>호원고등학교 지하주차장</figcaption></figure>
+          <figure class="photo reveal"><img src="https://www.pentech.kr/images/technology/list_05/example_05.webp" alt="" loading="lazy"><figcaption>인천환경공단 옥상 방수</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 에어레카 (펜테크 에어레카 소개 자료 기준) ===== -->
+    <section class="sec" id="airreka">
+      <div class="container">
+        <div class="tech-sec__top">
+          <div class="reveal">
+            <p class="tech-sec__cat"><b>외벽 진단</b><span>AIREKA</span></p>
+            <h2 class="title-56">에어레카<i class="sq-dot" aria-hidden="true"></i></h2>
+            <p class="tech-sec__catch">AI 기반 외벽 균열 정밀 진단 및 보수 시스템</p>
+            <p class="tech-sec__problem">에어레카(AIR + EUREKA)는 드론이 건물 외벽 전체를 스캔하고, AI가 균열의 위치, 폭, 길이를 정밀하게 찾아내 결과를 바로 시각화해 보여 주는 서비스입니다. 진단에서 끝나지 않고 보수 시공과 시공 후 감리, 결과 보고서까지 이어집니다.</p>
+            <div class="tech-sec__ctas">
+              <a href="support.html?type=project50#form" class="pill pill--black">무료 AI 진단 신청 (PROJECT 50) <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            </div>
+          </div>
+          <figure class="photo tech-sec__img reveal"><img src="images/pt_aireka_drone.webp" alt="건물 외벽을 스캔하는 드론"></figure>
+        </div>
+
+        <div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">01</p><h3 class="tk-h__t">에어레카 구동 프로세스</h3><p class="tk-h__lead">스캔, 분석, 진단을 거쳐 시공과 감리까지 네 단계로 진행합니다.</p></div><ol class="tk-steps tk-steps--sq" style="--n:4"><li class="tk-step reveal"><div class="tk-step__img"><img src="images/pt_aireka_scan.webp" alt="360도로 촬영한 건물 외벽과 촬영 장비를 다루는 작업자" loading="lazy"></div><span class="tk-step__no">스캔</span><b>건물 외벽 360도 스캔</b><p>3D 입체 모델링</p></li><li class="tk-step reveal"><div class="tk-step__img"><img src="images/pt_aireka_analysis.webp" alt="외벽 균열 사진과 AI가 추출한 균열 형태" loading="lazy"></div><span class="tk-step__no">분석</span><b>AI 균열 분석</b><p>AI 알고리즘으로 균열 섹터를 추적하고 분석</p></li><li class="tk-step reveal"><div class="tk-step__img"><img src="images/pt_aireka_diagnosis.webp" alt="외벽 사진 위에 빨간색으로 표시된 균열 진단 결과" loading="lazy"></div><span class="tk-step__no">진단</span><b>균열 진단</b><p>균열 위치와 분포 구역을 표시</p></li><li class="tk-step reveal"><div class="tk-step__img"><img src="images/pt_aireka_repair.webp" alt="외벽 균열을 살펴보는 감리자" loading="lazy"></div><span class="tk-step__no">시공 및 감리</span><b>균열 보수 시공</b><p>시공 현장 품질 감리</p></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">02</p><h3 class="tk-h__t">시공 전후, 같은 자리를 AI로 비교</h3><p class="tk-h__lead">월터가드 시공 뒤 균열이 남았는지 수치로 검증합니다. 시공 후 감리에 특화된 기능입니다.</p></div><div class="tk-photos" style="--n:2"><figure class="photo reveal"><img src="images/pt_aireka_before.webp" alt="시공 전 외벽, AI가 찾은 균열이 빨간색으로 표시됨" loading="lazy"><figcaption>시공 전, AI가 찾은 균열</figcaption></figure><figure class="photo reveal"><img src="images/pt_aireka_after.webp" alt="같은 위치의 시공 후 외벽" loading="lazy"><figcaption>시공 후, 같은 위치</figcaption></figure></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">03</p><h3 class="tk-h__t">시공 결과 보고서 자동 생성</h3></div><div class="tk-keys"><div class="tk-key reveal has-img"><div class="tk-key__txt"><p class="tk-key__t">손으로 적지 않는 보고서</p><ul class="ticks"><li>탐지된 균열의 ID, 길이, 폭, 위치 정보로 보고서를 만듭니다.</li><li>시공 전후에 얻은 모든 정보를 바탕으로, 바로 쓸 수 있는 보고서 형태로 출력합니다.</li><li>따로 적거나 입력하지 않아 객관적이고 재현할 수 있는 진단 결과를 얻습니다.</li></ul></div><figure class="tk-key__img"><img src="images/pt_aireka_report.webp" alt="시공결과보고서 표지, 현장 기본 정보, 균열 ID별 시공 전후 사진표" loading="lazy"><figcaption>시공결과보고서 예시</figcaption></figure></div></div></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">04</p><h3 class="tk-h__t">핵심 강점</h3></div><ol class="tk-why reveal" style="--n:4"><li class="tk-why__item"><span class="tk-why__en">DATA</span><b>객관적 데이터 기반 평가</b><p>주관적 판단이 아닌 정확한 데이터로 건물 상태를 평가합니다.</p></li><li class="tk-why__item"><span class="tk-why__en">SAFETY</span><b>안전성과 효율성 향상</b><p>작업자의 위험을 없애고 검사 시간을 크게 줄여 비용을 아낍니다.</p></li><li class="tk-why__item"><span class="tk-why__en">QUALITY</span><b>투명한 품질 검증</b><p>시공 후 명확한 증거로 품질을 확인하고, 장기적인 생애주기 데이터를 쌓습니다.</p></li><li class="tk-why__item"><span class="tk-why__en">PATENT</span><b>특허 출원 4건 진행</b><p>4건의 특허를 출원 중으로, 제품의 신뢰성과 독보성을 확보합니다.</p></li></ol></div><div class="tk-block"><div class="tk-h reveal"><p class="tk-h__no">05</p><h3 class="tk-h__t">스마트 유지보수 프로세스</h3><p class="tk-h__lead">에어레카 진단과 월터가드 시공을 하나로 묶었습니다.</p></div><ol class="tk-chain reveal"><li>정확한 진단<small>첨단 기술 활용, 정밀한 데이터 기반 분석</small></li><li>꼭 맞는 보수 공법<small>최적의 솔루션 제공, 월터가드 맞춤형 시공</small></li><li>시공 후 AI 감리<small>품질 및 안전 확인, 지속적인 모니터링 가능</small></li></ol></div>
+      </div>
+    </section>
+
+    <!-- ===== 06 옥상남TV: 누르면 건물, 플로팅 없이 영상만 (공법별로 나눔) ===== -->
+    <section class="sec sec--tint" id="tv">
+      <div class="container">
+        <a href="tech.html" class="tv-back" data-tech-back>← 공법 보기로 돌아가기</a>
+        <div class="tv-hero">
+          <div>
+            <p class="eyebrow">ROOFMAN TV</p>
+            <h2 class="title-56">옥상남TV<i class="sq-dot" aria-hidden="true"></i></h2>
+            <p class="sec__desc">펜테크가 운영하는 유튜브 채널입니다. 공법 설명과 실제 시공 현장을 지붕, 외벽, 바닥으로 나눠 모았습니다.</p>
+          </div>
+          <a class="tv-yt" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener" aria-label="옥상남TV 유튜브 채널 바로가기 (새 창)"><svg class="sns-yt" aria-hidden="true" focusable="false" width="77" height="17" viewBox="0 0 77 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_91_88)"> <path d="M24.2729 3.86347L24.0763 2.7909C23.7927 1.54052 22.7737 0.625193 21.4995 0.426778C20.9134 0.335058 20.3405 0.273288 19.7412 0.228364C18.399 0.129157 17.0699 0.0730015 15.7238 0.0467959L14.8901 0.0299494L13.9165 0.0187183C13.89 0.0187183 13.8541 0.0299494 13.8371 0H10.729C10.7082 0.0149747 10.678 0.0187183 10.6496 0.0205902L9.73648 0.0299494L8.88196 0.044924C7.53589 0.0692579 6.20684 0.127285 4.86455 0.22462C4.23689 0.271416 3.63002 0.335058 3.0156 0.436137C1.7357 0.647655 0.741271 1.57983 0.469032 2.83209C0.365052 3.30753 0.28754 3.76987 0.230824 4.26029C0.121172 5.22055 0.0644555 6.16769 0.0304257 7.12982L0.0228636 7.66142C0.0228636 7.66142 0.00962975 7.68014 0.00206757 7.68014V9.34794C0.0190825 9.35356 0.0228636 9.3704 0.0228636 9.38725L0.0304257 9.89826C0.0663461 10.8529 0.121172 11.7963 0.230824 12.7491C0.28943 13.2507 0.365052 13.7243 0.476594 14.2147C0.743161 15.3884 1.66575 16.3018 2.85679 16.547L3.72266 16.6837C4.36166 16.7585 4.98365 16.8035 5.62833 16.8409C6.92524 16.9176 8.20325 16.9663 9.50206 16.985L10.661 17H13.8843L15.0432 16.985L18.9 16.8446L20.6449 16.7061L21.6223 16.5657C22.8682 16.3374 23.8229 15.3996 24.0895 14.1754C24.2256 13.554 24.3126 12.9381 24.3731 12.298C24.4865 11.1037 24.5395 9.91885 24.5489 8.71526C24.5565 7.70447 24.5149 6.71427 24.4525 5.70722L24.271 3.86347H24.2729ZM9.81967 12.1557V4.86115L16.2003 8.50562L9.81967 12.1538V12.1557Z" fill="currentColor"/> <path d="M77 8.47527C77 8.47527 76.9773 8.47901 76.9697 8.47527C76.9546 8.46591 76.9641 8.43783 76.9622 8.41724C76.9452 7.96613 76.8903 7.53186 76.7977 7.09198C76.5973 6.14858 76.1285 5.37551 75.1567 5.09848C74.7484 4.98242 74.34 4.9375 73.9108 4.9375C73.0677 4.9375 72.1961 5.10035 71.593 5.70682C71.0542 6.24778 70.8103 7.08637 70.6931 7.83323C70.6118 8.3536 70.5759 8.85899 70.5759 9.39059V11.6724C70.5778 12.2713 70.6345 12.8441 70.7536 13.4263C70.8406 13.8549 70.971 14.2555 71.1733 14.6392C71.6138 15.4778 72.4079 15.854 73.338 15.9327C74.047 15.9926 74.8391 15.9327 75.4819 15.6294C76.6956 15.0754 76.9981 13.8942 76.9074 12.6382L74.8183 12.5166L74.7559 13.342C74.7276 13.5236 74.6897 13.6958 74.6198 13.8605C74.5196 14.1114 74.3022 14.2761 74.0318 14.3116C73.6121 14.3659 73.2794 14.2574 73.1225 13.8605C73.0355 13.6359 72.9883 13.4076 72.9826 13.1623L72.9391 11.2587L77 11.2549V8.47527ZM72.9372 9.83983L72.9637 7.96051C72.9675 7.64043 73.0015 7.33906 73.1036 7.04144C73.1716 6.84116 73.2964 6.67082 73.4987 6.59969C73.6915 6.5323 73.9014 6.53417 74.098 6.58471C74.4723 6.68205 74.5801 7.09198 74.6368 7.46073L74.7068 8.47527L74.7143 9.83983H72.9372Z" fill="currentColor"/> <path d="M68.8669 5.74813C68.657 5.40558 68.3526 5.15288 67.9613 5.03496C67.5151 4.90206 67.0406 4.88521 66.5888 5.01998C65.5093 5.34007 65.0952 6.27037 65.0763 6.27411C65.0631 6.27598 65.0536 6.27786 65.0536 6.24791V0.716636C65.0593 0.677328 65.0404 0.667969 65.0064 0.667969H62.7226V15.7849L64.719 15.7886L64.9553 14.8321C64.9553 14.8097 64.9667 14.7872 64.9799 14.7816C64.995 14.7741 65.0253 14.7779 65.0366 14.8003C65.5036 15.6745 66.5547 16.0675 67.5227 15.9084C68.3092 15.7793 68.7931 15.2102 69.0654 14.4952C69.3773 13.6753 69.4945 12.5429 69.4945 11.6407L69.4983 9.54795L69.434 7.94192C69.3716 7.20816 69.2506 6.37332 68.8669 5.74813ZM66.9574 13.0576C66.8705 13.6417 66.6719 14.2294 66.031 14.2313C65.6208 14.2313 65.2484 14.0291 65.0555 13.6697V7.62932C65.2087 7.02285 65.7928 6.45381 66.4035 6.6803C66.585 6.74769 66.7098 6.89931 66.7873 7.07339C66.895 7.31672 66.9612 7.56942 66.9763 7.83897L67.0538 9.21102L67.0576 11.6706C67.0576 12.1404 67.0293 12.5859 66.9593 13.0576H66.9574Z" fill="currentColor"/> <path d="M58.8432 13.5993C58.6239 14.0841 57.9471 14.4397 57.5047 14.2132C57.1663 14.041 57.1417 13.53 57.1152 13.1463V5.13859H54.6953V13.1163C54.7029 14.2301 54.8957 15.5572 56.1095 15.8792C56.5348 15.9915 56.9735 15.9915 57.4045 15.896C58.1853 15.7257 58.726 15.1922 59.089 14.5052C59.0984 14.4865 59.1268 14.4828 59.1419 14.4865C59.1532 14.4903 59.1684 14.5071 59.1646 14.5333L59.3669 15.7912L61.2593 15.7856V5.13672H58.8413V13.5993H58.8432Z" fill="currentColor"/> <path d="M46.4129 13.5955C46.2333 13.9718 45.8608 14.2432 45.443 14.2788C45.1349 14.3068 44.8929 14.1533 44.7965 13.8688C44.7152 13.6255 44.7 13.3821 44.683 13.1126V5.13859H42.2631V13.2755C42.2972 14.3424 42.5108 15.5591 43.6602 15.8736C44.1159 15.9971 44.5904 15.9915 45.0498 15.8773C45.7852 15.6939 46.3013 15.1716 46.6492 14.5221C46.6624 14.4978 46.6719 14.4921 46.6889 14.4865C46.7002 14.4847 46.7248 14.4865 46.7267 14.5034L46.9366 15.7912H48.8271V5.13672H46.4091V13.5955H46.4129Z" fill="currentColor"/> <path d="M40.3423 6.19756C39.7563 5.198 38.7392 4.91723 37.6199 4.9322C36.5121 4.94718 35.5196 5.26913 34.9543 6.25746C34.7293 6.65055 34.5875 7.06422 34.4968 7.51159C34.3852 8.05629 34.3134 8.58977 34.3134 9.15319V11.8093C34.3134 12.4027 34.3833 12.9699 34.5024 13.5445C34.8616 15.2853 35.8901 15.9704 37.6596 15.9648C38.7959 15.9611 39.8205 15.6821 40.3915 14.6545C40.7696 13.9732 40.97 12.88 40.9813 12.1088L41.0078 10.4635L40.9813 8.81813C40.9303 7.93275 40.7923 6.96501 40.3442 6.19943L40.3423 6.19756ZM38.5652 12.3035C38.5652 12.7303 38.5331 13.1327 38.4461 13.5426C38.3535 13.9713 38.1474 14.3251 37.6691 14.3344C37.1171 14.3457 36.928 13.8927 36.8448 13.4079C36.7768 13.0054 36.756 12.618 36.756 12.2043V8.71518C36.756 8.17422 36.79 7.42549 37.0169 6.97063C37.1454 6.71419 37.3855 6.56819 37.671 6.57567C38.2003 6.58878 38.3894 7.03989 38.4745 7.52469C38.5406 7.9028 38.5652 8.26594 38.5652 8.65528V12.3016V12.3035Z" fill="currentColor"/> <path d="M34.9165 1.20874L32.5136 1.205L31.4643 5.93325L30.9785 8.43215C30.9747 8.45648 30.9785 8.48269 30.9671 8.4883C30.9558 8.49392 30.9161 8.49392 30.8972 8.48456L30.5569 6.60898L29.3885 1.20312L26.9875 1.20687L29.7421 11.0508V15.7847H32.1279V11.0565L34.9184 1.20687L34.9165 1.20874Z" fill="currentColor"/> <path d="M55.4119 3.1351V1.20898H48.2373L48.2354 3.1351L50.642 3.13697V15.7943L53.009 15.7887L53.0071 3.13697L55.4119 3.1351Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_91_88"> <rect width="77" height="17" fill="white"/> </clipPath> </defs> </svg><span>채널 바로가기</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="tech-tabs tv-tabs" role="tablist" aria-label="영상 분류"><button type="button" class="tech-tab is-on" role="tab" id="tvt-roof" aria-controls="tvp-roof" aria-selected="true">지붕<small>루프가드, 폴리우레아</small></button><button type="button" class="tech-tab" role="tab" id="tvt-wall" aria-controls="tvp-wall" aria-selected="false">외벽<small>월터가드</small></button><button type="button" class="tech-tab" role="tab" id="tvt-floor" aria-controls="tvp-floor" aria-selected="false">바닥<small>펜터가드, 폴리우레아</small></button><button type="button" class="tech-tab" role="tab" id="tvt-ai" aria-controls="tvp-ai" aria-selected="false">AI 진단<small>에어레카</small></button></div>
+        <div class="tv-panel" role="tabpanel" id="tvp-roof" aria-labelledby="tvt-roof">
+          <div class="tv tv--grid">
+              <a class="tv__item" href="https://www.youtube.com/watch?v=hxVWrCgLiZs" target="_blank" rel="noopener" aria-label="지붕 모양별 루프가드 적용 범위 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/hxVWrCgLiZs/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">1:36</span></span>
+                <span class="tv__tag">루프가드</span><span class="tv__title">지붕 모양별 루프가드 적용 범위</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=bYrRZK7Qfcg" target="_blank" rel="noopener" aria-label="칼라강판 지붕, 루프가드 7단계 시공 방법 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/bYrRZK7Qfcg/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">3:21</span></span>
+                <span class="tv__tag">루프가드</span><span class="tv__title">칼라강판 지붕, 루프가드 7단계 시공 방법</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=D3QtLHcFpRU" target="_blank" rel="noopener" aria-label="누수 해결의 핵심은 함침, 금속기와 박공지붕 시공 과정 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/D3QtLHcFpRU/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">5:28</span></span>
+                <span class="tv__tag">루프가드</span><span class="tv__title">누수 해결의 핵심은 함침, 금속기와 박공지붕 시공 과정</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=nZ0KKUo77Pk" target="_blank" rel="noopener" aria-label="15년 베테랑 팀장이 알려 주는 슁글지붕 누수 막는 법 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/nZ0KKUo77Pk/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">11:25</span></span>
+                <span class="tv__tag">루프가드</span><span class="tv__title">15년 베테랑 팀장이 알려 주는 슁글지붕 누수 막는 법</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=76DaJZ-fw68" target="_blank" rel="noopener" aria-label="우레탄을 계속 덧바른 옥상, 결국 이렇게 무너집니다 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/76DaJZ-fw68/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">10:45</span></span>
+                <span class="tv__tag">루프가드</span><span class="tv__title">우레탄을 계속 덧바른 옥상, 결국 이렇게 무너집니다</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=g-7b6QnDlRQ" target="_blank" rel="noopener" aria-label="옥상, 지하주차장 폴리우레아 시공 현장 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/g-7b6QnDlRQ/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">6:27</span></span>
+                <span class="tv__tag">폴리우레아</span><span class="tv__title">옥상, 지하주차장 폴리우레아 시공 현장</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=in0DESSmnME" target="_blank" rel="noopener" aria-label="복잡한 슬라브 옥상에서 관급 도막 두께 맞추기 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/in0DESSmnME/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">3:36</span></span>
+                <span class="tv__tag">폴리우레아</span><span class="tv__title">복잡한 슬라브 옥상에서 관급 도막 두께 맞추기</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=m5jXJ_SRzWg" target="_blank" rel="noopener" aria-label="아스팔트시트 대신 폴리우레아, 수도사업소 옥상 방수 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/m5jXJ_SRzWg/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">9:25</span></span>
+                <span class="tv__tag">폴리우레아</span><span class="tv__title">아스팔트시트 대신 폴리우레아, 수도사업소 옥상 방수</span>
+              </a>
+          </div>
+          <a class="link-underline tv-more" href="https://www.youtube.com/@roofmanTV/search?query=%EB%A3%A8%ED%94%84%EA%B0%80%EB%93%9C" target="_blank" rel="noopener">지붕 영상 채널에서 더 보기 ↗</a>
+        </div>
+        <div class="tv-panel" role="tabpanel" id="tvp-wall" aria-labelledby="tvt-wall" hidden>
+          <div class="tv tv--grid">
+              <a class="tv__item" href="https://www.youtube.com/watch?v=PEEoz_IlVbM" target="_blank" rel="noopener" aria-label="월터가드 적벽돌 방수 시공 전후 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/PEEoz_IlVbM/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">4:24</span></span>
+                <span class="tv__tag">월터가드</span><span class="tv__title">월터가드 적벽돌 방수 시공 전후</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=oAe9cH9k5Vg" target="_blank" rel="noopener" aria-label="적벽돌 방수 도장, 누수와 도장을 한 번에 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/oAe9cH9k5Vg/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">7:57</span></span>
+                <span class="tv__tag">월터가드</span><span class="tv__title">적벽돌 방수 도장, 누수와 도장을 한 번에</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=BHksA9_MBwo" target="_blank" rel="noopener" aria-label="장마철 누수, ALC 외벽 긴급 보수 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/BHksA9_MBwo/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">4:44</span></span>
+                <span class="tv__tag">월터가드</span><span class="tv__title">장마철 누수, ALC 외벽 긴급 보수</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=w1C-nqX802c" target="_blank" rel="noopener" aria-label="드라이비트 외벽 누수, 원인은 여기에 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/w1C-nqX802c/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">3:56</span></span>
+                <span class="tv__tag">월터가드</span><span class="tv__title">드라이비트 외벽 누수, 원인은 여기에</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=I8c4NSXKMyI" target="_blank" rel="noopener" aria-label="비가 새는 타일 외벽, 이렇게 보수합니다 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/I8c4NSXKMyI/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">5:03</span></span>
+                <span class="tv__tag">월터가드</span><span class="tv__title">비가 새는 타일 외벽, 이렇게 보수합니다</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=ACqCK0UZCUY" target="_blank" rel="noopener" aria-label="재도장에서 1급 수성페인트를 포기한 이유 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/ACqCK0UZCUY/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">6:37</span></span>
+                <span class="tv__tag">월터가드</span><span class="tv__title">재도장에서 1급 수성페인트를 포기한 이유</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=a7Sh9jCMBzs" target="_blank" rel="noopener" aria-label="아파트 외벽라인 세대 누수, 원인은 PC 구조 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/a7Sh9jCMBzs/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">7:28</span></span>
+                <span class="tv__tag">외벽 방수</span><span class="tv__title">아파트 외벽라인 세대 누수, 원인은 PC 구조</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=5VqcO1tnj0M" target="_blank" rel="noopener" aria-label="외벽 방수 현장을 직접 보고 놀란 이유 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/5VqcO1tnj0M/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">7:04</span></span>
+                <span class="tv__tag">외벽 방수</span><span class="tv__title">외벽 방수 현장을 직접 보고 놀란 이유</span>
+              </a>
+          </div>
+          <a class="link-underline tv-more" href="https://www.youtube.com/@roofmanTV/search?query=%EC%9B%94%ED%84%B0%EA%B0%80%EB%93%9C" target="_blank" rel="noopener">외벽 영상 채널에서 더 보기 ↗</a>
+        </div>
+        <div class="tv-panel" role="tabpanel" id="tvp-floor" aria-labelledby="tvt-floor" hidden>
+          <div class="tv tv--grid">
+              <a class="tv__item" href="https://www.youtube.com/watch?v=hbvS1plrwv0" target="_blank" rel="noopener" aria-label="지하주차장 바닥공사, 펜터가드로 달라지는 점 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/hbvS1plrwv0/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">4:05</span></span>
+                <span class="tv__tag">펜터가드</span><span class="tv__title">지하주차장 바닥공사, 펜터가드로 달라지는 점</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=zh4D1lxOVak" target="_blank" rel="noopener" aria-label="지하주차장에 최적화된 펜터가드, 3가지 이유 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/zh4D1lxOVak/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">4:07</span></span>
+                <span class="tv__tag">펜터가드</span><span class="tv__title">지하주차장에 최적화된 펜터가드, 3가지 이유</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=EJSu142axtE" target="_blank" rel="noopener" aria-label="주차장에서 끼익 소리가 나는 이유 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/EJSu142axtE/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">9:51</span></span>
+                <span class="tv__tag">펜터가드</span><span class="tv__title">주차장에서 끼익 소리가 나는 이유</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=Vy4Rze32DPk" target="_blank" rel="noopener" aria-label="바닥공사를 함부로 하면 생기는 일 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/Vy4Rze32DPk/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">9:20</span></span>
+                <span class="tv__tag">펜터가드</span><span class="tv__title">바닥공사를 함부로 하면 생기는 일</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=HBLxLrT1oMg" target="_blank" rel="noopener" aria-label="지하주차장 바닥공사, 차이는 시작에서 결정됩니다 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/HBLxLrT1oMg/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">7:06</span></span>
+                <span class="tv__tag">지하주차장</span><span class="tv__title">지하주차장 바닥공사, 차이는 시작에서 결정됩니다</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=sOnqqD5pO6A" target="_blank" rel="noopener" aria-label="에폭시 대신 폴리우레아, 지하주차장 보수 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/sOnqqD5pO6A/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">11:40</span></span>
+                <span class="tv__tag">폴리우레아</span><span class="tv__title">에폭시 대신 폴리우레아, 지하주차장 보수</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=mb13ZlQ_3rY" target="_blank" rel="noopener" aria-label="인천남동 럭비경기장 스탠드 폴리우레아 방수 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/mb13ZlQ_3rY/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">10:37</span></span>
+                <span class="tv__tag">폴리우레아</span><span class="tv__title">인천남동 럭비경기장 스탠드 폴리우레아 방수</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=g-7b6QnDlRQ" target="_blank" rel="noopener" aria-label="옥상, 지하주차장 폴리우레아 시공 현장 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/g-7b6QnDlRQ/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">6:27</span></span>
+                <span class="tv__tag">폴리우레아</span><span class="tv__title">옥상, 지하주차장 폴리우레아 시공 현장</span>
+              </a>
+          </div>
+          <a class="link-underline tv-more" href="https://www.youtube.com/@roofmanTV/search?query=%ED%8E%9C%ED%84%B0%EA%B0%80%EB%93%9C" target="_blank" rel="noopener">바닥 영상 채널에서 더 보기 ↗</a>
+        </div>
+        <div class="tv-panel" role="tabpanel" id="tvp-ai" aria-labelledby="tvt-ai" hidden>
+          <div class="tv tv--grid">
+              <a class="tv__item" href="https://www.youtube.com/watch?v=OKxiOLACZ8A" target="_blank" rel="noopener" aria-label="아파트 외벽 보수와 에어레카가 만들어진 이유 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/OKxiOLACZ8A/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">7:07</span></span>
+                <span class="tv__tag">에어레카</span><span class="tv__title">아파트 외벽 보수와 에어레카가 만들어진 이유</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=9_C5nbqkTNU" target="_blank" rel="noopener" aria-label="드론과 AI로 외벽 균열 찾기, 에어레카 현장 공개 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/9_C5nbqkTNU/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">4:20</span></span>
+                <span class="tv__tag">에어레카</span><span class="tv__title">드론과 AI로 외벽 균열 찾기, 에어레카 현장 공개</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=gWuzqYtswSY" target="_blank" rel="noopener" aria-label="누수 잡는 AI, 실제 현장 공개 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/gWuzqYtswSY/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">3:05</span></span>
+                <span class="tv__tag">에어레카</span><span class="tv__title">누수 잡는 AI, 실제 현장 공개</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=PzmBIPgyRX8" target="_blank" rel="noopener" aria-label="아파트 외벽 균열, AI로 관리하는 이유 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/PzmBIPgyRX8/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">2:36</span></span>
+                <span class="tv__tag">에어레카</span><span class="tv__title">아파트 외벽 균열, AI로 관리하는 이유</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=SAQTZVQ9Ebg" target="_blank" rel="noopener" aria-label="천장 누수 원인 찾기, 세대 누수 현장 점검 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/SAQTZVQ9Ebg/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">3:33</span></span>
+                <span class="tv__tag">에어레카</span><span class="tv__title">천장 누수 원인 찾기, 세대 누수 현장 점검</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=B-9bLzIHntA" target="_blank" rel="noopener" aria-label="재도장 현장, 에어레카로 무엇이 다를까 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/B-9bLzIHntA/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">7:58</span></span>
+                <span class="tv__tag">에어레카</span><span class="tv__title">재도장 현장, 에어레카로 무엇이 다를까</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=yQv8ZPTRsV4" target="_blank" rel="noopener" aria-label="균열 보수 퍼티 뒤 드론을 띄운 이유 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/yQv8ZPTRsV4/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">2:21</span></span>
+                <span class="tv__tag">에어레카</span><span class="tv__title">균열 보수 퍼티 뒤 드론을 띄운 이유</span>
+              </a>
+              <a class="tv__item" href="https://www.youtube.com/watch?v=XQ4YYhC5gVc" target="_blank" rel="noopener" aria-label="공사 전 무료 AI 외벽 진단, 에어레카 프로젝트 50 영상 유튜브에서 보기 (새 창)">
+                <span class="tv__thumb"><img src="https://i.ytimg.com/vi/XQ4YYhC5gVc/hqdefault.jpg" alt="" loading="lazy"><span class="tv__play" aria-hidden="true"></span><span class="tv__time">1:11</span></span>
+                <span class="tv__tag">에어레카</span><span class="tv__title">공사 전 무료 AI 외벽 진단, 에어레카 프로젝트 50</span>
+              </a>
+          </div>
+          <a class="link-underline tv-more" href="https://www.youtube.com/@roofmanTV/search?query=%EC%97%90%EC%96%B4%EB%A0%88%EC%B9%B4" target="_blank" rel="noopener">AI 진단 영상 채널에서 더 보기 ↗</a>
+        </div>
+      </div>
+    </section>
+
+
+    </div>
+  </main>
+
+  <!-- 시공 영상 배지 (기술공법 페이지는 상담 대신 옥상남TV로) -->
+  <a href="#tv" class="consult-badge consult-badge--tv is-fixed is-hidden" id="consultBadge" data-always aria-label="시공 영상 보기, 옥상남TV">
+    <img class="badge-worker" src="images/pt_worker_3d.webp" alt="" width="240" height="284">
+    <span class="badge-tv__lb">시공 영상 보기<small>옥상남TV</small></span>
+  </a>
+
+  <!-- ===== 푸터 (메인과 동일) ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="images/logo_footer.svg" alt="PENTECH 펜테크" width="142" height="36">
+        </div>
+        <div class="footer__menus">
+          <div><p class="footer__h">기술공법</p><a href="tech.html#roof">지붕 방수</a><a href="tech.html#wall">외벽 보수/방수</a><a href="tech.html#floor">바닥 포장</a><a href="tech.html#polyurea">폴리우레아 방수</a><a href="tech.html#airreka">에어레카 AI 진단</a><a href="index.html#patents">특허 및 인증</a></div>
+          <div><p class="footer__h">회사소개</p><a href="about.html#ceo">CEO 인사말</a><a href="about.html#overview">회사소개</a><a href="about.html#history">연혁</a><a href="about.html#vision">회사비전</a><a href="about.html#esg">ESG 경영</a></div>
+          <div><p class="footer__h">협력 기업</p><a href="partners.html#list">협약사 리스트</a><a href="index.html?type=partner#contact">협약 문의</a></div>
+          <div><p class="footer__h">고객 지원</p><a href="support.html#consult">시공 상담, 견적</a><a href="support.html#faq">자주 묻는 질문</a><a href="support.html#download">자료 다운로드</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>Copyright 펜테크. All rights reserved.</p>
+        <div class="footer__info">
+          <address>
+            <span><b>본사 &amp; 기업부설연구소</b>인천광역시 서해구 보도진로 73번길 10</span>
+            <span><b>제2공장</b>인천광역시 서해구 백범로 810번길 27-1</span>
+            <span><b>고객문의</b>1599-7041</span>
+          </address>
+          <div class="footer__sns">
+            <a href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener" aria-label="펜테크 유튜브, 옥상남TV (새 창)"><svg class="sns-yt" aria-hidden="true" focusable="false" width="77" height="17" viewBox="0 0 77 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_91_88)"> <path d="M24.2729 3.86347L24.0763 2.7909C23.7927 1.54052 22.7737 0.625193 21.4995 0.426778C20.9134 0.335058 20.3405 0.273288 19.7412 0.228364C18.399 0.129157 17.0699 0.0730015 15.7238 0.0467959L14.8901 0.0299494L13.9165 0.0187183C13.89 0.0187183 13.8541 0.0299494 13.8371 0H10.729C10.7082 0.0149747 10.678 0.0187183 10.6496 0.0205902L9.73648 0.0299494L8.88196 0.044924C7.53589 0.0692579 6.20684 0.127285 4.86455 0.22462C4.23689 0.271416 3.63002 0.335058 3.0156 0.436137C1.7357 0.647655 0.741271 1.57983 0.469032 2.83209C0.365052 3.30753 0.28754 3.76987 0.230824 4.26029C0.121172 5.22055 0.0644555 6.16769 0.0304257 7.12982L0.0228636 7.66142C0.0228636 7.66142 0.00962975 7.68014 0.00206757 7.68014V9.34794C0.0190825 9.35356 0.0228636 9.3704 0.0228636 9.38725L0.0304257 9.89826C0.0663461 10.8529 0.121172 11.7963 0.230824 12.7491C0.28943 13.2507 0.365052 13.7243 0.476594 14.2147C0.743161 15.3884 1.66575 16.3018 2.85679 16.547L3.72266 16.6837C4.36166 16.7585 4.98365 16.8035 5.62833 16.8409C6.92524 16.9176 8.20325 16.9663 9.50206 16.985L10.661 17H13.8843L15.0432 16.985L18.9 16.8446L20.6449 16.7061L21.6223 16.5657C22.8682 16.3374 23.8229 15.3996 24.0895 14.1754C24.2256 13.554 24.3126 12.9381 24.3731 12.298C24.4865 11.1037 24.5395 9.91885 24.5489 8.71526C24.5565 7.70447 24.5149 6.71427 24.4525 5.70722L24.271 3.86347H24.2729ZM9.81967 12.1557V4.86115L16.2003 8.50562L9.81967 12.1538V12.1557Z" fill="currentColor"/> <path d="M77 8.47527C77 8.47527 76.9773 8.47901 76.9697 8.47527C76.9546 8.46591 76.9641 8.43783 76.9622 8.41724C76.9452 7.96613 76.8903 7.53186 76.7977 7.09198C76.5973 6.14858 76.1285 5.37551 75.1567 5.09848C74.7484 4.98242 74.34 4.9375 73.9108 4.9375C73.0677 4.9375 72.1961 5.10035 71.593 5.70682C71.0542 6.24778 70.8103 7.08637 70.6931 7.83323C70.6118 8.3536 70.5759 8.85899 70.5759 9.39059V11.6724C70.5778 12.2713 70.6345 12.8441 70.7536 13.4263C70.8406 13.8549 70.971 14.2555 71.1733 14.6392C71.6138 15.4778 72.4079 15.854 73.338 15.9327C74.047 15.9926 74.8391 15.9327 75.4819 15.6294C76.6956 15.0754 76.9981 13.8942 76.9074 12.6382L74.8183 12.5166L74.7559 13.342C74.7276 13.5236 74.6897 13.6958 74.6198 13.8605C74.5196 14.1114 74.3022 14.2761 74.0318 14.3116C73.6121 14.3659 73.2794 14.2574 73.1225 13.8605C73.0355 13.6359 72.9883 13.4076 72.9826 13.1623L72.9391 11.2587L77 11.2549V8.47527ZM72.9372 9.83983L72.9637 7.96051C72.9675 7.64043 73.0015 7.33906 73.1036 7.04144C73.1716 6.84116 73.2964 6.67082 73.4987 6.59969C73.6915 6.5323 73.9014 6.53417 74.098 6.58471C74.4723 6.68205 74.5801 7.09198 74.6368 7.46073L74.7068 8.47527L74.7143 9.83983H72.9372Z" fill="currentColor"/> <path d="M68.8669 5.74813C68.657 5.40558 68.3526 5.15288 67.9613 5.03496C67.5151 4.90206 67.0406 4.88521 66.5888 5.01998C65.5093 5.34007 65.0952 6.27037 65.0763 6.27411C65.0631 6.27598 65.0536 6.27786 65.0536 6.24791V0.716636C65.0593 0.677328 65.0404 0.667969 65.0064 0.667969H62.7226V15.7849L64.719 15.7886L64.9553 14.8321C64.9553 14.8097 64.9667 14.7872 64.9799 14.7816C64.995 14.7741 65.0253 14.7779 65.0366 14.8003C65.5036 15.6745 66.5547 16.0675 67.5227 15.9084C68.3092 15.7793 68.7931 15.2102 69.0654 14.4952C69.3773 13.6753 69.4945 12.5429 69.4945 11.6407L69.4983 9.54795L69.434 7.94192C69.3716 7.20816 69.2506 6.37332 68.8669 5.74813ZM66.9574 13.0576C66.8705 13.6417 66.6719 14.2294 66.031 14.2313C65.6208 14.2313 65.2484 14.0291 65.0555 13.6697V7.62932C65.2087 7.02285 65.7928 6.45381 66.4035 6.6803C66.585 6.74769 66.7098 6.89931 66.7873 7.07339C66.895 7.31672 66.9612 7.56942 66.9763 7.83897L67.0538 9.21102L67.0576 11.6706C67.0576 12.1404 67.0293 12.5859 66.9593 13.0576H66.9574Z" fill="currentColor"/> <path d="M58.8432 13.5993C58.6239 14.0841 57.9471 14.4397 57.5047 14.2132C57.1663 14.041 57.1417 13.53 57.1152 13.1463V5.13859H54.6953V13.1163C54.7029 14.2301 54.8957 15.5572 56.1095 15.8792C56.5348 15.9915 56.9735 15.9915 57.4045 15.896C58.1853 15.7257 58.726 15.1922 59.089 14.5052C59.0984 14.4865 59.1268 14.4828 59.1419 14.4865C59.1532 14.4903 59.1684 14.5071 59.1646 14.5333L59.3669 15.7912L61.2593 15.7856V5.13672H58.8413V13.5993H58.8432Z" fill="currentColor"/> <path d="M46.4129 13.5955C46.2333 13.9718 45.8608 14.2432 45.443 14.2788C45.1349 14.3068 44.8929 14.1533 44.7965 13.8688C44.7152 13.6255 44.7 13.3821 44.683 13.1126V5.13859H42.2631V13.2755C42.2972 14.3424 42.5108 15.5591 43.6602 15.8736C44.1159 15.9971 44.5904 15.9915 45.0498 15.8773C45.7852 15.6939 46.3013 15.1716 46.6492 14.5221C46.6624 14.4978 46.6719 14.4921 46.6889 14.4865C46.7002 14.4847 46.7248 14.4865 46.7267 14.5034L46.9366 15.7912H48.8271V5.13672H46.4091V13.5955H46.4129Z" fill="currentColor"/> <path d="M40.3423 6.19756C39.7563 5.198 38.7392 4.91723 37.6199 4.9322C36.5121 4.94718 35.5196 5.26913 34.9543 6.25746C34.7293 6.65055 34.5875 7.06422 34.4968 7.51159C34.3852 8.05629 34.3134 8.58977 34.3134 9.15319V11.8093C34.3134 12.4027 34.3833 12.9699 34.5024 13.5445C34.8616 15.2853 35.8901 15.9704 37.6596 15.9648C38.7959 15.9611 39.8205 15.6821 40.3915 14.6545C40.7696 13.9732 40.97 12.88 40.9813 12.1088L41.0078 10.4635L40.9813 8.81813C40.9303 7.93275 40.7923 6.96501 40.3442 6.19943L40.3423 6.19756ZM38.5652 12.3035C38.5652 12.7303 38.5331 13.1327 38.4461 13.5426C38.3535 13.9713 38.1474 14.3251 37.6691 14.3344C37.1171 14.3457 36.928 13.8927 36.8448 13.4079C36.7768 13.0054 36.756 12.618 36.756 12.2043V8.71518C36.756 8.17422 36.79 7.42549 37.0169 6.97063C37.1454 6.71419 37.3855 6.56819 37.671 6.57567C38.2003 6.58878 38.3894 7.03989 38.4745 7.52469C38.5406 7.9028 38.5652 8.26594 38.5652 8.65528V12.3016V12.3035Z" fill="currentColor"/> <path d="M34.9165 1.20874L32.5136 1.205L31.4643 5.93325L30.9785 8.43215C30.9747 8.45648 30.9785 8.48269 30.9671 8.4883C30.9558 8.49392 30.9161 8.49392 30.8972 8.48456L30.5569 6.60898L29.3885 1.20312L26.9875 1.20687L29.7421 11.0508V15.7847H32.1279V11.0565L34.9184 1.20687L34.9165 1.20874Z" fill="currentColor"/> <path d="M55.4119 3.1351V1.20898H48.2373L48.2354 3.1351L50.642 3.13697V15.7943L53.009 15.7887L53.0071 3.13697L55.4119 3.1351Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_91_88"> <rect width="77" height="17" fill="white"/> </clipPath> </defs> </svg></a>
+            <a href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="펜테크 네이버 블로그 (새 창)"><svg class="sns-nb" aria-hidden="true" focusable="false" width="59" height="19" viewBox="0 0 59 19" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_91_99)"> <path d="M8.33542 0.0909801C2.88328 0.82262 -0.646647 5.75074 0.0989134 10.8635C0.853308 16.0373 5.70299 19.6084 10.9184 18.9133C16.2097 18.2095 19.9234 13.4086 19.1778 8.17212C18.4553 3.10464 13.7292 -0.633692 8.33542 0.0909801ZM11.3512 13.9573L8.18524 9.54482L8.05097 13.9521L5.08816 13.9486V5.06091L7.9644 5.04349L11.3247 9.74515L11.3707 5.05046L14.2699 5.05917V13.9399L11.353 13.959L11.3512 13.9573Z" fill="currentColor"/> <path d="M56.8552 5.75593C56.8393 5.99284 56.8234 6.27505 56.7386 6.22104L56.3799 5.98936C54.3835 4.69505 51.7564 5.29778 50.4631 7.27495C49.2264 9.16328 49.4031 11.6178 50.9631 13.2535C52.5267 14.8927 54.9648 15.0931 56.8198 13.6141C56.8605 15.1558 55.698 16.2794 54.1132 16.241C53.1733 16.2184 52.4507 16.0633 51.6433 15.546L50.8218 17.3193C52.8959 18.3105 54.7704 18.2182 56.6909 17.6085C58.1131 16.7828 58.9965 15.3247 58.9965 13.6455V5.76812C58.2474 5.44063 57.493 5.45456 56.8534 5.75593H56.8552ZM54.6008 12.4452C53.1521 12.602 52.0532 11.4192 51.949 10.158C51.8394 8.82882 52.8306 7.5049 54.2934 7.45787C55.6874 7.41432 56.705 8.517 56.7951 9.8026C56.8781 10.9959 56.0425 12.2884 54.6008 12.4452Z" fill="currentColor"/> <path d="M25.8932 6.14134L25.8844 2.3072L23.5435 2.23926L23.547 14.4507L25.4745 14.4333C25.6052 14.4333 25.8826 13.9751 25.9427 13.8358C27.7977 15.1335 30.3489 14.982 31.9266 13.0902C33.5873 11.0991 33.3948 8.1969 31.5715 6.44967C29.9761 4.92194 27.6264 4.84529 25.8932 6.14308V6.14134ZM28.2359 12.5937C26.6317 12.5624 25.6918 11.2454 25.7112 9.91451C25.7307 8.6115 26.6953 7.37816 28.1599 7.31371C29.6387 7.24925 30.7464 8.43904 30.8312 9.79257C30.9178 11.1775 29.8807 12.6268 28.2377 12.5937H28.2359Z" fill="currentColor"/> <path d="M43.5093 5.36077C41.6613 5.41652 40.0907 6.4861 39.3822 7.98597C38.6101 9.62345 38.831 11.5501 40.0536 12.8322C41.0023 13.8286 41.9475 14.4714 43.458 14.5237C46.2495 14.6195 48.4279 12.4751 48.3978 9.88997C48.3678 7.32575 46.1965 5.2789 43.5093 5.36077ZM43.7549 12.5065C42.3768 12.5622 41.2496 11.4107 41.2267 9.99275C41.2037 8.59392 42.2496 7.4233 43.5941 7.38323C44.8926 7.34491 46.0816 8.42147 46.1028 9.90739C46.1241 11.3707 45.0251 12.4559 43.7549 12.5065Z" fill="currentColor"/> <path d="M37.7444 12.734L36.8399 12.0791L36.8469 2.32908L34.4954 2.24023L34.5149 12.5616C34.5149 13.3281 35.1933 13.9935 35.6968 14.2339C36.3063 14.5248 37.384 14.5736 37.8575 14.213C38.0112 13.7827 38.0307 12.9396 37.748 12.734H37.7444Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_91_99"> <rect width="59" height="19" fill="white"/> </clipPath> </defs> </svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 검색 -->
+  <div class="modal modal--search" id="searchModal" role="dialog" aria-modal="true" aria-label="사이트 검색" hidden>
+    <div class="modal__dim" data-close></div>
+    <div class="modal__panel">
+      <div class="search__bar">
+        <img src="images/search.svg" alt="" width="22" height="22">
+        <input type="search" id="searchInput" placeholder="궁금한 내용을 검색해 보세요" aria-label="검색어">
+        <button type="button" class="modal__close" data-close aria-label="닫기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="search__keys" id="searchKeys"></div>
+      <ul class="search__results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <script src="js/menu.js"></script>
+  <script src="js/partners.js"></script>
+  <script src="js/sub.js"></script>
+</body>
+</html>

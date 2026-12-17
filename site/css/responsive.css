@@ -1,0 +1,415 @@
+/* =========================================================
+   ㈜펜테크 반응형
+   데스크톱(1181px 이상)은 그대로 두고, 그보다 좁을 때만 덮어씀
+   - 1180px 이하: 상단 메뉴를 햄버거 + 전체 화면 메뉴로
+   - 1024px 이하: 태블릿 (세로 메뉴는 위로, 여러 칸은 2칸으로)
+   - 768px 이하: 모바일 (대부분 1칸)
+   - 480px 이하: 작은 휴대폰 (글자 크기만 한 번 더)
+   ========================================================= */
+
+.nav__burger { display: none; }
+
+/* ================= 1180px 이하: 햄버거 메뉴 ================= */
+@media (max-width: 1180px) {
+  body { min-width: 0; }
+
+  .nav__inner { grid-template-columns: auto 1fr; }
+  .nav__icons { justify-self: end; align-items: center; gap: 24px; }
+  .nav__panel { display: none; }
+
+  .nav__burger { display: grid; align-content: center; gap: 5px; width: 28px; height: 28px; cursor: var(--cursor-brush-down); }
+  .nav__burger span { display: block; height: 1.5px; background: currentColor; transition: transform .35s var(--ease), opacity .2s; }
+  body.is-menu .nav__burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  body.is-menu .nav__burger span:nth-child(2) { opacity: 0; }
+  body.is-menu .nav__burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* 메뉴가 열리면 상단 띠는 흰 바탕 */
+  body.is-menu { overflow: hidden; }
+  body.is-menu .nav { background: #fff; color: var(--black); box-shadow: 0 1px 0 var(--line); }
+  body.is-menu .nav .nav__logo img, body.is-menu .nav .nav__icon img { filter: none; }
+
+  /* 전체 화면 메뉴 */
+  .nav__menu {
+    position: fixed; top: 62px; left: 0; right: 0; bottom: 0; z-index: 1;
+    display: block; overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px var(--pad) 64px; background: #fff; color: var(--black);
+    font-family: var(--kr); letter-spacing: -.4px;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .3s, transform .4s var(--ease), visibility 0s .4s;
+  }
+  body.is-menu .nav__menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav__item { display: block; justify-items: start; width: auto; padding: 24px 0 26px; border-bottom: 1px solid var(--line); }
+  .nav__item > a { display: inline-block; margin: 0; padding: 0; font-size: 22px; font-weight: 500; }
+  .nav__item > a::after { display: none; }
+  .nav .nav__item > a:hover, .nav .nav__item > a:focus-visible { color: var(--navy); }
+  .nav__item > a[aria-current="page"] { color: var(--navy); }
+
+  .nav__sub, .nav__item > .nav__sub, .nav__item > .nav__sub--group {
+    position: static; height: auto; margin: 16px 0 0; transform: none; visibility: visible;
+    flex-direction: row; flex-wrap: wrap; gap: 10px 24px; white-space: normal; font-size: 16px;
+  }
+  .nav__sub li, .nav.is-open .nav__sub li { opacity: 1; transform: none; transition: none; }
+  .nav .nav__sub a:hover { transform: none; }
+  .nav__item > .nav__sub--group { flex-direction: column; gap: 14px; }
+  .nav__grp { grid-template-columns: 88px 1fr; }
+  .nav__grp-items { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  .nav__extra { padding-top: 14px; }
+
+  /* 상담 배지는 조금 작게 */
+  .consult-badge.is-fixed:not(.consult-badge--tv) { width: 84px; height: 84px; font-size: 12px; right: 16px; bottom: 16px; }
+  /* 옥상남TV 배지: 동그라미, 작업자, 글자를 통째로 같은 비율로 줄여 서로 겹치지 않게 */
+  .consult-badge--tv.is-fixed { zoom: .85; }
+}
+
+/* ================= 1024px 이하: 태블릿 ================= */
+@media (max-width: 1024px) {
+  :root { --pad: 32px; }
+
+  .title-56 { white-space: normal; font-size: 44px; }
+  .title-44 { font-size: 36px; letter-spacing: -1.2px; }
+
+  /* ----- 하위 페이지: 왼쪽 세로 메뉴는 위로 올려 가로 탭으로 ----- */
+  .subtabs { position: static; width: auto; padding: 48px var(--pad) 0; pointer-events: auto; }
+  .subtabs__inner { position: static; }
+  .snb__title { margin-bottom: 20px; font-size: 32px; }
+  .snb__list { flex-direction: row; overflow-x: auto; scrollbar-width: none; border-top: 0; border-bottom: 1px solid var(--line); }
+  .snb__list::-webkit-scrollbar { display: none; }
+  .subtabs a { flex: none; padding: 12px 18px; border-bottom: 0; }
+  .subtabs a::after { display: none; }
+  .snb__list a[href="#tv"] { margin-top: 0; border-top: 0; }
+  .sublayout .sec > .container { padding-left: var(--pad); }
+
+  .sec { padding: 96px 0; }
+  .sec__head { grid-template-columns: 1fr; gap: 20px; align-items: start; }
+  .sec__desc { justify-self: start; max-width: none; }
+  .sec__body { margin-top: 48px; }
+  .sec .title-56 { font-size: 34px; }
+
+  .cards, .cards--4 { grid-template-columns: repeat(2, 1fr); }
+  .facts { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+  .facts--3 { grid-template-columns: repeat(3, 1fr); }
+  .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts--3 .fact:nth-child(3) { padding-left: 28px; border-left: 1px solid var(--line); }
+  .fact__num { font-size: 44px; }
+
+  .cta__inner { flex-direction: column; align-items: flex-start; padding: 80px var(--pad); }
+
+  /* ----- 메인 ----- */
+  .hero { height: min(818px, 100svh); min-height: 560px; }
+  .hero__title, .hero__list, .hero__progress { left: var(--pad); }
+  .hero__sound { left: calc(var(--pad) + 256px); }
+  .hero__title { right: var(--pad); bottom: 104px; }
+  .hero__title h2 { font-size: 44px; }
+  .hero__list { top: 104px; width: auto; right: var(--pad); }
+  .consult-badge:not(.is-fixed) { top: auto; bottom: 40px; right: var(--pad); width: 104px; height: 104px; font-size: 13px; }
+
+  .slogan { height: auto; padding: 96px 0; }
+  .slogan__text { position: static; font-size: 68px; letter-spacing: -3px; }
+
+  .patents { padding: 96px 0 80px; }
+  .stat__num { font-size: 48px; }
+  .certs { margin-top: 64px; }
+
+  .banner__link { height: auto; }
+  .banner__img { width: 320px; height: 200px; }
+  .banner__title { font-size: 26px; }
+  .banner__link .pill { display: none; }
+
+  .expertise { height: auto; padding: 96px 0; }
+  .expertise .container { height: auto; }
+  .tech { position: static; margin-top: 48px; }
+  .tech__media { display: none; }
+  .tech__list { margin-left: 0; }
+  .tech__item { height: 108px; }
+  .tech__item::after, .tech__item::before { top: 88px; }
+  .tech__name { font-size: 56px; letter-spacing: -2px; }
+  .tech__cta { top: 24px; }
+
+  .ba { padding: 96px 0; }
+  .ba__stage { height: 420px; margin-top: 48px; }
+
+  .partner__inner { height: auto; padding: 96px var(--pad); flex-direction: column; gap: 40px; }
+  .partner__btns { margin-top: 0; }
+
+  .contact__inner { grid-template-columns: 1fr; gap: 56px; padding: 96px var(--pad); }
+  .contact__label { margin-top: 40px; }
+
+  /* ----- 회사 소개 ----- */
+  .ov::before { left: 0; }
+  .overview { grid-template-columns: 1fr; gap: 48px; }
+  .overview__quote { font-size: 34px; }
+  .sols__grid { grid-template-columns: repeat(2, 1fr); }
+  .ceo { grid-template-columns: 1fr; gap: 48px; }
+  .ceo__headline { position: static; font-size: 34px; }
+  .vision__statement { font-size: 32px; }
+  .vision__cards { grid-template-columns: repeat(2, 1fr); }
+  .vision__cards .card { min-height: 300px; padding-top: 56px; }
+  .vision__cards .card + .card { border-left: 0; }
+  .history { grid-template-columns: 1fr; gap: 0; }
+  .history__eras { display: none; }
+  .esg__grid { grid-template-columns: repeat(2, 1fr); }
+  .esg__photo { min-height: 280px; }
+  .places { grid-template-columns: 1fr; }
+
+  /* ----- 기술공법 ----- */
+  .bldg__text { grid-template-columns: 1fr; row-gap: 0; }
+  .bldg__tv { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 28px; }
+  .bldg__stage { height: 600px; }
+  .bv { --bv: 600px; width: var(--bv); height: var(--bv); margin: calc(var(--bv) / -2) 0 0 calc(var(--bv) / -2); }
+  .mk__lb { font-size: 14px; }
+  .mk__lb small { display: none; }
+
+  .tech-sec__top, .tech-sec__grid, .floor-pair { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .tk-block { margin-top: 88px; }
+  .tk-h__t { font-size: 26px; }
+  .tk-why, .tk-photos, .tk-specs { grid-template-columns: repeat(2, 1fr); }
+  .tk-steps { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+  .tk-steps--sq { grid-template-columns: repeat(2, 1fr); }
+  .tk-keys { grid-template-columns: 1fr; }
+  .tk-key.has-img { grid-template-columns: 1fr; gap: 28px; }
+  .tk-ba__row { grid-template-columns: 1fr; gap: 20px; }
+  .tk-pat.has-img { grid-template-columns: repeat(3, 1fr); }
+  .tk-pat { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(min(var(--n, 4), 3), 1fr); row-gap: 32px; }
+  .cases { grid-template-columns: repeat(2, 1fr); }
+  .tv { grid-template-columns: repeat(2, 1fr); }
+  .tv-hero { flex-direction: column; align-items: flex-start; padding: 44px 36px 40px; }
+  .tech-tabs { overflow-x: auto; scrollbar-width: none; }
+  .tech-tabs::-webkit-scrollbar { display: none; }
+  .tech-tab { flex: none; margin-right: 32px; }
+
+  /* ----- 협력 기업 ----- */
+  .plist__facts { justify-self: start; }
+  .plist__grid { grid-template-columns: minmax(0, 1fr); }
+  .pmap { position: relative; top: auto; width: min(420px, 100%); margin: 0 auto; }
+  .join-hero { padding: 56px 40px 48px; }
+  .join-hero .sec__head { margin-bottom: 56px; }
+
+  /* ----- 고객 지원 ----- */
+  .consult-form { grid-template-columns: 1fr; gap: 48px; }
+
+  /* ----- 푸터 ----- */
+  .footer__top { grid-template-columns: 1fr; gap: 48px; padding: 64px 0 48px; }
+  .footer__menus { grid-template-columns: repeat(4, 1fr); }
+  .footer__bottom { grid-template-columns: 1fr; gap: 20px; padding-bottom: 64px; }
+}
+
+/* ================= 768px 이하: 모바일 ================= */
+@media (max-width: 768px) {
+  :root { --pad: 20px; }
+  html { scroll-padding-top: 62px; }
+
+  .title-56, .sec .title-56 { font-size: 30px; letter-spacing: -1px; }
+  .title-44 { font-size: 28px; letter-spacing: -1px; }
+  .sub { font-size: 15px; }
+
+  .nav__drop--end { display: none; }
+  .consult-badge.is-fixed:not(.consult-badge--tv) { width: 72px; height: 72px; font-size: 11px; gap: 2px; right: 12px; bottom: 12px; }
+  .consult-badge.is-fixed:not(.consult-badge--tv) svg { width: 12px; height: 12px; }
+  .consult-badge--tv.is-fixed { zoom: .7; right: 16px; bottom: 16px; }   /* 스토어(준비 중) 아이콘은 숨김 */
+  .nav__icons { gap: 20px; }
+
+  .subtabs { padding-top: 36px; }
+  .snb__title { font-size: 28px; }
+  .subtabs a { padding: 12px 14px; font-size: 14px; }
+
+  .sec { padding: 72px 0; }
+  .sec__desc { font-size: 16px; }
+  .sec__body { margin-top: 36px; }
+
+  .cards, .cards--2, .cards--4 { grid-template-columns: 1fr; gap: 16px; }
+  .card { padding: 28px 24px 32px; }
+  .card__img { margin: -28px -24px 10px; }
+  .card__title { font-size: 20px; }
+  .facts, .facts--3 { grid-template-columns: 1fr 1fr; }
+  .facts--3 .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fact { padding: 20px 0 0 20px; }
+  .fact__num { font-size: 36px; }
+  .photo--wide { aspect-ratio: 16 / 9; }
+  .photo-pair { grid-template-columns: 1fr; }
+
+  .steps, .steps[style] { grid-template-columns: 1fr 1fr; }
+  .steps__title, .steps { margin-top: 56px; }
+  .tech-sec__ctas, .cta__btns { flex-wrap: wrap; }
+  .cta__inner { padding: 64px var(--pad); }
+
+  /* 폼 */
+  .form__grid { grid-template-columns: 1fr; row-gap: 28px; margin-top: 36px; }
+  .form__bottom { flex-direction: column; align-items: stretch; gap: 24px; }
+  .form__bottom .pill { justify-content: space-between; }
+  .check { width: auto; }
+  .chips { flex-wrap: wrap; }
+  .contact__tel { font-size: 44px; }
+
+  /* ----- 메인 ----- */
+  .hero { min-height: 520px; }
+  .hero__list { display: none; }
+  .hero__title { bottom: 96px; }
+  .hero__title h2 { font-size: 32px; letter-spacing: -1px; }
+  .hero__title p { font-size: 14px; }
+  .hero__progress { width: 160px; bottom: 56px; }
+  .hero__sound { left: calc(var(--pad) + 176px); bottom: 43px; }
+  .consult-badge:not(.is-fixed) { display: none; }
+
+  .slogan { padding: 72px 0; }
+  .slogan__text { left: 0; font-size: 40px; letter-spacing: -1.6px; gap: 6px; }
+
+  .patents { padding: 72px 0 64px; }
+  .stats { grid-template-columns: 1fr; margin-top: 40px; }
+  .stat, .stat:first-child { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .stat__num { font-size: 44px; }
+  .certs { margin-top: 48px; }
+  .certs__hint { display: none; }
+  .certs .chip { padding: 8px 12px; font-size: 13px; }
+  .certs .chips { gap: 6px; flex-wrap: nowrap; }
+  .cert { width: 200px; }
+  .cert__img { height: 280px; }
+  .cert__img img { width: 168px; height: 244px; }
+
+  .banner__link { flex-direction: column; align-items: stretch; padding: 0 0 32px; }
+  .banner__link::after { display: none; }
+  .banner__img { width: 100%; height: 200px; }
+  .banner__text { margin: 24px var(--pad) 0; }
+  .banner__title { font-size: 24px; }
+  .banner__desc { font-size: 15px; }
+
+  .expertise { padding: 72px 0; }
+  .expertise__lead { font-size: 18px; }
+  .tech { margin-top: 32px; }
+  .tech__item { height: 84px; }
+  .tech__item::after, .tech__item::before { top: 68px; }
+  .tech__name { font-size: 34px; letter-spacing: -1.2px; }
+  .tech__dot { width: 12px; height: 12px; margin-left: 12px; }
+  .tech__cta { top: 14px; font-size: 14px; }
+
+  .ba { padding: 72px 0; }
+  .ba__stage { height: 280px; margin-top: 32px; }
+  .ba__chip { top: 14px; font-size: 13px; padding: 5px 10px; }
+  .ba__knob { width: 44px; height: 44px; }
+
+  .partner__inner { padding: 72px var(--pad); }
+  .partner__btns { flex-wrap: wrap; }
+
+  .contact__inner { padding: 72px var(--pad); }
+
+  /* ----- 회사 소개 ----- */
+  .overview__quote, .ceo__headline, .vision__statement { font-size: 26px; letter-spacing: -.8px; }
+  .overview__text, .ceo__body p { font-size: 16px; }
+  .ov__card { padding: 4px 20px; }
+  .info div { grid-template-columns: 96px 1fr; font-size: 15px; }
+  .sols__grid, .esg__grid { grid-template-columns: 1fr; gap: 16px; }
+  .sol { min-height: 0; padding: 28px 24px; }
+  .vision__cards { grid-template-columns: 1fr; }
+  .vision__cards .card { min-height: 0; padding: 36px 24px; }
+  .history__list { padding-left: 28px; }
+  .year { grid-template-columns: 1fr; gap: 12px; }
+  .year::before { left: -27px; top: 30px; }
+  .year__num { font-size: 32px; }
+  .year__items li { font-size: 15px; }
+  .esg .card { min-height: 0; }
+  .place { padding: 0 20px 28px; }
+  .place__map { margin: 0 -20px 16px; }
+  .place__name { font-size: 20px; }
+
+  /* ----- 기술공법 ----- */
+  .bldg { padding: 36px 0 40px; }
+  .bldg__desc { font-size: 15px; }
+  .bldg__tv { min-width: 0; width: 100%; }
+  .bldg__stage { --bv: min(100vw - 56px, 420px); height: calc(var(--bv) + 24px); }
+  .bv { --bv: inherit; }
+  .mk__lb { height: 32px; top: -16px; padding-right: 10px; gap: 8px; font-size: 13px; }
+  .mk__lb b { width: 30px; height: 30px; font-size: 12px; }
+  .mk__line { width: 22px; }
+  .mk--r .mk__lb { left: 27px; }
+  .mk--l .mk__lb { right: 27px; }
+  .mk__lb { padding-right: 8px; font-size: 12px; }
+  /* 드론 말풍선은 화면 밖으로 나가지 않게 왼쪽으로 */
+  .mk[data-mk="drone"] .mk__line { left: auto; right: 5px; }
+  .mk[data-mk="drone"] .mk__lb { left: auto; right: 27px; }
+
+  .tech-sec__catch { font-size: 19px; }
+  .tech-sec__problem { font-size: 16px; }
+  .tk-block { margin-top: 64px; }
+  .tk-h { grid-template-columns: 40px 1fr; column-gap: 12px; }
+  .tk-h__t { font-size: 22px; }
+  .tk-h__lead { font-size: 15px; }
+  .tk-h + * { margin-top: 32px; }
+  .tk-why, .tk-photos, .tk-specs { grid-template-columns: 1fr; }
+  .tk-steps, .tk-steps--sq { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .tk-key { padding: 28px 22px 30px; }
+  .tk-ba__imgs { height: 140px; }
+  .tk-chain { flex-direction: column; }
+  .tk-chain li + li { margin: 4px 0 0; }
+  .tk-chain li:not(:last-child)::after { right: 20px; transform: rotate(135deg); }
+  .tk-pat.has-img { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+  .tk-table { display: block; overflow-x: auto; font-size: 14px; }
+  .tk-table th, .tk-table td { padding: 14px 12px; min-width: 96px; }
+  .tk-split { flex-direction: column; gap: 6px; padding: 22px 24px; margin-top: 80px; }
+  .tk-split__name { font-size: 22px; }
+  .compare__row b { font-size: 30px; }
+  .cases { grid-template-columns: 1fr; }
+  .cases__head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .tv, .tv--grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+  .tv__title { font-size: 14px; }
+  .tv-hero { padding: 32px 22px; }
+  .tv-yt { height: 50px; padding: 0 18px; }
+  .tech-tab { font-size: 16px; margin-right: 24px; }
+  .tv-tabs .tech-tab small { display: none; }
+
+  /* ----- 협력 기업 ----- */
+  .plist__facts { gap: 40px; }
+  .plist__facts .fact__num { font-size: 36px; }
+  .plist__tools { flex-direction: column; align-items: stretch; gap: 8px; }
+  .plist__search { width: 100%; }
+  .plist .ptable { font-size: 14px; }
+  .plist .ptable th:nth-child(3), .plist .ptable td:nth-child(3) { display: none; }   /* 전화번호 칸은 숨김 (주소, 이름이 먼저) */
+  .plist .ptable th:nth-child(2) { width: 38%; }
+  .join-hero { padding: 40px 20px 28px; }
+  .join-hero .sec__head { margin-bottom: 40px; }
+
+  /* ----- 고객 지원 ----- */
+  .consult-form { margin-top: 64px; padding-top: 48px; }
+  .dl__row { grid-template-columns: 1fr auto; gap: 4px 16px; padding: 20px 0; }
+  .dl__type { grid-column: 1; grid-row: 1; }
+  .dl__cat { grid-column: 1; grid-row: 2; font-size: 14px; }
+  .dl__name { grid-column: 1; grid-row: 3; font-size: 16px; }
+  .dl__btn { grid-column: 2; grid-row: 1 / 4; padding: 9px 14px; }
+  .faq summary { grid-template-columns: 28px 1fr 20px; gap: 8px; padding: 20px 0; font-size: 16px; }
+  .faq__a { padding: 18px 20px 20px; font-size: 15px; }
+
+  /* ----- 모달 ----- */
+  .modal__panel { width: calc(100% - 24px); max-height: calc(100vh - 48px); padding: 24px 20px 20px; }
+  .modal--search { padding-top: 72px; }
+  .modal--search .modal__panel { width: calc(100% - 24px); padding: 18px 18px; }
+  .modal__title { font-size: 26px; }
+  .modal__tools { flex-direction: column; align-items: stretch; }
+  .modal__search { width: 100%; }
+  .search__bar input { font-size: 17px; }
+
+  /* ----- 푸터 ----- */
+  .footer__menus { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+  .footer__info { flex-direction: column; gap: 24px; }
+  .footer__bottom address { gap: 8px; line-height: 1.55; }
+  .footer__bottom b { display: block; color: var(--black); }
+}
+
+/* ================= 480px 이하: 작은 휴대폰 ================= */
+@media (max-width: 480px) {
+  .hero__title h2 { font-size: 28px; }
+  .slogan__text { font-size: 34px; }
+  .tech__name { font-size: 28px; }
+  .tech__cta .txt, .tech__cta { font-size: 13px; }
+  .steps, .steps[style] { grid-template-columns: 1fr; }
+  .tv, .tv--grid { grid-template-columns: 1fr; }
+  .contact__tel { font-size: 38px; }
+}
+
+/* ================= 영문 페이지: 영어는 글자가 길어 큰 제목과 칩을 조금 더 줄임 ================= */
+html[lang="en"] .tech__name { font-size: min(84px, 5.4vw); letter-spacing: -2.4px; }
+@media (max-width: 1024px) { html[lang="en"] .tech__name { font-size: 48px; } }
+@media (max-width: 768px) {
+  html[lang="en"] .tech__name { font-size: 28px; letter-spacing: -.8px; }
+  html[lang="en"] .certs .chips { flex-wrap: wrap; }
+  .pill { white-space: normal; max-width: 100%; text-align: left; }   /* 긴 버튼 글자는 두 줄로 */
+  .pill__icon { flex: none; }
+}

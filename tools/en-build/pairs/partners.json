@@ -1,0 +1,182 @@
+[
+ [
+  "<title>펜테크</title>",
+  "<title>Pentech</title>"
+ ],
+ [
+  "content=\"전국 92곳 펜테크 협약 시공사 리스트와 협약 문의\"",
+  "content=\"Pentech's 92 partner contractors nationwide, and partnership inquiries\""
+ ],
+ [
+  "aria-label=\"협력 기업 바로가기\"",
+  "aria-label=\"Partners sections\""
+ ],
+ [
+  "data-roll=\"92\" data-unit=\"곳\">92곳</p><p class=\"fact__label\">협약 시공사</p>",
+  "data-roll=\"92\" data-unit=\"곳\">92</p><p class=\"fact__label\">Partner contractors</p>"
+ ],
+ [
+  "data-roll=\"12\" data-unit=\"개\">12개</p><p class=\"fact__label\">광역 시·도</p>",
+  "data-roll=\"12\" data-unit=\"개\">12</p><p class=\"fact__label\">Provinces and metropolitan cities</p>"
+ ],
+ [
+  "</svg>전국 보기</button>",
+  "</svg>View all</button>"
+ ],
+ [
+  "aria-label=\"지역별 협약사 지도. 숫자가 있는 지역을 누르면 그 지역 협약사만 봅니다\"",
+  "aria-label=\"Partner map by region. Select a region with a number to see only its partners\""
+ ],
+ [
+  "<title>제주특별자치도</title>",
+  "<title>Jeju Special Self-Governing Province</title>"
+ ],
+ [
+  "<title>경상남도</title>",
+  "<title>Gyeongsangnam-do</title>"
+ ],
+ [
+  "<title>경상북도</title>",
+  "<title>Gyeongsangbuk-do</title>"
+ ],
+ [
+  "<title>전라남도</title>",
+  "<title>Jeollanam-do</title>"
+ ],
+ [
+  "<title>전라북도</title>",
+  "<title>Jeollabuk-do</title>"
+ ],
+ [
+  "<title>충청남도</title>",
+  "<title>Chungcheongnam-do</title>"
+ ],
+ [
+  "<title>충청북도</title>",
+  "<title>Chungcheongbuk-do</title>"
+ ],
+ [
+  "<title>강원도</title>",
+  "<title>Gangwon-do</title>"
+ ],
+ [
+  "<title>경기도</title>",
+  "<title>Gyeonggi-do</title>"
+ ],
+ [
+  "<title>세종특별자치시</title>",
+  "<title>Sejong</title>"
+ ],
+ [
+  "<title>울산광역시</title>",
+  "<title>Ulsan</title>"
+ ],
+ [
+  "<title>대전광역시</title>",
+  "<title>Daejeon</title>"
+ ],
+ [
+  "<title>광주광역시</title>",
+  "<title>Gwangju</title>"
+ ],
+ [
+  "<title>인천광역시</title>",
+  "<title>Incheon</title>"
+ ],
+ [
+  "<title>대구광역시</title>",
+  "<title>Daegu</title>"
+ ],
+ [
+  "<title>부산광역시</title>",
+  "<title>Busan</title>"
+ ],
+ [
+  "<title>서울특별시</title>",
+  "<title>Seoul</title>"
+ ],
+ [
+  "검색 결과가 없습니다. 다른 이름이나 지역으로 찾아보세요.",
+  "No results found. Try another name or region."
+ ],
+ [
+  "aria-label=\"협약사 목록 페이지\"",
+  "aria-label=\"Partner list pages\""
+ ],
+ [
+  "지속가능한 상생을 위한<br>협력 파트너를 기다립니다<i class=\"sq-dot\"",
+  "We are looking for partners<br>for sustainable, shared growth<i class=\"sq-dot\""
+ ],
+ [
+  "펜테크는 공정한 계약과 기술 공유로 협력사와 함께 성장합니다. 펜테크 공법으로 시공하고 싶은 업체라면 협약을 문의해 주세요.",
+  "Pentech grows together with its partners through fair contracts and shared technology. If your company wants to build with Pentech methods, contact us about a partnership."
+ ],
+ [
+  "<p class=\"card__title\">공정한 계약</p><p class=\"card__text\">ESG 경영의 하나로 협력사 상생과 공정 계약을 원칙으로 삼고 있습니다.</p>",
+  "<p class=\"card__title\">Fair contracts</p><p class=\"card__text\">As part of our ESG management, shared growth with partners and fair contracts are our principles.</p>"
+ ],
+ [
+  "<p class=\"card__title\">검증된 공법</p><p class=\"card__text\">특허와 환경표지 인증을 받은 루프가드, 월터가드, 펜터가드 등 펜테크 공법을 함께 씁니다.</p>",
+  "<p class=\"card__title\">Proven methods</p><p class=\"card__text\">Partners use Pentech methods such as Roof Guard, Wallter Guard and Penter Guard, backed by patents and eco-label certification.</p>"
+ ],
+ [
+  "<p class=\"card__title\">함께 만드는 기준</p><p class=\"card__text\">2023년 50개 업체가 참여한 ‘K-방수 선포식’처럼, 방수 업계의 기준을 함께 높여 갑니다.</p>",
+  "<p class=\"card__title\">Standards we set together</p><p class=\"card__text\">As with the 2023 ‘K-Waterproofing Declaration’ joined by 50 companies, we raise the standards of the waterproofing industry together.</p>"
+ ],
+ [
+  "<p class=\"steps__title\">협약 문의 순서</p>",
+  "<p class=\"steps__title\">How a partnership inquiry works</p>"
+ ],
+ [
+  "<b>문의 남기기</b><p>담당자명, 업체명, 연락처, 이메일과 문의 내용을 적어 주세요</p>",
+  "<b>Send an inquiry</b><p>Enter the contact person, company name, phone number, email and your message</p>"
+ ],
+ [
+  "<b>담당자 연락</b><p>펜테크 담당자가 내용을 확인하고 연락드립니다</p>",
+  "<b>We contact you</b><p>A Pentech representative reviews your inquiry and gets in touch</p>"
+ ],
+ [
+  "<b>협약 상담</b><p>시공 지역과 분야, 협약 조건을 함께 협의합니다</p>",
+  "<b>Partnership consultation</b><p>Together we discuss construction regions, fields and partnership terms</p>"
+ ],
+ [
+  ">협약 문의하기 <span",
+  ">Send a partnership inquiry <span"
+ ],
+ [
+  ">전화 문의 1599-7041<",
+  ">Call 1599-7041<"
+ ],
+ [
+  "<b>본사 &amp; 기업부설연구소</b>",
+  "<b>Head Office &amp; Corporate R&amp;D Center</b>"
+ ],
+ [
+  "인천광역시 서해구 보도진로 73번길 10",
+  "인천광역시 서해구 보도진로 73번길 10"
+ ],
+ [
+  "<th>지역</th>",
+  "<th>Region</th>"
+ ],
+ [
+  "<th>협약사명</th>",
+  "<th>Partner</th>"
+ ],
+ [
+  "<th>전화번호</th>",
+  "<th>Phone</th>"
+ ],
+ [
+  "<th>주소</th>",
+  "<th>Address</th>"
+ ],
+ [
+  "placeholder=\"협약사명, 주소 검색\"",
+  "placeholder=\"Search by name or address\""
+ ],
+ [
+  "aria-label=\"협약사 검색\"",
+  "aria-label=\"Search partners\""
+ ]
+]

@@ -1,0 +1,214 @@
+[
+ [
+  "<title>펜테크</title>",
+  "<title>Pentech</title>"
+ ],
+ [
+  "content=\"펜테크 시공 상담, 자주 묻는 질문, 시방서 자료 다운로드\"",
+  "content=\"Pentech consultation, FAQ and specification downloads\""
+ ],
+ [
+  "aria-label=\"고객 지원 바로가기\"",
+  "aria-label=\"Support sections\""
+ ],
+ [
+  "어디에 시공할지 몰라도 괜찮습니다. 건물 상태를 남겨 주시면 담당자가 확인하고 알맞은 공법을 제안해 드립니다.",
+  "Not sure where the work is needed? That's fine. Tell us about your building's condition, and our staff will review it and suggest the right method."
+ ],
+ [
+  "alt=\"지붕에서 방수재를 바르는 작업자\"",
+  "alt=\"Worker applying waterproofing material on a roof\""
+ ],
+ [
+  "지붕, 외벽, 바닥의 방수와 보수 공사를 상담하고 견적을 받아 보세요.",
+  "Get a consultation and a quote for waterproofing and repair work on roofs, exterior walls and floors."
+ ],
+ [
+  "<span class=\"card__more\">상담 신청하기",
+  "<span class=\"card__more\">Request consultation"
+ ],
+ [
+  "alt=\"건물 외벽을 스캔하는 드론\"",
+  "alt=\"Drone scanning a building's exterior wall\""
+ ],
+ [
+  "<p class=\"card__title\">무료 AI 진단</p>",
+  "<p class=\"card__title\">Free AI Diagnosis</p>"
+ ],
+ [
+  "에어레카 PROJECT 50. AI 외벽 균열 진단 무료 서비스로, 50개 단지를 한정 선정합니다.",
+  "AIREKA PROJECT 50. A free AI exterior wall crack diagnosis service, limited to 50 selected apartment complexes."
+ ],
+ [
+  "<span class=\"card__more\">진단 신청하기",
+  "<span class=\"card__more\">Apply for diagnosis"
+ ],
+ [
+  "<p class=\"steps__title\">상담 순서</p>",
+  "<p class=\"steps__title\">How it works</p>"
+ ],
+ [
+  "<b>문의 남기기</b><p>문의 유형과 연락처, 건물 상태를 적어 주세요</p>",
+  "<b>Send an inquiry</b><p>Tell us the inquiry type, your contact details and the building's condition</p>"
+ ],
+ [
+  "<b>담당자 연락</b><p>펜테크 담당자가 내용을 확인하고 연락드립니다</p>",
+  "<b>We contact you</b><p>A Pentech staff member reviews your inquiry and gets in touch</p>"
+ ],
+ [
+  "<b>공법 제안</b><p>현장을 보고 건물에 알맞은 공법을 제안해 드립니다</p>",
+  "<b>Method proposal</b><p>We check the site and propose the right method for your building</p>"
+ ],
+ [
+  "상담 신청서<i class=\"sq-dot\"",
+  "Consultation form<i class=\"sq-dot\""
+ ],
+ [
+  "<p class=\"contact__label\">전화 상담</p>",
+  "<p class=\"contact__label\">Call us</p>"
+ ],
+ [
+  "시공 상담과 무료 AI 진단(PROJECT 50)을<br>이 양식 하나로 남길 수 있습니다.",
+  "Request a consultation or the free AI diagnosis<br>(PROJECT 50) with this one form."
+ ],
+ [
+  ">문의 유형 *<",
+  ">Inquiry type *<"
+ ],
+ [
+  "<span>무료 AI 진단 (PROJECT 50)</span>",
+  "<span>Free AI Diagnosis (PROJECT 50)</span>"
+ ],
+ [
+  ">담당자명 *<",
+  ">Contact name *<"
+ ],
+ [
+  "placeholder=\"이름을 입력해 주세요\"",
+  "placeholder=\"Enter your name\""
+ ],
+ [
+  ">연락처 *<",
+  ">Phone *<"
+ ],
+ [
+  "placeholder=\"휴대폰 또는 사무실 번호\"",
+  "placeholder=\"Mobile or office number\""
+ ],
+ [
+  ">회사명 또는 단지명 *<",
+  ">Company or complex name *<"
+ ],
+ [
+  "placeholder=\"예: OO아파트 관리사무소\"",
+  "placeholder=\"e.g. OO Apartments management office\""
+ ],
+ [
+  "<span class=\"form__label\">이메일</span>",
+  "<span class=\"form__label\">Email</span>"
+ ],
+ [
+  "placeholder=\"회신받을 이메일 (선택)\"",
+  "placeholder=\"Email for our reply (optional)\""
+ ],
+ [
+  "<span class=\"form__label\">시공 위치</span>",
+  "<span class=\"form__label\">Where</span>"
+ ],
+ [
+  "<option value=\"\">지붕, 외벽, 바닥, 잘 모르겠음 중 선택</option>",
+  "<option value=\"\">Choose roof, exterior wall, floor or not sure</option>"
+ ],
+ [
+  "<option>잘 모르겠음</option>",
+  "<option>Not sure</option>"
+ ],
+ [
+  ">문의 내용 (선택)<",
+  ">Message (optional)<"
+ ],
+ [
+  "placeholder=\"건물 종류, 누수나 균열 위치, 시공 희망 시기를 적어 주세요.\"",
+  "placeholder=\"Tell us the building type, where the leak or crack is, and when you would like the work done.\""
+ ],
+ [
+  "개인정보 수집에 동의합니다. 문의 회신 목적으로만 사용하며, 응대 후 파기합니다.",
+  "I agree to the collection of my personal information. It is used only to reply to this inquiry and is deleted afterward."
+ ],
+ [
+  "<span id=\"submitLabel\">시공 상담 신청하기</span>",
+  "<span id=\"submitLabel\">Request consultation</span>"
+ ],
+ [
+  "상담에서 가장 많이 받는 질문을 모았습니다. 더 궁금한 점은 1599-7041로 물어보세요.",
+  "The questions we hear most often in consultations. For anything else, call 1599-7041."
+ ],
+ [
+  "<summary>경사 지붕에도 루프가드를 시공할 수 있나요?</summary><p class=\"faq__a\">가능합니다. 복합시트에 방수재를 스며들게 하는 방식이라 경사면에도 적용할 수 있습니다. 다만 경사와 지붕 형태에 따라 시공법이 달라지므로 사전 진단 후 결정합니다.</p>",
+  "<summary>Can Roof Guard be applied to a sloped roof?</summary><p class=\"faq__a\">Yes. Because the waterproofing material is soaked into a composite sheet, it can also be applied on slopes. The application method depends on the slope and roof shape, so we decide after a preliminary diagnosis.</p>"
+ ],
+ [
+  "<summary>기존 방수층을 다 걷어내야 하나요?</summary><p class=\"faq__a\">기존 층이 구조적으로 안정하면 철거 없이 덮어 시공해 공사 기간과 폐기물 비용을 줄입니다. 심하게 손상된 부분만 제거한 뒤 시공합니다.</p>",
+  "<summary>Does the existing waterproofing layer have to be removed?</summary><p class=\"faq__a\">If the existing layer is structurally stable, we apply over it without removal, cutting construction time and waste disposal costs. Only badly damaged sections are removed before application.</p>"
+ ],
+ [
+  "<summary>금속기와가 찌그러졌는데 교체해야 하나요?</summary><p class=\"faq__a\">실리콘으로 막는 것은 임시 조치입니다. 복합시트가 굴곡을 따라 방수층을 만들기 때문에 교체 없이 해결할 수 있는 경우가 많고, 하중이 분산돼 다시 찌그러질 가능성도 줄어듭니다.</p>",
+  "<summary>My metal roof tiles are dented. Do they need replacing?</summary><p class=\"faq__a\">Sealing with silicone is only a temporary fix. The composite sheet forms a waterproof layer that follows the contours, so the problem can often be solved without replacement, and because the load is spread out, the tiles are less likely to dent again.</p>"
+ ],
+ [
+  "<summary>외벽의 작은 금도 보수해야 하나요?</summary><p class=\"faq__a\">네. 얼었다 녹기를 반복하면서 균열이 점점 커지기 때문에, 작을 때 고치는 것이 비용을 아끼는 방법입니다.</p>",
+  "<summary>Do small cracks in an exterior wall need repair?</summary><p class=\"faq__a\">Yes. Repeated freezing and thawing makes cracks grow, so fixing them while they are small saves money.</p>"
+ ],
+ [
+  "<summary>실리콘이나 도장만으로는 부족한가요?</summary><p class=\"faq__a\">표면만 막으면 근본적인 해결이 어렵습니다. 균열 안쪽을 보강하고 그 위에 방수층을 만들어야 다시 새지 않습니다. 월터가드는 이 두 가지를 한 공법으로 합친 것입니다.</p>",
+  "<summary>Isn't silicone or paint enough?</summary><p class=\"faq__a\">Sealing only the surface does not solve the root problem. To stop leaks from returning, the inside of the crack must be reinforced and a waterproof layer built over it. Wallter Guard combines both in one method.</p>"
+ ],
+ [
+  "<summary>드라이비트나 타일 외벽도 방수할 수 있나요?</summary><p class=\"faq__a\">누수 원인과 위치에 따라 가능합니다. 취약한 부분을 중심으로 시공하며 기존 무늬와 색을 유지할 수도 있습니다.</p>",
+  "<summary>Can Dryvit (EIFS) or tiled exterior walls be waterproofed?</summary><p class=\"faq__a\">Yes, depending on the cause and location of the leak. We focus on the weak spots and can also keep the existing pattern and color.</p>"
+ ],
+ [
+  "<summary>펜터가드 시공 후 언제부터 다닐 수 있나요?</summary><p class=\"faq__a\">보통 보행은 다음 날 오전, 차량은 약 24시간 뒤부터 가능합니다. 기온과 현장 조건에 따라 달라질 수 있습니다.</p>",
+  "<summary>How soon after Penter Guard application can the floor be used?</summary><p class=\"faq__a\">Usually people can walk on it the next morning, and vehicles after about 24 hours. This may vary with temperature and site conditions.</p>"
+ ],
+ [
+  "<summary>시공할 때 냄새가 심하지 않나요?</summary><p class=\"faq__a\">펜터가드는 냄새가 적고 자극이 낮은 자재를 써서 작업 중과 작업 후의 냄새 민원이 적습니다.</p>",
+  "<summary>Is there a strong smell during application?</summary><p class=\"faq__a\">Penter Guard uses low-odor, low-irritation materials, so there are few odor complaints during and after the work.</p>"
+ ],
+ [
+  "<summary>겨울에도 시공할 수 있나요?</summary><p class=\"faq__a\">혹한기를 제외하면 기온, 바닥 표면 온도, 일조 조건이 맞을 때 시공할 수 있습니다. 조건이 맞지 않으면 시기를 조정합니다.</p>",
+  "<summary>Can the work be done in winter?</summary><p class=\"faq__a\">Except in the coldest weather, yes, when air temperature, floor surface temperature and sunlight conditions are right. If they are not, we reschedule.</p>"
+ ],
+ [
+  "공법 시방서를 PDF로 받아 볼 수 있습니다.",
+  "Construction method specifications are available as PDFs."
+ ],
+ [
+  "[ROOF GUARD 시방서] 노출식차열방수복합공법",
+  "[ROOF GUARD Specification] Exposed Heat-Reflective Waterproofing Composite Method"
+ ],
+ [
+  "aria-label=\"루프가드 시방서 PDF 열기 (새 창)\">PDF 보기",
+  "aria-label=\"Open Roof Guard specification PDF (new window)\">View PDF"
+ ],
+ [
+  "찾는 답이 없다면,<br>전화로 편하게 물어보세요",
+  "Can't find your answer?<br>Just give us a call"
+ ],
+ [
+  "고객 문의 1599-7041. 담당자가 건물 상태를 듣고 알맞은 방법을 안내해 드립니다.",
+  "Customer Center 1599-7041. Our staff will listen to your building's condition and suggest the right approach."
+ ],
+ [
+  ">전화 문의 1599-7041<",
+  ">Call 1599-7041<"
+ ],
+ [
+  "class=\"pill pill--white\">시공 상담 신청 ",
+  "class=\"pill pill--white\">Request Consultation "
+ ],
+ [
+  ">본사 &amp; 기업부설연구소<",
+  ">Head Office &amp; Corporate R&amp;D Center<"
+ ]
+]

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>펜테크</title>
+  <meta name="description" content="건설보수 전문 기업 ㈜펜테크의 CEO 인사말, 비전, 연혁, ESG 경영, 오시는 길">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sub.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="page-about">
+
+  <!-- ===== 상단 메뉴 (메인과 동일) ===== -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="펜테크 홈">
+        <img src="images/logo.svg" alt="PENTECH" width="22" height="16">
+      </a>
+      <nav class="nav__menu" aria-label="주 메뉴">
+          <div class="nav__item"><a href="about.html" aria-current="page">회사 소개</a>
+            <ul class="nav__sub"><li style="--i:0"><a href="about.html#overview">회사 개요</a></li><li style="--i:1"><a href="about.html#ceo">CEO 인사말</a></li><li style="--i:2"><a href="about.html#vision">비전</a></li><li style="--i:3"><a href="about.html#history">연혁</a></li><li style="--i:4"><a href="about.html#esg">ESG 경영</a></li><li style="--i:5"><a href="about.html#location">오시는 길</a></li></ul></div>
+          <div class="nav__item"><a href="tech.html">기술공법</a>
+            <ul class="nav__sub nav__sub--group"><li style="--i:0" class="nav__grp"><a class="nav__grp-title" href="tech.html#roof">지붕</a><span class="nav__grp-items"><a href="tech.html#roof">루프가드</a><a href="tech.html#polyurea">폴리우레아</a></span></li><li style="--i:1" class="nav__grp"><a class="nav__grp-title" href="tech.html#wall">외벽</a><span class="nav__grp-items"><a href="tech.html#wall">월터가드</a></span></li><li style="--i:2" class="nav__grp"><a class="nav__grp-title" href="tech.html#floor">바닥</a><span class="nav__grp-items"><a href="tech.html#floor">펜터가드</a><a href="tech.html#road">로드가드</a><a href="tech.html#polyurea-floor">폴리우레아</a></span></li><li style="--i:3" class="nav__grp"><a class="nav__grp-title" href="tech.html#airreka">진단</a><span class="nav__grp-items"><a href="tech.html#airreka">에어레카</a></span></li><li style="--i:4" class="nav__extra"><a href="tech.html#tv">시공 영상 (옥상남TV)</a></li></ul></div>
+          <div class="nav__item"><a href="partners.html">협력 기업</a>
+            <ul class="nav__sub"><li style="--i:0"><a href="partners.html#list">협약사 리스트</a></li><li style="--i:1"><a href="partners.html#join">협약 문의</a></li></ul></div>
+          <div class="nav__item"><a href="support.html">고객 지원</a>
+            <ul class="nav__sub"><li style="--i:0"><a href="support.html#consult">시공 상담</a></li><li style="--i:1"><a href="support.html#faq">자주 묻는 질문</a></li><li style="--i:2"><a href="support.html#download">자료 다운로드</a></li></ul></div>
+        </nav>
+        <div class="nav__panel" aria-hidden="true"></div>
+      <div class="nav__icons">
+        <div class="nav__drop">
+          <button type="button" class="nav__icon" aria-label="언어 선택" aria-haspopup="true"><img src="images/language.svg" alt="" width="22" height="22" /></button>
+          <div class="nav__pop nav__pop--lang">
+            <span class="is-current" aria-current="true" lang="ko">KR</span>
+            <a href="en/about.html" lang="en" hreflang="en" data-lang>EN</a>
+          </div>
+        </div>
+        <div class="nav__drop nav__drop--end">
+          <button type="button" class="nav__icon" aria-label="스토어 (준비 중)" aria-haspopup="true"><img src="images/store.svg" alt="" width="22" height="22" /></button>
+          <div class="nav__pop nav__pop--note">
+            <p class="nav__pop-label">안내</p>
+            <p class="nav__pop-title">준비 중인 서비스입니다</p>
+            <p class="nav__pop-text">펜테크 스토어를 준비하고 있어요.<br />조금만 기다려 주세요.</p>
+          </div>
+        </div>
+        <div class="nav__drop">
+          <button type="button" class="nav__icon" id="searchOpen" aria-label="검색" aria-describedby="searchTip"><img src="images/search.svg" alt="" width="22" height="22" /></button>
+          <div class="nav__pop nav__pop--tip" id="searchTip" role="tooltip">검색</div>
+        </div>
+        <button type="button" class="nav__burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 섹션 바로가기 -->
+    <div class="sublayout">
+    <nav class="subtabs" aria-label="회사 소개 바로가기">
+      <div class="subtabs__inner">
+        <h1 class="snb__title">회사 소개<i class="sq-dot" aria-hidden="true"></i></h1>
+        <div class="snb__list">
+          <a href="#overview">회사 개요</a>
+          <a href="#ceo">CEO 인사말</a>
+          <a href="#vision">비전</a>
+          <a href="#history">연혁</a>
+          <a href="#esg">ESG 경영</a>
+          <a href="#location">오시는 길</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== 01 회사 개요 ===== -->
+    <section class="sec ov" id="overview" style="--img:url('../images/pt_overview.webp')">
+      <div class="container">
+        <div class="overview">
+          <div class="reveal">
+            <p class="eyebrow">COMPANY</p>
+            <p class="overview__quote">건물의 상처를 <em>발견하고</em>,<br><em>치유하며</em>, 오래도록 <em>지켜냅니다</em><i class="sq-dot" aria-hidden="true"></i></p>
+            <p class="overview__text">펜테크는 노후 건물의 지붕, 외벽, 바닥을 고치는 건설보수 전문 기업입니다. 현장에서 쌓은 시공 경험에 자체 개발한 방수 공법과 친환경 자재, AI 외벽 진단 기술을 더해 건물이 더 오래, 더 안전하게 쓰이도록 돕습니다.</p>
+          </div>
+          <dl class="info ov__card reveal">
+            <div><dt>회사명</dt><dd>㈜펜테크 (PENTECH)</dd></div>
+            <div><dt>설립</dt><dd>2007년 4월</dd></div>
+            <div><dt>대표이사</dt><dd>김진수</dd></div>
+            <div><dt>사업 분야</dt><dd>지붕 방수, 외벽 보수 및 방수, 바닥재(지하주차장, 미끄럼방지 포장), 폴리우레아 방수, AI 외벽 균열 진단</dd></div>
+            <div><dt>보유 면허</dt><dd>도장, 미장·방수·조적 공사업, 시설물 유지관리업, 포장, 건축공사업</dd></div>
+            <div><dt>고객 문의</dt><dd><a href="tel:15997041" class="link-underline">1599-7041</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 01-2 펜테크의 솔루션 (회사 개요에 이어짐) ===== -->
+    <section class="sec sols">
+      <div class="container">
+        <p class="sub-h">펜테크의 솔루션</p>
+        <div class="sols__grid">
+          <a class="sol reveal" href="tech.html#roof"><span class="sol__img" aria-hidden="true" style="--img:url('../images/pt_sol_roof.webp')"></span><span class="sol__no">01</span><p class="sol__name">루프가드<small>ROOF GUARD (지붕방수)</small></p><p class="sol__text">노후 지붕을 위한 차열, 방수 복합 시스템</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#wall"><span class="sol__img" aria-hidden="true" style="--img:url('../images/pt_sol_wall.webp')"></span><span class="sol__no">02</span><p class="sol__name">월터가드<small>WALLTER GUARD (외벽보수방수)</small></p><p class="sol__text">외벽 균열 보수와 방수 도장을 한 번에</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#floor"><span class="sol__img" aria-hidden="true" style="--img:url('../images/pt_sol_penter.webp')"></span><span class="sol__no">03</span><p class="sol__name">펜터가드<small>PENTER GUARD (지하주차장 포장)</small></p><p class="sol__text">차량 하중과 마모를 견디는 지하주차장 바닥 보호</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#floor"><span class="sol__img" aria-hidden="true" style="--img:url('../images/pt_sol_road.webp')"></span><span class="sol__no">04</span><p class="sol__name">로드가드<small>ROAD GUARD (미끄럼방지 포장)</small></p><p class="sol__text">보행로, 경사로, 어린이보호구역의 미끄럼 사고 예방</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#polyurea"><span class="sol__img" aria-hidden="true" style="--img:url('../images/pt_sol_poly.webp')"></span><span class="sol__no">05</span><p class="sol__name">폴리우레아<small>POLYUREA (친환경 방수재)</small></p><p class="sol__text">수십 초 만에 굳는 초속경화, 고내구성 방수</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#airreka"><span class="sol__img" aria-hidden="true" style="--img:url('../images/pt_sol_airreka.webp')"></span><span class="sol__no">06</span><p class="sol__name">에어레카<small>AIREKA (AI 외벽 진단)</small></p><p class="sol__text">드론 촬영과 AI 분석으로 외벽 균열을 정밀 진단</p><span class="sol__arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 CEO 인사말 ===== -->
+    <section class="sec sec--tint" id="ceo">
+      <div class="container ceo">
+        <div>
+          <p class="eyebrow">CEO MESSAGE</p>
+          <h2 class="ceo__headline reveal">AI로 건물을 읽고,<br><span>기술로 내일을</span><br>지키다<i class="sq-dot" aria-hidden="true"></i></h2>
+        </div>
+        <div class="ceo__body reveal">
+          <figure class="photo ceo__photo"><img src="images/pt_ceo.webp" alt="집무실 책상에 앉은 펜테크 대표이사" loading="lazy"></figure>
+          <p>펜테크는 ‘기술로 건물을 지키는 기업’이 되겠다는 목표 하나로 시작했습니다. 더 안전하고 오래 쓰는 도시를 만드는 일이 결국 사람의 일상을 지키는 일이라고 믿기 때문입니다.</p>
+          <p>현장에서 직접 부딪히며 쌓은 경험 위에 AI, 드론 진단 기술과 보수 기술을 더해, 건물을 관리하는 새로운 기준을 만들어 가고 있습니다. 문제를 먼저 정확히 찾고, 그에 맞는 공법으로 고치는 것이 펜테크의 방식입니다.</p>
+          <p>정직한 기술, 공정한 파트너십, 그리고 ESG 정신을 실천하는 건강한 혁신 기업으로 성장하겠습니다. 펜테크를 믿어 주신 고객 여러분께 감사드리며, 앞으로도 건물의 내일을 지키는 기업으로 남겠습니다.</p>
+          <p class="ceo__sign"><span>㈜펜테크 대표이사</span><b>김진수</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 비전 ===== -->
+    <section class="sec" id="vision">
+      <div class="container">
+        <p class="eyebrow">VISION</p>
+        <p class="vision__statement reveal">더 완전한 방수 기술로 <em>안전한 건물</em>과<br><em>지속 가능한 생활환경</em>을 만듭니다.</p>
+        <div class="vision__stage sec__body reveal" style="--img:url('../images/pt_vision.webp')">
+          <div class="vision__cards">
+            <div class="card"><span class="card__no">01</span><p class="card__title">방수의 기준을 높입니다</p><p class="card__text">프리미엄 방수 기술로 건물의 수명을 늘리고 구조 안전을 지킵니다.</p></div>
+            <div class="card"><span class="card__no">02</span><p class="card__title">AI와 드론으로 정밀하게</p><p class="card__text">자체 개발한 에어레카의 데이터 진단으로 위험을 더 빨리 찾아냅니다.</p></div>
+            <div class="card"><span class="card__no">03</span><p class="card__title">지속가능한 기술</p><p class="card__text">친환경 자재와 오래가는 공법으로 재시공과 폐기물을 줄입니다.</p></div>
+            <div class="card"><span class="card__no">04</span><p class="card__title">정직한 시공, 신뢰</p><p class="card__text">투명한 공정과 책임 있는 기술로 고객의 신뢰를 지킵니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 연혁 ===== -->
+    <section class="sec sec--tint" id="history">
+      <div class="container">
+        <div class="sec__head">
+          <div><p class="eyebrow">HISTORY</p><h2 class="title-56">기술로 쌓아 온 신뢰,<br>시간으로 증명한 성장<i class="sq-dot" aria-hidden="true"></i></h2></div>
+          <p class="sec__desc">2007년 도장 면허 한 장으로 시작해 특허 공법, 친환경 인증, AI 진단 시스템까지. 펜테크가 걸어 온 길입니다.</p>
+        </div>
+        <div class="history sec__body">
+          <div class="history__eras" role="group" aria-label="시기로 이동">
+            <button type="button"><b>AI 기반 미래 확장과 지속 가능성</b><span>2024 —</span></button>
+            <button type="button"><b>시장 혁신의 전환점</b><span>2020 — 2023</span></button>
+            <button type="button"><b>성장과 확장, 기술 고도화</b><span>2010 — 2019</span></button>
+            <button type="button"><b>창립과 기반 형성의 시작</b><span>2007 — 2009</span></button>
+          </div>
+          <div class="history__list">
+            <div class="history__line" aria-hidden="true"><span></span></div>
+
+            <div class="era">
+              <p class="era__name">AI 기반 미래 확장과 지속 가능성</p>
+              <div class="year"><p class="year__num">2025</p><ul class="year__items">
+                <li><b>12</b>AI 기반 외벽 균열 정밀 진단 시스템 ‘에어레카’ 출시, 환경표지 인증 갱신(루프가드, 방수 바닥재용 페인트)</li>
+                <li><b>11</b>중국 신생그룹(XIN SHENG) MOU 체결</li>
+                <li><b>09</b>특허 취득(콘크리트 바닥용 친환경 폴리우레탄계 도료), 환경표지 인증 갱신(폴리우레아), 베트남 HI-PEC Global MOU 체결</li>
+                <li><b>07</b>AI 진단 시스템 산학협력 MOU 체결</li>
+                <li><b>03</b>본사, 공장 확장 준공</li>
+                <li><b>02</b>베트남 짜빈대학교 MOU 체결</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2024</p><ul class="year__items">
+                <li><b>09</b>사단법인 ‘사랑의 파란우산’ 설립</li>
+                <li><b>05</b>환경표지 인증 갱신(도막형 바닥재, 미끄럼방지 포장재)</li>
+                <li><b>02</b>필리핀 디모데학교 월터가드 시공</li>
+                <li><b>01</b>ESG 경영 선포</li>
+              </ul></div>
+            </div>
+
+            <div class="era">
+              <p class="era__name">시장 혁신의 전환점</p>
+              <div class="year"><p class="year__num">2023</p><ul class="year__items">
+                <li><b>06</b>폴리우레아 KC 인증 획득</li>
+                <li><b>05</b>포항 삼도, DMC한양 아파트 외벽에 방수 페인트 적용</li>
+                <li><b>01</b>환경표지 인증 취득(루프가드, 방수 바닥재용 페인트), 특허 취득(내마모성, 차열성 미끄럼방지 포장재), K-방수 선포식 개최(50개 업체)</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2022</p><ul class="year__items">
+                <li><b>11</b>특허 취득(외벽 방수 공법, 탄성 복합 방수 공법)</li>
+                <li><b>07</b>환경표지 인증 취득(폴리우레아)</li>
+                <li><b>01</b>교회 방수 MOU 체결, 건축공사업 면허 취득</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2021</p><ul class="year__items">
+                <li><b>12</b>특허 취득(차열 특성 폴리우레아 도막 방수 공법)</li>
+                <li><b>06</b>노루페인트 MOU 체결</li>
+                <li><b>05</b>환경표지 인증 취득(도막형 바닥재, 미끄럼방지 포장재)</li>
+                <li><b>02</b>공동대표이사 취임(여성기업 선정)</li>
+                <li><b>01</b>아파트 지붕 디자인 공모전 개최</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2020</p><ul class="year__items">
+                <li><b>09</b>포장 면허 취득</li>
+                <li><b>07</b>유튜브 채널 ‘옥상남TV’ 개설</li>
+                <li><b>06</b>특허 취득(반사 차열 공법)</li>
+                <li><b>03</b>연구개발전담부서 인정</li>
+              </ul></div>
+            </div>
+
+            <div class="era">
+              <p class="era__name">성장과 확장, 기술 고도화</p>
+              <div class="year"><p class="year__num">2019</p><ul class="year__items">
+                <li><b>09</b>주안대학원대학교(JIU) 산학협약 체결</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2018</p><ul class="year__items">
+                <li><b>12</b>필리핀 방수재 수출, 로드가드 상표 등록</li>
+                <li><b>11</b>특허 취득(바닥재 시공 방법)</li>
+                <li><b>05</b>단체표준인증(도막형 바닥재, 미끄럼방지 포장재), 특허 취득(외벽 시트 보수 공법)</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2017</p><ul class="year__items">
+                <li><b>06</b>특허 취득(무기질 방수 공법)</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2016</p><ul class="year__items">
+                <li><b>11</b>LH 우수 신기술 선정</li>
+                <li><b>03</b>특허 취득(옥상 방수층 보수 공법)</li>
+                <li><b>02</b>공장 등록</li>
+                <li><b>01</b>본사 사옥 신축 이전</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2014</p><ul class="year__items">
+                <li><b>08</b>시설물 유지관리업 면허 취득</li>
+                <li><b>05</b>KOTRA 수출기업화사업 선정</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2013</p><ul class="year__items">
+                <li><b>09</b>루프가드 상표 등록</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2012</p><ul class="year__items">
+                <li><b>05</b>미장·방수·조적 공사업 면허 취득</li>
+                <li><b>04</b>특허 취득(노출식 차열 방수 복합 공법)</li>
+              </ul></div>
+            </div>
+
+            <div class="era">
+              <p class="era__name">창립과 기반 형성의 시작</p>
+              <div class="year"><p class="year__num">2009</p><ul class="year__items">
+                <li><b>05</b>KR산업 협력업체 등록</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2008</p><ul class="year__items">
+                <li><b>10</b>벽산건설 협력업체 등록</li>
+              </ul></div>
+              <div class="year"><p class="year__num">2007</p><ul class="year__items">
+                <li><b>06</b>도장 면허 취득, 계룡건설 협력업체 등록</li>
+                <li><b>04</b>㈜펜테크 설립</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 ESG ===== -->
+    <section class="sec esg" id="esg">
+      <div class="container">
+        <div class="sec__head">
+          <div><p class="eyebrow">ESG</p><h2 class="title-56">기술로 건물과 자연을 지키고,<br>책임 있는 실천을 더합니다<i class="sq-dot" aria-hidden="true"></i></h2></div>
+          <p class="sec__desc">오래가는 방수 기술, 데이터 기반 진단, 정직한 시공으로 환경과 사회, 투명한 경영을 함께 지켜 갑니다.</p>
+        </div>
+        <div class="esg__grid sec__body">
+          <figure class="photo esg__photo reveal"><img src="images/pt_esg_1.webp" alt="화분과 노트북이 놓인 테이블에서 이야기하는 직원들" loading="lazy"></figure>
+          <div class="card card--hover reveal"><span class="esg__letter">E</span><span class="esg__en">ENVIRONMENTAL</span><p class="card__title">더 오래가는 건물</p>
+            <ul class="ticks"><li>친환경 인증 방수 도막재 개발</li><li>오래가는 공법으로 재시공, 폐기물 감소</li><li>차열 기술로 냉방 에너지 절감</li></ul></div>
+          <div class="card card--hover reveal"><span class="esg__letter">S</span><span class="esg__en">SOCIAL</span><p class="card__title">사람을 지키는 기술</p>
+            <ul class="ticks"><li>협력사 상생과 공정 계약</li><li>직원 안전교육, 현장 안전 규정 준수</li><li>기술 공유 채널 ‘옥상남TV’ 운영</li></ul></div>
+          <div class="card card--hover reveal"><span class="esg__letter">G</span><span class="esg__en">GOVERNANCE</span><p class="card__title">투명한 경영</p>
+            <ul class="ticks"><li>ERP 기반 투명한 의사결정</li><li>계약, 시공 과정의 투명성</li><li>품질, 안전관리 문서화(DX)</li></ul></div>
+          <div class="card card--hover reveal"><span class="esg__letter">F</span><span class="esg__en">FOUNDATION</span><p class="card__title">사랑의 파란우산</p>
+            <ul class="ticks"><li>2024년 사단법인 설립</li><li>주거 취약계층의 집을 방수, 도장 기술로 개선</li></ul>
+            <a href="https://umbrella.or.kr/" target="_blank" rel="noopener" class="card__more">재단 사이트 보기<span class="arr" aria-hidden="true">↗</span></a></div>
+          <figure class="photo esg__photo reveal"><img src="images/pt_esg_2.webp" alt="안전모와 실험 기구가 놓인 탁자" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 오시는 길 ===== -->
+    <section class="sec sec--tint" id="location">
+      <div class="container">
+        <div class="sec__head">
+          <div><p class="eyebrow">LOCATION</p><h2 class="title-56">오시는 길</h2></div>
+          <p class="sec__desc">방문 상담은 미리 연락 주시면 담당자가 안내해 드립니다. 고객 문의 1599-7041</p>
+        </div>
+        <div class="places sec__body">
+          <div class="place reveal"><div class="place__map"><iframe src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%20%EB%B3%B4%EB%8F%84%EC%A7%84%EB%A1%9C73%EB%B2%88%EA%B8%B8%2010&amp;z=16&amp;output=embed" title="인천 보도진로73번길 10 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><span class="place__tag">HEAD OFFICE &amp; R&amp;D</span><p class="place__name">본사 &amp; 기업부설연구소</p><p class="place__addr">인천광역시 서해구 보도진로 73번길 10</p>
+            <div class="place__maps"><span class="place__maps-label">지도 앱으로 보기</span><a class="maplink maplink--box" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B8%EC%B2%9C%20%EB%B3%B4%EB%8F%84%EC%A7%84%EB%A1%9C73%EB%B2%88%EA%B8%B8%2010" target="_blank" rel="noopener" aria-label="구글 지도에서 보기" title="구글 지도에서 보기"><img src="images/ico_map_google.png" alt="" width="22" height="32"></a><a class="maplink" href="https://map.kakao.com/link/search/%EC%9D%B8%EC%B2%9C%20%EB%B3%B4%EB%8F%84%EC%A7%84%EB%A1%9C73%EB%B2%88%EA%B8%B8%2010" target="_blank" rel="noopener" aria-label="카카오맵에서 보기" title="카카오맵에서 보기"><img src="images/ico_map_kakao.png" alt="" width="44" height="44"></a><a class="maplink maplink--box" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%B3%B4%EB%8F%84%EC%A7%84%EB%A1%9C73%EB%B2%88%EA%B8%B8%2010" target="_blank" rel="noopener" aria-label="네이버 지도에서 보기" title="네이버 지도에서 보기"><img src="images/ico_map_naver.png" alt="" width="23" height="30"></a></div></div>
+          <div class="place reveal"><div class="place__map"><iframe src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%20%EB%B0%B1%EB%B2%94%EB%A1%9C810%EB%B2%88%EA%B8%B8%2027-1&amp;z=16&amp;output=embed" title="인천 백범로810번길 27-1 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><span class="place__tag">FACTORY</span><p class="place__name">제2공장</p><p class="place__addr">인천광역시 서해구 백범로 810번길 27-1</p>
+            <div class="place__maps"><span class="place__maps-label">지도 앱으로 보기</span><a class="maplink maplink--box" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B8%EC%B2%9C%20%EB%B0%B1%EB%B2%94%EB%A1%9C810%EB%B2%88%EA%B8%B8%2027-1" target="_blank" rel="noopener" aria-label="구글 지도에서 보기" title="구글 지도에서 보기"><img src="images/ico_map_google.png" alt="" width="22" height="32"></a><a class="maplink" href="https://map.kakao.com/link/search/%EC%9D%B8%EC%B2%9C%20%EB%B0%B1%EB%B2%94%EB%A1%9C810%EB%B2%88%EA%B8%B8%2027-1" target="_blank" rel="noopener" aria-label="카카오맵에서 보기" title="카카오맵에서 보기"><img src="images/ico_map_kakao.png" alt="" width="44" height="44"></a><a class="maplink maplink--box" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%B0%B1%EB%B2%94%EB%A1%9C810%EB%B2%88%EA%B8%B8%2027-1" target="_blank" rel="noopener" aria-label="네이버 지도에서 보기" title="네이버 지도에서 보기"><img src="images/ico_map_naver.png" alt="" width="23" height="30"></a></div></div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <!-- ===== 상담 띠 ===== -->
+    <section class="cta" style="--img:url('../images/pt_cta_about.webp')">
+      <div class="cta__bg" aria-hidden="true"></div>
+      <div class="container cta__inner">
+        <div><p class="eyebrow">CONTACT</p><h2 class="title-44">우리 건물에 맞는 공법,<br>펜테크와 먼저 상의해 보세요<i class="sq-dot" aria-hidden="true"></i></h2><p class="sub">현장 진단부터 견적까지, 담당자가 직접 연락드립니다.</p></div>
+        <div class="cta__dock" id="badgeDock"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 상담 배지 -->
+  <a href="support.html?type=estimate#form" class="consult-badge is-fixed is-hidden" id="consultBadge">
+    <span>시공 상담<br>신청하기</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5L10.5 3.5M10.5 9V3.5H5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <!-- ===== 푸터 (메인과 동일) ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="images/logo_footer.svg" alt="PENTECH 펜테크" width="142" height="36">
+        </div>
+        <div class="footer__menus">
+          <div><p class="footer__h">기술공법</p><a href="tech.html#roof">지붕 방수</a><a href="tech.html#wall">외벽 보수/방수</a><a href="tech.html#floor">바닥 포장</a><a href="tech.html#polyurea">폴리우레아 방수</a><a href="tech.html#airreka">에어레카 AI 진단</a><a href="index.html#patents">특허 및 인증</a></div>
+          <div><p class="footer__h">회사소개</p><a href="about.html#ceo">CEO 인사말</a><a href="about.html#overview">회사소개</a><a href="about.html#history">연혁</a><a href="about.html#vision">회사비전</a><a href="about.html#esg">ESG 경영</a></div>
+          <div><p class="footer__h">협력 기업</p><a href="partners.html#list">협약사 리스트</a><a href="index.html?type=partner#contact">협약 문의</a></div>
+          <div><p class="footer__h">고객 지원</p><a href="support.html#consult">시공 상담, 견적</a><a href="support.html#faq">자주 묻는 질문</a><a href="support.html#download">자료 다운로드</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>Copyright 펜테크. All rights reserved.</p>
+        <div class="footer__info">
+          <address>
+            <span><b>본사 &amp; 기업부설연구소</b>인천광역시 서해구 보도진로 73번길 10</span>
+            <span><b>제2공장</b>인천광역시 서해구 백범로 810번길 27-1</span>
+            <span><b>고객문의</b>1599-7041</span>
+          </address>
+          <div class="footer__sns">
+            <a href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener" aria-label="펜테크 유튜브, 옥상남TV (새 창)"><svg class="sns-yt" aria-hidden="true" focusable="false" width="77" height="17" viewBox="0 0 77 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_91_88)"> <path d="M24.2729 3.86347L24.0763 2.7909C23.7927 1.54052 22.7737 0.625193 21.4995 0.426778C20.9134 0.335058 20.3405 0.273288 19.7412 0.228364C18.399 0.129157 17.0699 0.0730015 15.7238 0.0467959L14.8901 0.0299494L13.9165 0.0187183C13.89 0.0187183 13.8541 0.0299494 13.8371 0H10.729C10.7082 0.0149747 10.678 0.0187183 10.6496 0.0205902L9.73648 0.0299494L8.88196 0.044924C7.53589 0.0692579 6.20684 0.127285 4.86455 0.22462C4.23689 0.271416 3.63002 0.335058 3.0156 0.436137C1.7357 0.647655 0.741271 1.57983 0.469032 2.83209C0.365052 3.30753 0.28754 3.76987 0.230824 4.26029C0.121172 5.22055 0.0644555 6.16769 0.0304257 7.12982L0.0228636 7.66142C0.0228636 7.66142 0.00962975 7.68014 0.00206757 7.68014V9.34794C0.0190825 9.35356 0.0228636 9.3704 0.0228636 9.38725L0.0304257 9.89826C0.0663461 10.8529 0.121172 11.7963 0.230824 12.7491C0.28943 13.2507 0.365052 13.7243 0.476594 14.2147C0.743161 15.3884 1.66575 16.3018 2.85679 16.547L3.72266 16.6837C4.36166 16.7585 4.98365 16.8035 5.62833 16.8409C6.92524 16.9176 8.20325 16.9663 9.50206 16.985L10.661 17H13.8843L15.0432 16.985L18.9 16.8446L20.6449 16.7061L21.6223 16.5657C22.8682 16.3374 23.8229 15.3996 24.0895 14.1754C24.2256 13.554 24.3126 12.9381 24.3731 12.298C24.4865 11.1037 24.5395 9.91885 24.5489 8.71526C24.5565 7.70447 24.5149 6.71427 24.4525 5.70722L24.271 3.86347H24.2729ZM9.81967 12.1557V4.86115L16.2003 8.50562L9.81967 12.1538V12.1557Z" fill="currentColor"/> <path d="M77 8.47527C77 8.47527 76.9773 8.47901 76.9697 8.47527C76.9546 8.46591 76.9641 8.43783 76.9622 8.41724C76.9452 7.96613 76.8903 7.53186 76.7977 7.09198C76.5973 6.14858 76.1285 5.37551 75.1567 5.09848C74.7484 4.98242 74.34 4.9375 73.9108 4.9375C73.0677 4.9375 72.1961 5.10035 71.593 5.70682C71.0542 6.24778 70.8103 7.08637 70.6931 7.83323C70.6118 8.3536 70.5759 8.85899 70.5759 9.39059V11.6724C70.5778 12.2713 70.6345 12.8441 70.7536 13.4263C70.8406 13.8549 70.971 14.2555 71.1733 14.6392C71.6138 15.4778 72.4079 15.854 73.338 15.9327C74.047 15.9926 74.8391 15.9327 75.4819 15.6294C76.6956 15.0754 76.9981 13.8942 76.9074 12.6382L74.8183 12.5166L74.7559 13.342C74.7276 13.5236 74.6897 13.6958 74.6198 13.8605C74.5196 14.1114 74.3022 14.2761 74.0318 14.3116C73.6121 14.3659 73.2794 14.2574 73.1225 13.8605C73.0355 13.6359 72.9883 13.4076 72.9826 13.1623L72.9391 11.2587L77 11.2549V8.47527ZM72.9372 9.83983L72.9637 7.96051C72.9675 7.64043 73.0015 7.33906 73.1036 7.04144C73.1716 6.84116 73.2964 6.67082 73.4987 6.59969C73.6915 6.5323 73.9014 6.53417 74.098 6.58471C74.4723 6.68205 74.5801 7.09198 74.6368 7.46073L74.7068 8.47527L74.7143 9.83983H72.9372Z" fill="currentColor"/> <path d="M68.8669 5.74813C68.657 5.40558 68.3526 5.15288 67.9613 5.03496C67.5151 4.90206 67.0406 4.88521 66.5888 5.01998C65.5093 5.34007 65.0952 6.27037 65.0763 6.27411C65.0631 6.27598 65.0536 6.27786 65.0536 6.24791V0.716636C65.0593 0.677328 65.0404 0.667969 65.0064 0.667969H62.7226V15.7849L64.719 15.7886L64.9553 14.8321C64.9553 14.8097 64.9667 14.7872 64.9799 14.7816C64.995 14.7741 65.0253 14.7779 65.0366 14.8003C65.5036 15.6745 66.5547 16.0675 67.5227 15.9084C68.3092 15.7793 68.7931 15.2102 69.0654 14.4952C69.3773 13.6753 69.4945 12.5429 69.4945 11.6407L69.4983 9.54795L69.434 7.94192C69.3716 7.20816 69.2506 6.37332 68.8669 5.74813ZM66.9574 13.0576C66.8705 13.6417 66.6719 14.2294 66.031 14.2313C65.6208 14.2313 65.2484 14.0291 65.0555 13.6697V7.62932C65.2087 7.02285 65.7928 6.45381 66.4035 6.6803C66.585 6.74769 66.7098 6.89931 66.7873 7.07339C66.895 7.31672 66.9612 7.56942 66.9763 7.83897L67.0538 9.21102L67.0576 11.6706C67.0576 12.1404 67.0293 12.5859 66.9593 13.0576H66.9574Z" fill="currentColor"/> <path d="M58.8432 13.5993C58.6239 14.0841 57.9471 14.4397 57.5047 14.2132C57.1663 14.041 57.1417 13.53 57.1152 13.1463V5.13859H54.6953V13.1163C54.7029 14.2301 54.8957 15.5572 56.1095 15.8792C56.5348 15.9915 56.9735 15.9915 57.4045 15.896C58.1853 15.7257 58.726 15.1922 59.089 14.5052C59.0984 14.4865 59.1268 14.4828 59.1419 14.4865C59.1532 14.4903 59.1684 14.5071 59.1646 14.5333L59.3669 15.7912L61.2593 15.7856V5.13672H58.8413V13.5993H58.8432Z" fill="currentColor"/> <path d="M46.4129 13.5955C46.2333 13.9718 45.8608 14.2432 45.443 14.2788C45.1349 14.3068 44.8929 14.1533 44.7965 13.8688C44.7152 13.6255 44.7 13.3821 44.683 13.1126V5.13859H42.2631V13.2755C42.2972 14.3424 42.5108 15.5591 43.6602 15.8736C44.1159 15.9971 44.5904 15.9915 45.0498 15.8773C45.7852 15.6939 46.3013 15.1716 46.6492 14.5221C46.6624 14.4978 46.6719 14.4921 46.6889 14.4865C46.7002 14.4847 46.7248 14.4865 46.7267 14.5034L46.9366 15.7912H48.8271V5.13672H46.4091V13.5955H46.4129Z" fill="currentColor"/> <path d="M40.3423 6.19756C39.7563 5.198 38.7392 4.91723 37.6199 4.9322C36.5121 4.94718 35.5196 5.26913 34.9543 6.25746C34.7293 6.65055 34.5875 7.06422 34.4968 7.51159C34.3852 8.05629 34.3134 8.58977 34.3134 9.15319V11.8093C34.3134 12.4027 34.3833 12.9699 34.5024 13.5445C34.8616 15.2853 35.8901 15.9704 37.6596 15.9648C38.7959 15.9611 39.8205 15.6821 40.3915 14.6545C40.7696 13.9732 40.97 12.88 40.9813 12.1088L41.0078 10.4635L40.9813 8.81813C40.9303 7.93275 40.7923 6.96501 40.3442 6.19943L40.3423 6.19756ZM38.5652 12.3035C38.5652 12.7303 38.5331 13.1327 38.4461 13.5426C38.3535 13.9713 38.1474 14.3251 37.6691 14.3344C37.1171 14.3457 36.928 13.8927 36.8448 13.4079C36.7768 13.0054 36.756 12.618 36.756 12.2043V8.71518C36.756 8.17422 36.79 7.42549 37.0169 6.97063C37.1454 6.71419 37.3855 6.56819 37.671 6.57567C38.2003 6.58878 38.3894 7.03989 38.4745 7.52469C38.5406 7.9028 38.5652 8.26594 38.5652 8.65528V12.3016V12.3035Z" fill="currentColor"/> <path d="M34.9165 1.20874L32.5136 1.205L31.4643 5.93325L30.9785 8.43215C30.9747 8.45648 30.9785 8.48269 30.9671 8.4883C30.9558 8.49392 30.9161 8.49392 30.8972 8.48456L30.5569 6.60898L29.3885 1.20312L26.9875 1.20687L29.7421 11.0508V15.7847H32.1279V11.0565L34.9184 1.20687L34.9165 1.20874Z" fill="currentColor"/> <path d="M55.4119 3.1351V1.20898H48.2373L48.2354 3.1351L50.642 3.13697V15.7943L53.009 15.7887L53.0071 3.13697L55.4119 3.1351Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_91_88"> <rect width="77" height="17" fill="white"/> </clipPath> </defs> </svg></a>
+            <a href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="펜테크 네이버 블로그 (새 창)"><svg class="sns-nb" aria-hidden="true" focusable="false" width="59" height="19" viewBox="0 0 59 19" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_91_99)"> <path d="M8.33542 0.0909801C2.88328 0.82262 -0.646647 5.75074 0.0989134 10.8635C0.853308 16.0373 5.70299 19.6084 10.9184 18.9133C16.2097 18.2095 19.9234 13.4086 19.1778 8.17212C18.4553 3.10464 13.7292 -0.633692 8.33542 0.0909801ZM11.3512 13.9573L8.18524 9.54482L8.05097 13.9521L5.08816 13.9486V5.06091L7.9644 5.04349L11.3247 9.74515L11.3707 5.05046L14.2699 5.05917V13.9399L11.353 13.959L11.3512 13.9573Z" fill="currentColor"/> <path d="M56.8552 5.75593C56.8393 5.99284 56.8234 6.27505 56.7386 6.22104L56.3799 5.98936C54.3835 4.69505 51.7564 5.29778 50.4631 7.27495C49.2264 9.16328 49.4031 11.6178 50.9631 13.2535C52.5267 14.8927 54.9648 15.0931 56.8198 13.6141C56.8605 15.1558 55.698 16.2794 54.1132 16.241C53.1733 16.2184 52.4507 16.0633 51.6433 15.546L50.8218 17.3193C52.8959 18.3105 54.7704 18.2182 56.6909 17.6085C58.1131 16.7828 58.9965 15.3247 58.9965 13.6455V5.76812C58.2474 5.44063 57.493 5.45456 56.8534 5.75593H56.8552ZM54.6008 12.4452C53.1521 12.602 52.0532 11.4192 51.949 10.158C51.8394 8.82882 52.8306 7.5049 54.2934 7.45787C55.6874 7.41432 56.705 8.517 56.7951 9.8026C56.8781 10.9959 56.0425 12.2884 54.6008 12.4452Z" fill="currentColor"/> <path d="M25.8932 6.14134L25.8844 2.3072L23.5435 2.23926L23.547 14.4507L25.4745 14.4333C25.6052 14.4333 25.8826 13.9751 25.9427 13.8358C27.7977 15.1335 30.3489 14.982 31.9266 13.0902C33.5873 11.0991 33.3948 8.1969 31.5715 6.44967C29.9761 4.92194 27.6264 4.84529 25.8932 6.14308V6.14134ZM28.2359 12.5937C26.6317 12.5624 25.6918 11.2454 25.7112 9.91451C25.7307 8.6115 26.6953 7.37816 28.1599 7.31371C29.6387 7.24925 30.7464 8.43904 30.8312 9.79257C30.9178 11.1775 29.8807 12.6268 28.2377 12.5937H28.2359Z" fill="currentColor"/> <path d="M43.5093 5.36077C41.6613 5.41652 40.0907 6.4861 39.3822 7.98597C38.6101 9.62345 38.831 11.5501 40.0536 12.8322C41.0023 13.8286 41.9475 14.4714 43.458 14.5237C46.2495 14.6195 48.4279 12.4751 48.3978 9.88997C48.3678 7.32575 46.1965 5.2789 43.5093 5.36077ZM43.7549 12.5065C42.3768 12.5622 41.2496 11.4107 41.2267 9.99275C41.2037 8.59392 42.2496 7.4233 43.5941 7.38323C44.8926 7.34491 46.0816 8.42147 46.1028 9.90739C46.1241 11.3707 45.0251 12.4559 43.7549 12.5065Z" fill="currentColor"/> <path d="M37.7444 12.734L36.8399 12.0791L36.8469 2.32908L34.4954 2.24023L34.5149 12.5616C34.5149 13.3281 35.1933 13.9935 35.6968 14.2339C36.3063 14.5248 37.384 14.5736 37.8575 14.213C38.0112 13.7827 38.0307 12.9396 37.748 12.734H37.7444Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_91_99"> <rect width="59" height="19" fill="white"/> </clipPath> </defs> </svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 검색 -->
+  <div class="modal modal--search" id="searchModal" role="dialog" aria-modal="true" aria-label="사이트 검색" hidden>
+    <div class="modal__dim" data-close></div>
+    <div class="modal__panel">
+      <div class="search__bar">
+        <img src="images/search.svg" alt="" width="22" height="22">
+        <input type="search" id="searchInput" placeholder="궁금한 내용을 검색해 보세요" aria-label="검색어">
+        <button type="button" class="modal__close" data-close aria-label="닫기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="search__keys" id="searchKeys"></div>
+      <ul class="search__results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <script src="js/menu.js"></script>
+  <script src="js/partners.js"></script>
+  <script src="js/sub.js"></script>
+</body>
+</html>
