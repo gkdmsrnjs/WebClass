@@ -419,10 +419,10 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .bldg__tv small { display: block; margin-top: 2px; font-size: 13px; color: var(--gray); transition: color .3s; }
 .bldg__tv-ico { position: relative; flex: none; width: 44px; height: 44px; background: var(--navy); }
 .bldg__tv-ico::after { content: ''; position: absolute; left: 17px; top: 14px; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
-.bldg__tv:hover { background: var(--navy); color: #fff; }
-.bldg__tv:hover small { color: rgba(255,255,255,.75); }
-.bldg__tv:hover .bldg__tv-ico { background: #fff; }
-.bldg__tv:hover .bldg__tv-ico::after { border-left-color: var(--navy); }
+.bldg__tv:hover, .bldg__tv.is-sel { background: var(--navy); color: #fff; }
+.bldg__tv:hover small, .bldg__tv.is-sel small { color: rgba(255,255,255,.75); }
+.bldg__tv:hover .bldg__tv-ico, .bldg__tv.is-sel .bldg__tv-ico { background: #fff; }
+.bldg__tv:hover .bldg__tv-ico::after, .bldg__tv.is-sel .bldg__tv-ico::after { border-left-color: var(--navy); }
 .bldg__eyebrow { color: var(--navy); }
 .bldg__desc { margin-top: 20px; font-size: 17px; line-height: 1.8; color: #555; word-break: keep-all; }
 
@@ -443,6 +443,8 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .bv__tint { position: absolute; inset: 0; background: var(--navy); opacity: 0; transition: opacity .4s;
   -webkit-mask: url(../images/pt_tech_drone.webp) center / 100% 100% no-repeat; mask: url(../images/pt_tech_drone.webp) center / 100% 100% no-repeat; }
 .bv__drone.is-h .bv__tint { opacity: .55; }
+.bv__drone.is-sel .bv__tint { opacity: .32; }
+.bldg__stage:has(.is-h) .bv__drone.is-sel:not(.is-h) .bv__tint { opacity: 0; }
 .bldg__stage:has(.is-h) .bv__drone:not(.is-h) img { filter: grayscale(.85) brightness(1.06) drop-shadow(0 26px 18px rgba(20,24,60,.16)); }
 .bv__pt { position: absolute; width: 0; height: 0; }
 @keyframes bvBob { 50% { transform: translateY(-12px); } }
@@ -458,19 +460,15 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .mk__lb small { font-size: 13px; color: var(--gray); transition: color .3s; }
 .mk--r .mk__line { left: 5px; } .mk--r .mk__lb { left: 61px; }
 .mk--l .mk__line { right: 5px; } .mk--l .mk__lb { right: 61px; }
-.mk.is-h .mk__lb { background: var(--navy); color: #fff; }
-.mk.is-h .mk__lb small { color: rgba(255,255,255,.75); }
+.mk.is-h .mk__lb, .mk.is-sel .mk__lb { background: var(--navy); color: #fff; }
+.mk.is-h .mk__lb small, .mk.is-sel .mk__lb small { color: rgba(255,255,255,.75); }
 .mk:focus-visible .mk__lb { outline: 2px solid var(--navy); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .bv__bob { animation: none; } }
 
 /* ===== 옥상남TV: 세로 메뉴에서 굵은 남색 선으로 나누고, 눌렀을 때만 따로 보임 ===== */
 .snb__list a[href="#tv"] { margin-top: -1px; border-top: 2px solid var(--navy); }   /* 위 회색 선 자리에 바로 남색 선 */
-/* 기술공법: 공법마다 단독 화면(스크롤 이동 없이 바뀜) */
-.sublayout[data-view] > .sec { display: none; }
-.sublayout[data-view] > .sec.is-view { display: block; border-top: 0; animation: viewIn .5s var(--ease-out); }
+/* 기술공법: 위에는 늘 건물, 아래는 고른 공법만(세로 메뉴 없음) */
+.sublayout--tech .sec > .container { padding-left: var(--pad); }
+.sublayout--tech > .sec:not(#building) { display: none; }
+.sublayout--tech > .sec.is-view:not(#building) { display: block; animation: viewIn .5s var(--ease-out); }
 @keyframes viewIn { from { opacity: 0; transform: translateY(16px); } }
-/* 처음 화면(건물)은 왼쪽 메뉴 없이 넓게 */
-.sublayout[data-view="building"] > .subtabs { display: none; }
-.sublayout[data-view="building"] .bldg > .container { padding-left: var(--pad); }
-.subtabs .snb__home { display: inline; padding: 0 !important; gap: 0; border: 0 !important; color: inherit !important; font: inherit !important; white-space: normal !important; }
-.snb__home::before, .snb__home::after { content: none !important; }

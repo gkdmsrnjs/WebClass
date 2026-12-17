@@ -57,22 +57,11 @@
 
   <main>
 
-    <div class="sublayout" data-view="building">
-    <nav class="subtabs" aria-label="기술공법 바로가기">
-      <div class="subtabs__inner">
-        <h1 class="snb__title"><a class="snb__home" href="#building" aria-label="기술공법 처음 화면으로">기술공법 및 사례<i class="sq-dot" aria-hidden="true"></i></a></h1>
-        <div class="snb__list">
-          <a href="#roof">지붕</a>
-          <a href="#wall">외벽</a>
-          <a href="#floor">바닥</a>
-          <a href="#airreka">에어레카</a>
-          <a href="#tv">시공 영상 (옥상남TV)</a>
-        </div>
-      </div>
-    </nav>
+    <div class="sublayout sublayout--tech" data-view="roof">
+    <h1 class="sr-only">기술공법 및 사례</h1>
 
     <!-- ===== 건물로 공법 고르기 ===== -->
-    <section class="sec bldg is-view" id="building">
+    <section class="sec bldg" id="building">
       <div class="container bldg__in">
         <div class="bldg__text">
           <p class="eyebrow bldg__eyebrow">TECHNOLOGY</p>
@@ -95,7 +84,7 @@
     </section>
 
     <!-- ===== 01 지붕: 루프가드 ===== -->
-    <section class="sec" id="roof">
+    <section class="sec is-view" id="roof">
       <div class="container">
         <div class="tech-sec__top">
           <div class="reveal">

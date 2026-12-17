@@ -13,21 +13,26 @@
     const y = el === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - offset() + 1;
     scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
   }
-  /* ---------- 기술공법: 공법마다 단독 화면. 누르면 스크롤 이동 없이 그 화면만 보임 ---------- */
-  const layout = $('.sublayout[data-view]');
-  const setView = id => {
+  /* ---------- 기술공법: 위에는 늘 건물, 누르면 아래 내용만 바뀜(스크롤 이동 없음) ---------- */
+  const layout = $('.sublayout--tech');
+  const PART_OF = { roof: 'roof', polyurea: 'roof', wall: 'wall', floor: 'floor', airreka: 'drone' };
+  const setView = (id, jump) => {
     if (!layout) return;
-    const views = $$(':scope > .sec', layout);
+    const views = $$(':scope > .sec:not(#building)', layout);
     const v = views.find(x => x.id === id) || views[0];
     if (layout.dataset.view !== v.id) {
       layout.dataset.view = v.id;
       views.forEach(x => x.classList.toggle('is-view', x === v));
     }
-    scrollTo({ top: 0, behavior: 'instant' });
-    dispatchEvent(new Event('scroll'));
+    // 건물에서 고른 부위 표시
+    $$('.mk, .bv__drone', layout).forEach(el => el.classList.toggle('is-sel', el.dataset.part === PART_OF[v.id]));
+    const tv = $('.bldg__tv', layout); if (tv) tv.classList.toggle('is-sel', v.id === 'tv');
+    dispatchEvent(new CustomEvent('techview', { detail: PART_OF[v.id] || '' }));
+    // 상단 메뉴나 다른 페이지에서 온 경우만 내용 위치로 바로(애니메이션 없이) 이동
+    if (jump) { let y = 0; for (let el = v; el; el = el.offsetParent) y += el.offsetTop; scrollTo({ top: y - offset(), behavior: 'instant' }); }   // 등장 애니메이션 중이라 offsetTop으로 계산
   };
   if (layout) {
-    const isView = id => !!id && $$(':scope > .sec', layout).some(x => x.id === id);
+    const isView = id => !!id && id !== 'building' && $$(':scope > .sec', layout).some(x => x.id === id);
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href*="#"]');
       if (!a || a.target) return;
@@ -35,13 +40,13 @@
       const id = decodeURIComponent(url.hash.slice(1));
       if (url.pathname !== location.pathname || !isView(id)) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
-      setView(id);
+      if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+      setView(id, !a.closest('#building'));
     }, true);
-    const fromHash = () => setView(decodeURIComponent(location.hash.slice(1)));
-    fromHash();
-    addEventListener('popstate', fromHash);
-    addEventListener('hashchange', fromHash);
+    const fromHash = jump => { const id = decodeURIComponent(location.hash.slice(1)); setView(id, jump && isView(id)); };
+    if (isView(decodeURIComponent(location.hash.slice(1)))) addEventListener('load', () => setTimeout(() => fromHash(true), 60));
+    fromHash(false);
+    addEventListener('hashchange', () => fromHash(true));
   }
 
 
@@ -433,7 +438,9 @@
     let inside = false;
 
     // WebGL: 깊이만큼 픽셀을 밀어 시점이 바뀌는 것처럼
-    let gl = null, uM, uH;
+    let gl = null, uM, uH, uS;
+    let sel = ($('.mk.is-sel', stage) || {}).dataset?.part || '';
+    addEventListener('techview', e => { sel = e.detail; });
     const setupGL = (img) => {
       gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
       if (!gl) return;
@@ -441,7 +448,7 @@
       const pg = gl.createProgram();
       gl.attachShader(pg, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
       gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, [
-        'precision mediump float;varying vec2 uv;uniform sampler2D img,dep;uniform vec2 m;uniform float h;',
+        'precision mediump float;varying vec2 uv;uniform sampler2D img,dep;uniform vec2 m;uniform float h,sl;',
         'vec2 off(float d){return m*(d-' + FOCUS.toFixed(2) + ')*' + S.toFixed(3) + ';}',
         'void main(){',
         '  float d=texture2D(dep,uv).r*1.275;vec2 q=uv-off(d);',
@@ -451,7 +458,7 @@
         '    float l=dot(c.rgb,vec3(.299,.587,.114));',
         '    if(abs(part-h)<.5) c.rgb=mix(c.rgb,vec3(.094,.11,.38),.55);',
         '    else c.rgb=mix(c.rgb,vec3(l),.85)*1.06;',
-        '  }',
+        '  } else if(abs(part-sl)<.5) c.rgb=mix(c.rgb,vec3(.094,.11,.38),.32);',
         '  gl_FragColor=vec4(c.rgb*c.a,c.a);',
         '}'].join('\n')));
       gl.linkProgram(pg);
@@ -471,7 +478,7 @@
         gl.uniform1i(gl.getUniformLocation(pg, name), unit);
       };
       tex(0, img, 'img'); tex(1, mapImg, 'dep');
-      uM = gl.getUniformLocation(pg, 'm'); uH = gl.getUniformLocation(pg, 'h');
+      uM = gl.getUniformLocation(pg, 'm'); uH = gl.getUniformLocation(pg, 'h'); uS = gl.getUniformLocation(pg, 'sl');
       bv.classList.add('is-gl');
     };
     const draw = () => {
@@ -479,6 +486,7 @@
       gl.viewport(0, 0, cv.width, cv.height);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uM, m.x, m.y); gl.uniform1f(uH, PARTS.indexOf(cur) > 0 && cur !== 'drone' ? PARTS.indexOf(cur) : (cur === 'drone' ? 9 : 0));
+      gl.uniform1f(uS, PARTS.indexOf(sel) > 0 && sel !== 'drone' ? PARTS.indexOf(sel) : 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
