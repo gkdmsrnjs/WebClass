@@ -1,0 +1,78 @@
+/* =========================================================
+   스플래시 (메인 첫 화면) — Figma "PENTECH · Splash / Motion — Refined Reveal"
+   3.5초 한 번 재생: 심볼 줌아웃 → 워드마크 밀려 나옴 → 다시 가려짐
+   → 심볼이 헤더 로고 자리로 줄어들며 이동 → 남색 배경 사라짐
+   키프레임 시점과 이징은 Figma 모션 값 그대로
+   ========================================================= */
+html.is-splash { overflow: hidden; }
+
+.splash {
+  position: fixed; inset: 0; z-index: 10000;
+  background: #181c61;
+  cursor: pointer;
+  animation: splash-field 3.5s linear forwards;
+}
+/* 무대: Figma 1440 화면 기준 크기를 그대로 두고, 좁은 화면에선 --k 만큼 줄임 */
+.splash__stage {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--sw); height: 119.5px;
+  transform: translate(-50%, -50%) scale(var(--k, 1));
+}
+.splash__sym {
+  z-index: 1;   /* Figma 레이어 순서: 심볼이 맨 위 */
+  position: absolute; left: 0; top: 4.1px;
+  width: 157.5px; height: 111.304px;
+  transform-origin: 50% 50%;
+  animation: splash-sym 3.5s linear forwards;
+}
+.splash__sym img, .splash__wm img { display: block; }
+.splash__word {
+  position: absolute; left: 175.5px; top: 0;
+  width: var(--ww); height: 119.5px;
+  overflow: hidden;
+}
+.splash__wm {
+  position: absolute; inset: 0;
+  animation: splash-wm 3.5s linear forwards;
+}
+.splash__wm .sub { position: absolute; left: 0; bottom: 0; }
+.splash__cover {   /* 워드마크를 덮었다가 오른쪽으로 비켜 나며 보여 주는 남색 판 */
+  position: absolute; inset: 0; background: #181c61;
+  animation: splash-cover 3.5s linear forwards;
+}
+
+@keyframes splash-field {
+  0% { opacity: 1; }
+  81.714% { animation-timing-function: ease-in-out; opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+/* --c: 심볼이 무대 가운데 오도록 하는 거리, --ex/--ey/--es: 헤더 로고 자리 (JS가 계산) */
+@keyframes splash-sym {
+  0% { transform: translate(calc(var(--c) + 16px), -12px) scale(1.95); }
+  4.857% { animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1); transform: translate(calc(var(--c) + 8px), -6px) scale(1.8); }
+  20.857% { transform: translate(var(--c), 0px) scale(1.38); }
+  26.857% { animation-timing-function: ease-in-out; transform: translate(var(--c), 0px) scale(1.38); }
+  41.714% { transform: translate(0px, 0px) scale(1); }
+  64.857% { animation-timing-function: ease-in-out; transform: translate(0px, 0px) scale(1); }
+  84.571% { transform: translate(var(--ex), var(--ey)) scale(var(--es)); }
+  100% { transform: translate(var(--ex), var(--ey)) scale(var(--es)); }
+}
+@keyframes splash-wm {
+  0% { transform: translateX(-65px); }
+  29.143% { animation-timing-function: ease-in-out; transform: translateX(-65px); }
+  42.571% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+@keyframes splash-cover {
+  0% { transform: translateX(0); }
+  29.143% { animation-timing-function: ease-in-out; transform: translateX(0); }
+  42.571% { transform: translateX(calc(100% + 1px)); }
+  64.857% { animation-timing-function: ease-in; transform: translateX(calc(100% + 1px)); }
+  75.429% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+/* 클릭하면 건너뛰기 */
+.splash.is-skip { animation: splash-skip .35s ease-out forwards; }
+@keyframes splash-skip { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) { .splash { display: none; } }
