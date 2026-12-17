@@ -199,6 +199,17 @@
     upd();
   }
 
+  /* ---------- 기술공법 시공 영상 배지: 작업자가 마우스 쪽으로 살짝 기울어짐 ---------- */
+  const tvBadge = $('.consult-badge--tv');
+  if (tvBadge && !reduce) {
+    tvBadge.addEventListener('pointermove', e => {
+      const r = tvBadge.getBoundingClientRect();
+      tvBadge.style.setProperty('--bry', ((e.clientX - r.left) / r.width - .5) * 24 + 'deg');
+      tvBadge.style.setProperty('--brx', ((e.clientY - r.top) / r.height - .5) * -16 + 'deg');
+    });
+    tvBadge.addEventListener('pointerleave', () => { tvBadge.style.removeProperty('--bry'); tvBadge.style.removeProperty('--brx'); });
+  }
+
   /* ---------- 연혁: 지나간 해는 진하게, 왼쪽 시기 버튼이 따라감 ---------- */
   const hList = $('.history__list');
   if (hList) {

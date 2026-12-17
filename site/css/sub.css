@@ -118,10 +118,11 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .consult-badge.is-sub { position: fixed; right: 24px; bottom: 24px; }
 /* 기술공법: 시공 영상 보기 배지 (3D 작업자가 상자 위로 튀어나옴) */
 .consult-badge--tv.is-fixed { width: 120px; height: 120px; padding: 0; gap: 0; justify-content: flex-end; overflow: visible; }
-.badge-worker { position: absolute; left: 50%; bottom: 30px; width: 112px; height: auto; margin-left: -56px; transform-origin: 50% 100%;
-  filter: drop-shadow(0 6px 8px rgba(24,28,97,.25)); transition: transform .45s var(--ease-out); }
-.consult-badge--tv .badge-worker { transform: none; }
-.consult-badge--tv:hover .badge-worker { transform: translateY(-6px) scale(1.04); }
+.badge-worker { position: absolute; left: 50%; bottom: 30px; width: 104px; height: auto; margin-left: -52px; transform-origin: 50% 100%;
+  filter: drop-shadow(0 8px 10px rgba(24,28,97,.28)) drop-shadow(0 2px 2px rgba(24,28,97,.18)); transition: transform .45s var(--ease-out); }
+/* 마우스 따라 살짝 기울어 입체처럼 */
+.consult-badge--tv .badge-worker { transform: perspective(320px) rotateY(var(--bry, 0deg)) rotateX(var(--brx, 0deg)); }
+.consult-badge--tv:hover .badge-worker { transform: perspective(320px) translateY(-6px) scale(1.05) rotateY(var(--bry, 0deg)) rotateX(var(--brx, 0deg)); transition-duration: .2s; }
 .badge-tv__lb { position: relative; z-index: 1; display: block; width: 100%; padding: 7px 0 8px; background: var(--navy); color: #fff; font-size: 13px; line-height: 1.2; }
 .consult-badge--tv:hover { transform: none; background: #dfe1ef; color: var(--navy); }
 .consult-badge--tv.is-sel { background: #dfe1ef; }
