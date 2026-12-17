@@ -76,6 +76,17 @@
   });
   window.PENTECH_MISSING_VIDEOS = missing;
 
+  // 여러 장면을 이어 붙인 영상은 지금 보이는 장면의 원본 유튜브로 '자세히 보기'를 연결
+  $$('.hero__more[data-yt-cuts]', hero).forEach(a => {
+    const cuts = JSON.parse(a.dataset.ytCuts);
+    const v = $('video', a.closest('.hero__slide'));
+    v.addEventListener('timeupdate', () => {
+      const id = cuts.filter(([t]) => v.currentTime >= t).pop()[1];
+      const url = 'https://www.youtube.com/watch?v=' + id;
+      if (a.href !== url) a.href = url;
+    });
+  });
+
   const isVideo = slide => !slide.dataset.missing && !!$('video', slide).getAttribute('src');
 
   function goSlide(i) {
