@@ -533,6 +533,7 @@
     { t: 'ESG 경영, 사랑의 파란우산', d: '회사 소개', go: () => { location.href = 'about.html#esg'; } },
     { t: '오시는 길, 본사, 제2공장', d: '회사 소개', go: () => { location.href = 'about.html#location'; } },
     { t: '루프가드, 월터가드, 펜터가드, 로드가드, 폴리우레아 공법', d: '기술공법', go: () => { location.href = 'tech.html'; } },
+    { t: '옥상남TV 유튜브 영상', d: '기술공법', go: () => { location.href = 'tech.html#tv'; } },
     { t: '자주 묻는 질문 (FAQ)', d: '기술공법', go: () => { location.href = 'tech.html#faq'; } },
     ...cards.map(c => ({ t: $('.cert__name', c).textContent, d: $('.cert__kind', c).textContent, go: () => showCert(c) })),
     ...partners.map(p => ({ t: p[1], d: `${p[0]} 협약사`, go: () => openPartners(p[1]) }))

@@ -288,6 +288,7 @@
       { t: '로드가드 미끄럼방지 포장', d: '기술공법', u: 'tech.html#floor' },
       { t: '폴리우레아 친환경 방수재', d: '기술공법', u: 'tech.html#polyurea' },
       { t: '에어레카 AI 외벽 진단', d: '기술공법', u: 'tech.html#airreka' },
+      { t: '옥상남TV 유튜브 영상', d: '기술공법', u: 'tech.html#tv' },
       { t: '자주 묻는 질문 (FAQ)', d: '기술공법', u: 'tech.html#faq' },
       { t: '특허 및 인증', d: '메인', u: 'index.html#patents' },
       { t: '시공 전후 비교', d: '메인', u: 'index.html#before-after' },
