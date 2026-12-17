@@ -252,12 +252,18 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 /* 오시는 길 */
 .places { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .place { padding: 0 40px 40px; border: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; gap: 14px; }
-.place__map { margin: 0 -40px 22px; aspect-ratio: 16 / 9; background: #eceef3; border-bottom: 1px solid var(--line); }
-.place__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(.35); }
+.place__map { margin: 0 -40px 22px; aspect-ratio: 16 / 9; background: #eceef3; border-bottom: 1px solid var(--line); overflow: hidden; }
+/* 구글 지도 위쪽 주소, "지도에서 열기" 상자는 위로 밀어 가림(아래 지도 앱 아이콘과 중복되지 않게, 아래쪽 구글 표기는 남김) */
+.place__map iframe { display: block; width: 100%; height: calc(100% + 128px); margin-top: -128px; border: 0; filter: grayscale(.35); }
 .place__tag { font-family: var(--en); font-size: 12px; letter-spacing: 1px; color: var(--navy); }
 .place__name { font-weight: 500; font-size: 24px; letter-spacing: -.6px; }
 .place__addr { font-size: 16px; line-height: 1.6; color: #333; }
-.place .link-underline { margin-top: 8px; align-self: flex-start; }
+/* 구글 지도, 카카오맵, 네이버 지도 아이콘 */
+.place__maps { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+.place__maps-label { font-size: 14px; color: var(--gray); margin-right: 8px; }
+.maplink { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); background: #fff; transition: border-color .3s, transform .3s var(--ease); }
+.maplink svg { width: 24px; height: 24px; display: block; }
+.maplink:hover { border-color: var(--navy); transform: translateY(-2px); }
 
 /* =========================================================
    기술공법 및 사례
