@@ -264,8 +264,9 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
    ========================================================= */
 /* 지도 + 목록: 왼쪽 지도는 스크롤해도 따라오고, 오른쪽에 목록 */
 .plist__grid { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: start; }   /* 지도는 원래 크기, 표는 칸 폭을 정해 촘촘하게 */
-/* 지도 그림 위 끝(그림은 SVG 위에서 3px 아래)을 왼쪽 세로 메뉴 '협약사 리스트'의 '협' 글자 윗선에 맞춤: 처음엔 73px 끌어올리고, 따라 내려올 때도 메뉴(112px + 83px)와 같은 높이 */
-.pmap { position: sticky; top: 192px; margin-top: -73px; }
+/* 지도 그림: 왼쪽 끝을 제목 '협약사 리스트'의 '협' 왼쪽 선에(그림은 SVG 왼쪽에서 7px 안쪽), 위 끝을 왼쪽 세로 메뉴 '협약 문의' 윗선에(SVG 위에서 3px 아래) 맞춤.
+   따라 내려올 때도 메뉴(112px + 115px)와 같은 높이 */
+.pmap { position: sticky; top: 224px; margin: -41px 0 0 -7px; }
 .pmap__svg { display: block; width: 100%; height: auto; overflow: hidden; }
 /* 지역을 고르면 그 지역으로 확대 (sub.js가 transform을 바꿈). 경계선 굵기는 확대해도 그대로 */
 .pmap__areas { transform-origin: 0 0; }
