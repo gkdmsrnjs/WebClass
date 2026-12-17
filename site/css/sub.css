@@ -411,7 +411,18 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 /* ===== 기술공법: 건물로 공법 고르기 (실사 사진 + 깊이 지도) ===== */
 .bldg { padding: 100px 0 80px; overflow: hidden; }
 .bldg__in { display: block; }
-.bldg__text { position: relative; z-index: 2; }
+.bldg__text { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; column-gap: 40px; align-items: end; }
+.bldg__text > .eyebrow, .bldg__text > h2, .bldg__text > .bldg__desc { grid-column: 1; }
+/* 옥상남TV 바로가기: 메뉴의 TV 구분선처럼 위에 굵은 남색 선 */
+.bldg__tv { grid-column: 2; grid-row: 1 / 4; align-self: end; display: flex; align-items: center; gap: 16px; min-width: 260px; padding: 18px 24px 18px 20px;
+  border-top: 2px solid var(--navy); border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; color: var(--black, #111); transition: background-color .3s, color .3s; }
+.bldg__tv small { display: block; margin-top: 2px; font-size: 13px; color: var(--gray); transition: color .3s; }
+.bldg__tv-ico { position: relative; flex: none; width: 44px; height: 44px; background: var(--navy); }
+.bldg__tv-ico::after { content: ''; position: absolute; left: 17px; top: 14px; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.bldg__tv:hover { background: var(--navy); color: #fff; }
+.bldg__tv:hover small { color: rgba(255,255,255,.75); }
+.bldg__tv:hover .bldg__tv-ico { background: #fff; }
+.bldg__tv:hover .bldg__tv-ico::after { border-left-color: var(--navy); }
 .bldg__eyebrow { color: var(--navy); }
 .bldg__desc { margin-top: 20px; font-size: 17px; line-height: 1.8; color: #555; word-break: keep-all; }
 
@@ -454,6 +465,12 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 
 /* ===== 옥상남TV: 세로 메뉴에서 굵은 남색 선으로 나누고, 눌렀을 때만 따로 보임 ===== */
 .snb__list a[href="#tv"] { margin-top: -1px; border-top: 2px solid var(--navy); }   /* 위 회색 선 자리에 바로 남색 선 */
-.sublayout > #tv { display: none; }
-.sublayout.is-tv > .sec:not(#tv) { display: none; }
-.sublayout.is-tv > #tv { display: block; border-top: 0; }
+/* 기술공법: 공법마다 단독 화면(스크롤 이동 없이 바뀜) */
+.sublayout[data-view] > .sec { display: none; }
+.sublayout[data-view] > .sec.is-view { display: block; border-top: 0; animation: viewIn .5s var(--ease-out); }
+@keyframes viewIn { from { opacity: 0; transform: translateY(16px); } }
+/* 처음 화면(건물)은 왼쪽 메뉴 없이 넓게 */
+.sublayout[data-view="building"] > .subtabs { display: none; }
+.sublayout[data-view="building"] .bldg > .container { padding-left: var(--pad); }
+.subtabs .snb__home { display: inline; padding: 0 !important; gap: 0; border: 0 !important; color: inherit !important; font: inherit !important; white-space: normal !important; }
+.snb__home::before, .snb__home::after { content: none !important; }

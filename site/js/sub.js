@@ -13,32 +13,37 @@
     const y = el === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - offset() + 1;
     scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
   }
-  /* ---------- 기술공법: 옥상남TV는 눌렀을 때만 따로 보이고, 다른 공법을 누르면 다시 공법 화면으로 ---------- */
-  const layout = $('.sublayout');
-  const tvSec = $('#tv');
-  const setTv = on => {
-    if (!tvSec || !layout || layout.classList.contains('is-tv') === on) return;
-    layout.classList.toggle('is-tv', on);
-    if (on) scrollTo({ top: 0, behavior: 'instant' });
+  /* ---------- 기술공법: 공법마다 단독 화면. 누르면 스크롤 이동 없이 그 화면만 보임 ---------- */
+  const layout = $('.sublayout[data-view]');
+  const setView = id => {
+    if (!layout) return;
+    const views = $$(':scope > .sec', layout);
+    const v = views.find(x => x.id === id) || views[0];
+    if (layout.dataset.view !== v.id) {
+      layout.dataset.view = v.id;
+      views.forEach(x => x.classList.toggle('is-view', x === v));
+    }
+    scrollTo({ top: 0, behavior: 'instant' });
     dispatchEvent(new Event('scroll'));
   };
-  if (tvSec) {
+  if (layout) {
+    const isView = id => !!id && $$(':scope > .sec', layout).some(x => x.id === id);
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href*="#"]');
       if (!a || a.target) return;
       const url = new URL(a.href);
-      if (url.pathname !== location.pathname || !url.hash) return;
-      setTv(url.hash === '#tv');
+      const id = decodeURIComponent(url.hash.slice(1));
+      if (url.pathname !== location.pathname || !isView(id)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      setView(id);
     }, true);
-    if (location.hash === '#tv') setTv(true);
-    // 주소창이나 뒤로 가기로 #만 바뀌었을 때도 화면 전환
-    addEventListener('hashchange', () => {
-      const on = location.hash === '#tv';
-      setTv(on);
-      const t = !on && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (t) scrollToEl(t);
-    });
+    const fromHash = () => setView(decodeURIComponent(location.hash.slice(1)));
+    fromHash();
+    addEventListener('popstate', fromHash);
+    addEventListener('hashchange', fromHash);
   }
+
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
@@ -54,7 +59,7 @@
     scrollToEl(t);
   });
   // 다른 페이지에서 #주소로 들어왔을 때도 메뉴에 가리지 않게
-  if (location.hash.length > 1) {
+  if (location.hash.length > 1 && !layout) {
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (t) addEventListener('load', () => setTimeout(() => scrollTo({ top: t.getBoundingClientRect().top + scrollY - offset() + 1, behavior: 'instant' }), 60));
   }
