@@ -180,6 +180,21 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .esg__letter { font-family: var(--en); font-weight: 300; font-size: 72px; line-height: 1; color: var(--navy); }
 .esg__en { font-family: var(--en); font-size: 12px; letter-spacing: 1px; color: var(--gray); }
 
+/* 옥상남TV: 영상 4개, 썸네일은 사각형, 호버 시 제목과 재생 표시가 남색 */
+.tv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.tv__item { display: flex; flex-direction: column; gap: 10px; }
+.tv__thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #dfe1ea; margin-bottom: 8px; }
+.tv__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.tv__play { position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; background: rgba(24,28,97,.85); transition: background-color .3s; }
+.tv__play::after { content: ''; position: absolute; left: 18px; top: 15px; border-left: 10px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.tv__time { position: absolute; right: 0; bottom: 0; padding: 4px 8px; background: rgba(0,0,0,.6); color: #fff; font-family: var(--en); font-size: 12px; }
+.tv__tag { font-size: 13px; font-weight: 500; color: var(--navy); }
+.tv__title { font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--black); word-break: keep-all; transition: color .3s; }
+.tv__item:hover .tv__thumb img { transform: scale(1.04); }
+.tv__item:hover .tv__play { background: var(--navy); }
+.tv__item:hover .tv__title { color: var(--navy); }
+.tv__channel { display: inline-block; margin-top: 16px; }
+
 /* 오시는 길 */
 .places { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .place { padding: 40px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
