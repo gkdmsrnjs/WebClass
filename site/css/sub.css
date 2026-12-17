@@ -392,7 +392,7 @@ body.is-tv .consult-badge--tv { display: none !important; }
 }
 .faq details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
 .faq summary:hover { color: var(--navy); }
-.faq__a { padding: 0 36px 28px 52px; font-size: 16px; line-height: 1.8; color: var(--gray); }
+.faq__a { margin: 0 0 24px; padding: 24px 36px 26px 52px; background: #fff; font-size: 16px; line-height: 1.8; color: var(--gray); }
 
 /* =========================================================
    협력 기업
