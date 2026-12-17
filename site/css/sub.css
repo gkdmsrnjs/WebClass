@@ -150,6 +150,14 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .sol__arr { margin-top: auto; align-self: flex-end; color: var(--navy); opacity: .35; transition: opacity .4s, transform .5s var(--ease); }
 .sol:hover .sol__name { color: var(--navy); }
 .sol:hover .sol__arr { opacity: 1; transform: translateX(4px); }
+/* 호버하면 공법 사진이 카드 전체에 깔리고 남색 막 위로 글자는 흰색 */
+.sol { overflow: hidden; }
+.sol > :not(.sol__img) { position: relative; z-index: 1; transition: color .3s; }
+.sol__img { position: absolute; inset: 0; background: var(--img) center / cover no-repeat; opacity: 0; transform: scale(1.08); transition: opacity .5s var(--ease), transform 1.2s var(--ease); }
+.sol__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,28,97,.45) 0%, rgba(24,28,97,.62) 45%, rgba(14,16,51,.9) 100%); }
+.sol:hover .sol__img { opacity: 1; transform: none; }
+.sol:hover .sol__no, .sol:hover .sol__name, .sol:hover .sol__arr { color: #fff; }
+.sol:hover .sol__name small, .sol:hover .sol__text { color: rgba(255,255,255,.82); }
 
 /* CEO 인사말 */
 .ceo { display: grid; grid-template-columns: 1fr 1.2fr; gap: 96px; }
