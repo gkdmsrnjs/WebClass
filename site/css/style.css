@@ -550,8 +550,9 @@ legend.form__label { padding: 0; }
 
 /* ================= 푸터 ================= */
 .footer .container { max-width: var(--max); }
-.footer__top { border-top: 1px solid var(--line); padding-top: 80px; height: 284px; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-.footer__sns { display: flex; align-items: center; gap: 22px; margin-top: 28px; }   /* 로고만, 박스 없이 */
+.footer__top { border-top: 1px solid var(--line); padding: 80px 0 64px; min-height: 284px; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.footer__info { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }   /* 주소 옆에 SNS */
+.footer__sns { display: flex; align-items: center; gap: 22px; padding-top: 3px; }   /* 로고만, 박스 없이 */
 .footer__sns a { display: flex; align-items: center; color: #8a8d99; transition: color .2s, transform .2s; cursor: var(--cursor-brush-down); }
 .footer__sns a:hover { color: var(--navy); transform: translateY(-2px); }
 .footer__sns svg { display: block; height: 18px; width: auto; }
