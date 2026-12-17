@@ -115,11 +115,11 @@ address { font-style: normal; }
   transition: background-color .35s, box-shadow .35s, color .35s;
 }
 .nav .nav__logo img, .nav .nav__icon img { filter: brightness(0) invert(1); transition: filter .35s; }
-.nav .nav__menu a:hover, .nav .nav__menu a.is-current { color: #fff; }
+.nav .nav__menu a:hover { color: #fff; }
 .nav .nav__menu a::after { background: #fff; }
 .nav.is-solid { background: rgba(255,255,255,.96); color: var(--black); box-shadow: 0 1px 0 var(--line); }
 .nav.is-solid .nav__logo img, .nav.is-solid .nav__icon img { filter: none; }
-.nav.is-solid .nav__menu a:hover, .nav.is-solid .nav__menu a.is-current { color: var(--navy); }
+.nav.is-solid .nav__menu a:hover { color: var(--navy); }
 .nav.is-solid .nav__menu a::after { background: var(--navy); }
 .nav__inner {
   max-width: var(--max); height: 100%; margin: 0 auto; padding: 0 20px 0 24px;

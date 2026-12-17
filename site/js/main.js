@@ -23,18 +23,12 @@
   });
 
   /* ---------- 1. 상단 메뉴 ---------- */
+  // 홈에서는 현재 위치(메뉴 강조) 표시를 하지 않음. 메뉴별 페이지는 따로 만들 예정
   const nav = $('.nav');
-  const navLinks = $$('.nav__menu a');
   const onScrollNav = () => {
     nav.classList.toggle('is-scrolled', scrollY > 4);
     const heroEl = document.querySelector('.hero');   // 히어로를 지나면 흰 배경으로
     nav.classList.toggle('is-solid', !heroEl || heroEl.getBoundingClientRect().bottom <= HEADER);
-    let cur = null;
-    navLinks.forEach(a => {
-      const sec = document.getElementById(a.getAttribute('href').slice(1));
-      if (sec && sec.getBoundingClientRect().top - HEADER - 120 <= 0) cur = a;
-    });
-    navLinks.forEach(a => a.classList.toggle('is-current', a === cur));
   };
   addEventListener('scroll', onScrollNav, { passive: true });
   onScrollNav();
