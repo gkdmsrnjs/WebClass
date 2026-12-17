@@ -231,7 +231,7 @@
     const val = el.dataset.roll, unit = el.dataset.unit || '';
     const digits = [...val];
     el.innerHTML = `<span class="sr-only">${val}${unit}</span>` +
-      digits.map((_, i) => `<span class="roll" aria-hidden="true"><span class="roll__col">${
+      digits.map((d, i) => `<span class="roll" aria-hidden="true"><span class="roll__size">${d}</span><span class="roll__col">${
         Array.from({ length: (i + 2) * 10 }, (_, k) => `<span>${k % 10}</span>`).join('')}</span></span>`).join('') +   // i번째 자리는 (i+1)바퀴 + 목표 숫자
       (unit ? `<span class="stat__unit" aria-hidden="true">${unit}</span>` : '');
     el._land = () => $$('.roll__col', el).forEach((col, i) => {

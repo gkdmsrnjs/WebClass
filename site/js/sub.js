@@ -96,7 +96,7 @@
     const val = el.dataset.roll, unit = el.dataset.unit || '';
     const digits = [...val];
     el.innerHTML = `<span class="sr-only">${val}${unit}</span>` +
-      digits.map((_, i) => `<span class="roll" aria-hidden="true"><span class="roll__col">${
+      digits.map((d, i) => `<span class="roll" aria-hidden="true"><span class="roll__size">${d}</span><span class="roll__col">${
         Array.from({ length: (i + 2) * 10 }, (_, k) => `<span>${k % 10}</span>`).join('')}</span></span>`).join('') +
       (unit ? `<small aria-hidden="true">${unit}</small>` : '');
     el._land = () => $$('.roll__col', el).forEach((col, i) => {
