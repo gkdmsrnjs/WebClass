@@ -5,7 +5,7 @@
 
 /* 상단 메뉴: 지금 보고 있는 페이지는 밑줄로 표시 (대표 이미지 위에서는 흰색, 흰 배경에서는 남색) */
 .nav .nav__menu a[aria-current="page"]::after { width: 100%; left: 0; }
-.nav.is-solid .nav__menu a[aria-current="page"] { color: var(--navy); }
+.nav.is-solid .nav__menu a[aria-current="page"], .nav.is-open .nav__menu a[aria-current="page"] { color: var(--navy); }
 
 /* ---------- 상단 대표 이미지 띠 ---------- */
 .subhero {

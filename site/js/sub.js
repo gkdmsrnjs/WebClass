@@ -14,9 +14,11 @@
     scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
   }
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    const a = e.target.closest('a[href]');
+    if (!a || a.target) return;
+    const url = new URL(a.href);
+    if (url.pathname !== location.pathname || url.search !== location.search || !a.getAttribute('href').includes('#')) return;
+    const id = decodeURIComponent(url.hash.slice(1));
     if (!id || id === 'top') { e.preventDefault(); scrollToEl('top'); return; }
     const t = document.getElementById(id);
     if (!t) return;
@@ -39,6 +41,18 @@
   };
   addEventListener('scroll', onScrollNav, { passive: true });
   onScrollNav();
+
+  // 메뉴에 마우스를 올리거나 키보드로 들어오면 하위 메뉴 패널을 펼침
+  const navMenu = $('.nav__menu');
+  let navCloseT;
+  const openNav = () => { clearTimeout(navCloseT); nav.classList.add('is-open'); };
+  const closeNav = (now) => { clearTimeout(navCloseT); navCloseT = setTimeout(() => nav.classList.remove('is-open'), now === true ? 0 : 140); };
+  navMenu.addEventListener('mouseenter', openNav);
+  navMenu.addEventListener('focusin', openNav);
+  nav.addEventListener('mouseleave', closeNav);
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) closeNav(true); });
+  nav.addEventListener('click', e => { if (e.target.closest('.nav__sub a')) closeNav(true); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(true); });
 
   // 대표 이미지·하단 띠 배경이 스크롤보다 천천히 움직임
   const layers = $$('.subhero__bg, .cta__bg');

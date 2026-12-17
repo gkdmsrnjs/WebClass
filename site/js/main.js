@@ -34,6 +34,18 @@
   addEventListener('scroll', onScrollNav, { passive: true });
   onScrollNav();
 
+  // 메뉴에 마우스를 올리거나 키보드로 들어오면 하위 메뉴 패널을 펼침
+  const navMenu = $('.nav__menu');
+  let navCloseT;
+  const openNav = () => { clearTimeout(navCloseT); nav.classList.add('is-open'); };
+  const closeNav = (now) => { clearTimeout(navCloseT); navCloseT = setTimeout(() => nav.classList.remove('is-open'), now === true ? 0 : 140); };
+  navMenu.addEventListener('mouseenter', openNav);
+  navMenu.addEventListener('focusin', openNav);
+  nav.addEventListener('mouseleave', closeNav);
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) closeNav(true); });
+  nav.addEventListener('click', e => { if (e.target.closest('.nav__sub a')) closeNav(true); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(true); });
+
   /* ---------- 2. 히어로 영상 슬라이드 ---------- */
   const hero = $('.hero');
   const slides = $$('.hero__slide', hero);
