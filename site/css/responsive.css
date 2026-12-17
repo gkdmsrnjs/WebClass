@@ -405,11 +405,22 @@
 }
 
 /* ================= 영문 페이지: 영어는 글자가 길어 큰 제목과 칩을 조금 더 줄임 ================= */
-html[lang="en"] .tech__name { font-size: min(84px, 5.4vw); letter-spacing: -2.4px; }
-@media (max-width: 1024px) { html[lang="en"] .tech__name { font-size: 48px; } }
+html[lang="en"] .tech__name { font-size: min(66px, 4.6vw); letter-spacing: -2px; }   /* '자세히 보기'와 겹치지 않게 */
+/* 슬로건: 한 줄씩 들어가게 줄이고, 줄 사이 간격을 일정하게 (줄바꿈되어도 같은 간격) */
+html[lang="en"] .slogan__text { font-size: min(76px, 5.2vw); letter-spacing: -2.4px; line-height: 1.2; gap: 0; }
+@media (max-width: 1024px) {
+  html[lang="en"] .tech__name { font-size: 44px; letter-spacing: -1.4px; }
+  html[lang="en"] .slogan__text { font-size: 52px; letter-spacing: -1.6px; }
+}
 @media (max-width: 768px) {
   html[lang="en"] .tech__name { font-size: 28px; letter-spacing: -.8px; }
+  html[lang="en"] .slogan__text { font-size: 34px; letter-spacing: -1px; }
   html[lang="en"] .certs .chips { flex-wrap: wrap; }
   .pill { white-space: normal; max-width: 100%; text-align: left; }   /* 긴 버튼 글자는 두 줄로 */
   .pill__icon { flex: none; }
 }
+/* 영어 큰 제목은 줄 길이를 고르게 */
+html[lang="en"] :is(h2, h3, .overview__quote, .ceo__headline, .vision__statement, .tech-sec__catch, .tk-h__t) { text-wrap: balance; }
+html[lang="en"] p { text-wrap: pretty; }   /* 마지막 줄에 단어 하나만 남지 않게 */
+/* ESG 카드: 영어 제목이 1줄, 2줄로 섞여 아래 목록 시작점이 어긋나지 않게 */
+@media (min-width: 769px) { html[lang="en"] .esg .card__title { min-height: 2lh; } }
