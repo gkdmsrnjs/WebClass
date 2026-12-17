@@ -313,7 +313,7 @@
     li.addEventListener('mouseenter', () => { stopAuto(); setTech(li.dataset.key); });
     name.addEventListener('click', () => { stopAuto(); setTech(li.dataset.key); });
     name.addEventListener('focus', () => { stopAuto(); setTech(li.dataset.key); });
-    $('.tech__cta', li).addEventListener('click', () => presetForm({ type: 'estimate', part: li.dataset.part }));
+    $('.tech__cta', li).addEventListener('click', () => presetForm({ type: li.dataset.type || 'estimate', part: li.dataset.part }));
   });
   $('.tech').addEventListener('mouseenter', stopAuto);
   new IntersectionObserver(([e]) => {
@@ -580,12 +580,12 @@
     { t: '외벽보수/방수', d: '기술 공법', go: () => goTech('wall') },
     { t: '바닥재 (바닥 포장)', d: '기술 공법', go: () => goTech('floor') },
     { t: '에어레카 AI 외벽 진단', d: '기술 공법', go: () => goTech('airreka') },
-    { t: '에어레카 PROJECT 50 · 무료 점검 신청', d: '이벤트', go: () => { scrollToEl(contact); presetForm({ type: 'project50' }); } },
+    { t: '에어레카 PROJECT 50 · 무료 AI 진단 신청', d: '이벤트', go: () => { scrollToEl(contact); presetForm({ type: 'project50' }); } },
     { t: '특허 및 인증 21건', d: '특허·인증', go: () => scrollToEl($('#patents')) },
     { t: '시공 전후 비교 체험', d: '시공 전후', go: () => scrollToEl($('#before-after')) },
     { t: '협약사 모집 · 협약 문의', d: '협력 기업', go: () => { scrollToEl(contact); presetForm({ type: 'partner' }); } },
     { t: '협약사 리스트 92곳', d: '협력 기업', go: () => openPartners() },
-    { t: '상담 및 견적 문의 · 1599-7041', d: '상담 문의', go: () => scrollToEl(contact) },
+    { t: '시공 상담·견적 · 1599-7041', d: '상담 문의', go: () => scrollToEl(contact) },
     ...cards.map(c => ({ t: $('.cert__name', c).textContent, d: $('.cert__kind', c).textContent, go: () => showCert(c) })),
     ...partners.map(p => ({ t: p[1], d: `협약사 · ${p[0]}`, go: () => openPartners(p[1]) }))
   ];
@@ -618,9 +618,14 @@
   const msg = $('#formMsg');
   const partSelect = $('#partSelect');
   partSelect.addEventListener('change', () => partSelect.classList.toggle('has-value', !!partSelect.value));
+  // 고른 문의 유형에 맞춰 보내기 버튼 문구를 바꿔서, 지금 무엇을 신청하는지 분명하게
+  const SUBMIT = { estimate: '시공 상담 신청하기', project50: '무료 AI 진단 신청하기', partner: '협약 문의 보내기' };
+  const syncSubmit = () => { $('#submitLabel').textContent = SUBMIT[form.elements.type.value] || SUBMIT.estimate; };
+  form.addEventListener('change', e => { if (e.target.name === 'type') syncSubmit(); });
 
   function presetForm({ type, part }) {
     if (type) { const r = form.querySelector(`input[name="type"][value="${type}"]`); if (r) r.checked = true; }
+    syncSubmit();
     if (part) { partSelect.value = part; partSelect.classList.toggle('has-value', !!partSelect.value); }
     msg.textContent = ''; msg.className = 'form__msg';
     contact.classList.remove('is-flash');
@@ -628,7 +633,7 @@
     contact.classList.add('is-flash');
   }
   $$('a[data-type]').forEach(a => a.addEventListener('click', () => presetForm({ type: a.dataset.type })));
-  badge.addEventListener('click', () => presetForm({}));
+  badge.addEventListener('click', () => presetForm({ type: 'estimate' }));
 
   form.addEventListener('submit', e => {
     e.preventDefault();                  // 어디로도 전송하지 않음
@@ -647,6 +652,7 @@
     const label = form.querySelector('input[name="type"]:checked + span').textContent;
     msg.textContent = `[${label}] 접수 화면 예시입니다. 실제 운영 시 담당자가 확인 후 연락드립니다. (시연용 화면이라 입력 내용은 전송·저장되지 않습니다)`;
     form.reset();
+    syncSubmit();
     partSelect.classList.remove('has-value');
   });
   form.addEventListener('input', e => {

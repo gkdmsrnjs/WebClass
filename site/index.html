@@ -88,7 +88,7 @@
 
     <!-- 상담 배지: 히어로에서 시작해, 스크롤하면 화면 오른쪽 아래에 따라다님 -->
     <a href="#contact" class="consult-badge" id="consultBadge">
-      <span>무료 상담<br>신청하기</span>
+      <span>시공 상담<br>신청하기</span>
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5L10.5 3.5M10.5 9V3.5H5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
@@ -165,7 +165,7 @@
           <p class="banner__desc">AI 외벽 균열 진단 무료 서비스, 50개 단지 한정 선정</p>
         </div>
         <span class="pill pill--white">
-          무료 점검 신청하기
+          무료 AI 진단 신청하기
           <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </span>
       </a>
@@ -191,19 +191,19 @@
           <ul class="tech__list">
             <li class="tech__item is-active" data-key="roof" data-part="지붕">
               <button class="tech__name">지붕방수<i class="tech__dot"></i></button>
-              <a href="#contact" class="tech__cta">이 공법으로 상담하기<span class="arr" aria-hidden="true">→</span></a>
+              <a href="#contact" class="tech__cta">이 공법으로 시공 상담<span class="arr" aria-hidden="true">→</span></a>
             </li>
             <li class="tech__item" data-key="wall" data-part="외벽">
               <button class="tech__name">외벽보수/방수<i class="tech__dot"></i></button>
-              <a href="#contact" class="tech__cta">이 공법으로 상담하기<span class="arr" aria-hidden="true">→</span></a>
+              <a href="#contact" class="tech__cta">이 공법으로 시공 상담<span class="arr" aria-hidden="true">→</span></a>
             </li>
             <li class="tech__item" data-key="floor" data-part="바닥">
               <button class="tech__name">바닥재<i class="tech__dot"></i></button>
-              <a href="#contact" class="tech__cta">이 공법으로 상담하기<span class="arr" aria-hidden="true">→</span></a>
+              <a href="#contact" class="tech__cta">이 공법으로 시공 상담<span class="arr" aria-hidden="true">→</span></a>
             </li>
-            <li class="tech__item" data-key="airreka" data-part="외벽 진단">
+            <li class="tech__item" data-key="airreka" data-part="외벽" data-type="project50">
               <button class="tech__name">에어레카<i class="tech__dot"></i></button>
-              <a href="#contact" class="tech__cta">AI 진단 상담하기<span class="arr" aria-hidden="true">→</span></a>
+              <a href="#contact" class="tech__cta">무료 AI 진단 신청하기<span class="arr" aria-hidden="true">→</span></a>
             </li>
           </ul>
         </div>
@@ -265,16 +265,16 @@
           <h2 class="title-44">건물 상태를 알려 주시면<br>맞는 해결 방법을 제안해 드립니다</h2>
           <p class="contact__label">전화 상담</p>
           <a href="tel:1599-7041" class="contact__tel">1599-7041</a>
-          <p class="contact__note">협약 문의와 프로젝트 50 신청도 이 양식으로 남길 수 있습니다.</p>
+          <p class="contact__note">시공 상담, 무료 AI 진단(PROJECT 50), 협약 문의를<br>이 양식 하나로 남길 수 있습니다.</p>
         </div>
 
         <form class="form" id="contactForm" novalidate>
           <fieldset class="form__types">
             <legend class="form__label">문의 유형 *</legend>
             <div class="chips">
-              <label class="chip"><input type="radio" name="type" value="estimate" checked><span>견적 문의</span></label>
+              <label class="chip"><input type="radio" name="type" value="estimate" checked><span>시공 상담·견적</span></label>
               <label class="chip"><input type="radio" name="type" value="partner"><span>협약 문의</span></label>
-              <label class="chip"><input type="radio" name="type" value="project50"><span>프로젝트 50 신청</span></label>
+              <label class="chip"><input type="radio" name="type" value="project50"><span>무료 AI 진단 (PROJECT 50)</span></label>
             </div>
           </fieldset>
 
@@ -298,11 +298,10 @@
             <label class="field field--wide field--select">
               <span class="form__label">시공 부위</span>
               <select name="part" id="partSelect">
-                <option value="">지붕, 외벽, 바닥, 외벽 진단, 잘 모르겠음 중 선택</option>
+                <option value="">지붕, 외벽, 바닥, 잘 모르겠음 중 선택</option>
                 <option>지붕</option>
                 <option>외벽</option>
                 <option>바닥</option>
-                <option>외벽 진단</option>
                 <option>잘 모르겠음</option>
               </select>
               <svg class="field__chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -321,7 +320,7 @@
               <span class="check__text">개인정보 수집에 동의합니다. 문의 회신 목적으로만 사용하며, 응대 후 파기합니다.</span>
             </label>
             <button type="submit" class="pill pill--black">
-              상담 신청하기
+              <span id="submitLabel">시공 상담 신청하기</span>
               <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </button>
           </div>
@@ -340,7 +339,7 @@
           <div><p class="footer__h">기술공법과 사례</p><a href="#expertise" data-tech="roof">지붕 방수</a><a href="#expertise" data-tech="wall">외벽 보수/방수</a><a href="#expertise" data-tech="floor">바닥 포장</a><a href="#expertise" data-tech="airreka">에어레카 AI 진단</a><a href="#patents">특허 및 인증</a></div>
           <div><p class="footer__h">회사소개</p><a href="https://www.pentech.kr/kor/about/ceo.html" target="_blank" rel="noopener">CEO 인사말</a><a href="https://www.pentech.kr/kor/about/company.html" target="_blank" rel="noopener">회사소개</a><a href="https://www.pentech.kr/kor/about/history.html" target="_blank" rel="noopener">연혁</a><a href="https://www.pentech.kr/kor/about/vision.html" target="_blank" rel="noopener">회사비전</a><a href="https://www.pentech.kr/kor/about/esg.html" target="_blank" rel="noopener">ESG 경영</a></div>
           <div><p class="footer__h">협력 기업</p><a href="#partnership" data-open-partners>협약사 리스트</a><a href="#contact" data-type="partner">협약 문의</a></div>
-          <div><p class="footer__h">상담 문의</p><a href="#contact">견적 및 상담 문의</a><a href="#contact" data-type="project50">프로젝트 50 신청</a><a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener">E-카탈로그</a><a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener">시방서 다운로드</a></div>
+          <div><p class="footer__h">상담 문의</p><a href="#contact" data-type="estimate">시공 상담·견적</a><a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener">E-카탈로그</a><a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener">시방서 다운로드</a></div>
         </div>
       </div>
       <div class="footer__bottom">
