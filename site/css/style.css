@@ -226,15 +226,19 @@ address { font-style: normal; }
 .hero__overlay { display: none; }
 .hero__slide::after {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 62%, rgba(0,0,0,.5) 100%),
-              rgba(0,0,0,.18);
+  background: linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 22%),             /* 위: 메뉴 */
+              linear-gradient(0deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 42%, rgba(0,0,0,0) 62%), /* 아래: 제목 */
+              linear-gradient(270deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 34%),           /* 오른쪽: 목록 */
+              rgba(0,0,0,.12);
 }
+/* 배치: 제목은 왼쪽 아래에 크게, 슬라이드 목록은 오른쪽 가운데에 번호와 함께 세로로 */
 .hero__title {
-  position: absolute; z-index: 3; left: max(72px, calc((100% - var(--max)) / 2 + 72px)); top: 122px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  position: absolute; z-index: 3; left: max(72px, calc((100% - var(--max)) / 2 + 72px)); bottom: 116px; max-width: 760px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  text-shadow: 0 2px 24px rgba(0,0,0,.25);
 }
-.hero__title h2 { font-weight: 500; font-size: 44px; line-height: 1.3; letter-spacing: -1.32px; color: #fff; }
-.hero__title p { font-size: 14px; letter-spacing: -.14px; color: rgba(255,255,255,.85); }
+.hero__title h2 { font-weight: 500; font-size: 56px; line-height: 1.2; letter-spacing: -2px; color: #fff; }
+.hero__title p { font-size: 16px; letter-spacing: -.2px; color: rgba(255,255,255,.9); }
 .hero__more {
   color: #fff; margin-top: 14px; display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--en); font-weight: 500; font-size: 12px; letter-spacing: .48px;
@@ -249,24 +253,38 @@ address { font-style: normal; }
 @keyframes riseIn { to { opacity: 1; transform: none; } }
 
 .hero__list {
-  position: absolute; z-index: 4; left: max(72px, calc((100% - var(--max)) / 2 + 72px)); bottom: 64px;
-  display: flex; flex-direction: column; gap: 8px;
+  position: absolute; z-index: 4; right: max(72px, calc((100% - var(--max)) / 2 + 72px)); top: 50%; transform: translateY(-50%); width: 300px;
+  border-top: 1px solid rgba(255,255,255,.24); counter-reset: hero;
 }
-.hero__list button { display: flex; align-items: center; text-align: left; }
-.hero__tag { width: 96px; font-family: var(--en); font-weight: 500; font-size: 10px; letter-spacing: .8px; color: rgba(255,255,255,.65); }
+.hero__list li { counter-increment: hero; border-bottom: 1px solid rgba(255,255,255,.24); }
+.hero__list button {
+  position: relative; width: 100%; display: grid; grid-template-columns: 40px 1fr; align-items: baseline;
+  padding: 16px 0; text-align: left;
+}
+.hero__list button::before { /* 01 ~ 04 */
+  content: counter(hero, decimal-leading-zero); grid-row: 1 / span 2;
+  font-family: var(--en); font-weight: 500; font-size: 12px; letter-spacing: .5px; color: rgba(255,255,255,.55); transition: color .3s;
+}
+.hero__list button::after { /* 지금 슬라이드: 아래 선이 흰색으로 */
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: #fff;
+  transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease);
+}
+.hero__list button.is-active::after { transform: scaleX(1); }
+.hero__tag { font-family: var(--en); font-weight: 500; font-size: 10px; letter-spacing: .8px; color: rgba(255,255,255,.6); }
 .hero__name {
-  font-size: 14px; letter-spacing: -.14px; color: rgba(255,255,255,.78);
+  grid-column: 2; margin-top: 4px; font-size: 15px; letter-spacing: -.2px; color: rgba(255,255,255,.72);
   transition: font-size .5s var(--ease), color .3s, letter-spacing .5s;
 }
 .hero__list button:hover .hero__name { color: #fff; }
-.hero__list button.is-active .hero__name { font-size: 26px; font-weight: 500; letter-spacing: -.52px; color: #fff; }
+.hero__list button.is-active::before { color: #fff; }
+.hero__list button.is-active .hero__name { font-size: 20px; font-weight: 500; letter-spacing: -.4px; color: #fff; }
 .hero__progress {
-  position: absolute; z-index: 4; left: max(72px, calc((100% - var(--max)) / 2 + 72px)); bottom: 40px; width: 240px; height: 2px;
+  position: absolute; z-index: 4; left: max(72px, calc((100% - var(--max)) / 2 + 72px)); bottom: 64px; width: 240px; height: 2px;
   background: rgba(255,255,255,.25); overflow: hidden;
 }
 .hero__progress span { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
 .hero__sound {
-  position: absolute; z-index: 4; left: calc(max(72px, calc((100% - var(--max)) / 2 + 72px)) + 256px); bottom: 27px;
+  position: absolute; z-index: 4; left: calc(max(72px, calc((100% - var(--max)) / 2 + 72px)) + 256px); bottom: 51px;
   display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; border-radius: 999px;
   border: 1px solid rgba(255,255,255,.45); color: #fff; font-size: 12px; transition: background-color .25s, border-color .25s;
 }
