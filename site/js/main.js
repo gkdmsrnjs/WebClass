@@ -207,7 +207,7 @@
     const extra = line.classList.contains('slogan__line--gray') ? 260 : 0;
     // 글자마다 감싸서, 스크롤 정도에 따라 한 글자씩 회색 → 검정으로 칠함
     line.innerHTML = words.map((w, i) =>
-      `<span class="word"><span style="transition-delay:${i * 90 + extra}ms">${[...w].map(ch => `<span class="ch">${ch}</span>`).join('')}</span></span>`).join(' ');
+      `<span class="word"><span style="transition-delay:${i * 90 + extra}ms">${[...w].map((ch, k) => ch === '.' && k === w.length - 1 ? '<span class="ch ch--dot" aria-hidden="true"></span>' : `<span class="ch">${ch}</span>`).join('')}</span></span>`).join(' ');
   });
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });

@@ -19,7 +19,6 @@
 .pagehead__crumb span:last-child { color: var(--black); }
 .pagehead__crumb a:hover { color: var(--navy); }
 .pagehead__title { font-family: var(--kr); font-weight: 500; font-size: 68px; line-height: 1.1; letter-spacing: -2.6px; color: var(--black); }
-.pagehead__dot { display: inline-block; width: .15em; height: .15em; margin-left: .08em; background: var(--navy); vertical-align: baseline; }
 .pagehead__inner > * { opacity: 0; transform: translateY(20px); animation: riseIn .9s var(--ease-out) forwards; }
 .pagehead__inner > .pagehead__title { animation-delay: .1s; }
 
