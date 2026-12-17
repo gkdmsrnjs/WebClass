@@ -27,6 +27,8 @@
   const navLinks = $$('.nav__menu a');
   const onScrollNav = () => {
     nav.classList.toggle('is-scrolled', scrollY > 4);
+    const heroEl = document.querySelector('.hero');   // 히어로를 지나면 흰 배경으로
+    nav.classList.toggle('is-solid', !heroEl || heroEl.getBoundingClientRect().bottom <= HEADER);
     let cur = null;
     navLinks.forEach(a => {
       const sec = document.getElementById(a.getAttribute('href').slice(1));
