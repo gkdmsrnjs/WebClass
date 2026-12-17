@@ -9,13 +9,10 @@
    큰 한글 제목은 왼쪽, 바로가기는 같은 줄 오른쪽(제목 아래 선 위)에 놓고,
    스크롤하면 바로가기만 메뉴 아래에 흰 띠로 붙음 */
 .pagehead { padding-top: 62px; border-bottom: 1px solid var(--line); background: #fff; }
-.pagehead__inner { display: flex; flex-direction: column; align-items: flex-start; padding-top: 64px; padding-bottom: 34px; }
-.pagehead__crumb { order: -1; display: flex; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--gray); }
-.pagehead__crumb span:last-child { color: var(--black); }
-.pagehead__crumb a:hover { color: var(--navy); }
+.pagehead__inner { display: flex; flex-direction: column; align-items: flex-start; padding-top: 72px; padding-bottom: 34px; }
 .pagehead__title { font-family: var(--kr); font-weight: 500; font-size: 68px; line-height: 1.1; letter-spacing: -2.6px; color: var(--black); }
 .pagehead__inner > * { opacity: 0; transform: translateY(20px); animation: riseIn .9s var(--ease-out) forwards; }
-.pagehead__inner > .pagehead__title { animation-delay: .1s; }
+
 
 .subtabs {
   position: sticky; top: 62px; z-index: 40; margin-top: -61px; pointer-events: none;
