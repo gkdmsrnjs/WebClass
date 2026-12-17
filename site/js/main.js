@@ -4,6 +4,11 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 마우스 버튼을 누르고 있는 동안 커서를 '눌린 붓'으로 (style.css의 html.is-pressing)
+  const pressRoot = document.documentElement;
+  addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') pressRoot.classList.add('is-pressing'); }, true);
+  ['pointerup', 'pointercancel', 'blur', 'dragend'].forEach(t => addEventListener(t, () => pressRoot.classList.remove('is-pressing'), true));
   const HEADER = 62;
 
   /* ---------- 0. 부드러운 이동 (고정 헤더 높이만큼 띄워서) ---------- */
