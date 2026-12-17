@@ -260,6 +260,25 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .tv__item:hover .tv__play { background: var(--navy); }
 .tv__item:hover .tv__title { color: var(--navy); }
 .tv__channel { display: inline-block; margin-top: 16px; }
+/* 옥상남TV 화면: 건물, 플로팅 숨김 */
+.sublayout--tech[data-view="tv"] > #building { display: none; }
+body.is-tv .consult-badge--tv { display: none !important; }
+.sublayout--tech > .sec#tv:not(#building) { padding-top: 56px; box-shadow: none; }
+.tv-back { display: inline-block; margin-bottom: 40px; font-size: 14px; color: var(--gray); cursor: var(--cursor-brush-down); transition: color .2s; }
+.tv-back:hover { color: var(--navy); }
+.tv-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--black); }
+.tv-hero .sec__desc { margin-top: 18px; }
+.tv-yt { flex: none; display: inline-flex; align-items: center; gap: 14px; height: 60px; padding: 0 26px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 500; transition: transform .2s, box-shadow .2s; cursor: var(--cursor-brush-down); }
+.tv-yt img { height: 20px; width: auto; }
+.tv-yt span { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.35); }
+.tv-yt:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(24,28,97,.28); }
+.tv-chips { display: flex; gap: 8px; margin-top: 28px; }
+.tv-chip { padding: 9px 18px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 500; color: #444; transition: background .2s, color .2s, border-color .2s; cursor: var(--cursor-brush-down); }
+.tv-chip:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.tv-grp { margin-top: 72px; scroll-margin-top: 90px; }
+.tv-grp__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+.tv-grp__t { font-size: 24px; font-weight: 500; letter-spacing: -.5px; }
+.tv-grp__t b { display: inline-block; margin-right: 12px; padding: 4px 10px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 500; letter-spacing: 0; vertical-align: 4px; }
 
 /* 오시는 길 */
 .places { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }

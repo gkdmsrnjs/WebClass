@@ -30,6 +30,7 @@
     // 건물에서 고른 부위 표시
     $$('.mk, .bv__drone', layout).forEach(el => el.classList.toggle('is-sel', (PART_OF[v.id] || '').split(' ').includes(el.dataset.part)));
     const tv = $('.consult-badge--tv'); if (tv) tv.classList.toggle('is-sel', v.id === 'tv');
+    document.body.classList.toggle('is-tv', v.id === 'tv');   // 옥상남TV는 건물, 플로팅 없이 영상만
     dispatchEvent(new CustomEvent('techview', { detail: PART_OF[v.id] || '' }));
     // 건물에서 누르면 부드럽게, 상단 메뉴나 다른 페이지에서 오면 바로 설명 위치로
     if (jump) { let y = 0; for (let el = v; el; el = el.offsetParent) y += el.offsetTop; scrollTo({ top: y - offset(), behavior: jump === 'smooth' ? 'smooth' : 'instant' }); }   // 등장 애니메이션 중이라 offsetTop으로 계산
@@ -46,6 +47,18 @@
       if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
       setView(id, a.closest('#building') ? 'smooth' : true);
     }, true);
+    // 옥상남TV에서 '공법 보기로 돌아가기': 영상 화면을 닫고 다시 건물부터
+    document.addEventListener('click', e => {
+      if (!e.target.closest('[data-tech-back]')) return;
+      e.preventDefault();
+      layout.dataset.view = '';
+      $$(':scope > .sec', layout).forEach(x => x.classList.remove('is-view'));
+      document.body.classList.remove('is-tv');
+      $$('.mk, .bv__drone, .consult-badge--tv').forEach(el => el.classList.remove('is-sel'));
+      dispatchEvent(new CustomEvent('techview', { detail: '' }));
+      history.replaceState(null, '', location.pathname);
+      scrollTo({ top: 0, behavior: 'instant' });
+    });
     const fromHash = jump => { const id = decodeURIComponent(location.hash.slice(1)); setView(id, jump && isView(id)); };
     if (isView(decodeURIComponent(location.hash.slice(1)))) addEventListener('load', () => setTimeout(() => fromHash(true), 60));
     fromHash(false);
