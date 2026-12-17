@@ -19,7 +19,7 @@
 .pagehead__crumb span:last-child { color: var(--black); }
 .pagehead__crumb a:hover { color: var(--navy); }
 .pagehead__title { font-family: var(--kr); font-weight: 500; font-size: 68px; line-height: 1.1; letter-spacing: -2.6px; color: var(--black); }
-.pagehead__dot { font-style: normal; color: var(--navy); margin-left: 2px; }
+.pagehead__dot { display: inline-block; width: .15em; height: .15em; margin-left: .08em; background: var(--navy); vertical-align: baseline; }
 .pagehead__inner > * { opacity: 0; transform: translateY(20px); animation: riseIn .9s var(--ease-out) forwards; }
 .pagehead__inner > .pagehead__title { animation-delay: .1s; }
 
@@ -269,9 +269,9 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .pmap__pin { cursor: var(--cursor-brush-down); outline: none; }
 .pmap__pin rect { fill: var(--navy); stroke: #fff; stroke-width: 2; transition: fill .3s, transform .4s var(--ease); }
 .pmap__pin text { fill: #fff; font-family: var(--en); font-weight: 500; font-size: 12px; text-anchor: middle; pointer-events: none; transition: fill .3s; }
-.pmap__pin:hover circle, .pmap__pin.is-hint circle, .pmap__pin:focus-visible circle { transform: scale(1.12); }
-.pmap__pin:focus-visible circle { stroke: var(--navy); stroke-width: 3; }
-.pmap__pin.is-on circle { fill: #fff; stroke: var(--navy); stroke-width: 2; transform: scale(1.15); }
+.pmap__pin:hover rect, .pmap__pin.is-hint rect, .pmap__pin:focus-visible rect { transform: scale(1.12); }
+.pmap__pin:focus-visible rect { stroke: var(--navy); stroke-width: 3; }
+.pmap__pin.is-on rect { fill: #fff; stroke: var(--navy); stroke-width: 2; transform: scale(1.15); }
 .pmap__pin.is-on text { fill: var(--navy); }
 .pmap.is-filtered .pmap__pin:not(.is-on) { opacity: .55; }
 .pmap__facts { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; border-top: 1px solid var(--line); }

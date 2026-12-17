@@ -110,7 +110,7 @@ address { font-style: normal; }
 }
 .chip:hover { border-color: var(--navy); color: var(--navy); }
 .chip.is-active:hover { color: #fff; }
-.chip.is-active, .chip:has(input:checked) { background: var(--black); border-color: var(--black); color: #fff; }
+.chip.is-active, .chip:has(input:checked) { background: var(--navy); border-color: var(--navy); color: #fff; }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
 .chip:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 3px; }
 
@@ -393,7 +393,7 @@ address { font-style: normal; }
 .tech__item { position: relative; height: 152px; }
 .tech__item::after { content: ''; position: absolute; left: 0; right: 0; top: 128px; height: 1px; background: var(--line); }
 .tech__item::before { /* 활성 줄 */
-  content: ''; position: absolute; left: 0; right: 0; top: 128px; height: 1px; background: var(--black); z-index: 1;
+  content: ''; position: absolute; left: 0; right: 0; top: 128px; height: 1px; background: var(--navy); z-index: 1;
   transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease), background-color .25s;
 }
 .tech__item.is-active::before { transform: scaleX(1); }
@@ -403,13 +403,13 @@ address { font-style: normal; }
   transition: color .45s var(--ease), transform .6s var(--ease);
 }
 .tech__item:hover .tech__name { color: var(--navy); }
-.tech__item.is-active .tech__name { color: var(--black); }
+.tech__item.is-active .tech__name { color: var(--navy); }
 /* 마우스를 올린 줄은 글자·점·선 모두 로고 남색 */
 .tech__item.is-active:hover .tech__name { color: var(--navy); }
 .tech__item:hover .tech__dot { background: var(--navy); }
 .tech__item:hover::before { background: var(--navy); }
 .tech__dot {
-  width: 18px; height: 18px; border-radius: 0; background: var(--black); flex: none; margin-left: 20px;
+  width: 18px; height: 18px; border-radius: 0; background: var(--navy); flex: none; margin-left: 20px;
   transform: scale(0); transition: transform .5s var(--ease-out), background-color .25s;
 }
 .tech__item.is-active .tech__dot { transform: scale(1); }
@@ -522,7 +522,7 @@ legend.form__label { padding: 0; }
   content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0); transition: transform .2s var(--ease-out);
 }
-.check input:checked + .check__box { background: var(--black); border-color: var(--black); }
+.check input:checked + .check__box { background: var(--navy); border-color: var(--navy); }
 .check input:checked + .check__box::after { transform: rotate(45deg) scale(1); }
 .check input:focus-visible + .check__box { outline: 2px solid var(--navy); outline-offset: 2px; }
 .check.is-error .check__box { border-color: #d33; }
