@@ -115,9 +115,43 @@
     $$('[data-roll]').forEach(el => rollIO.observe(el));
   }
 
-  /* ---------- 상담 배지: 하단 상담 띠·푸터와 겹치면 숨김 ---------- */
+  /* ---------- 상담 배지 ----------
+     안착 자리(#badgeDock)가 있는 페이지: 오른쪽 아래를 따라오다가, 상담 띠의 자리가
+     배지 바닥선까지 올라오면 그 자리로 미끄러져 들어가 앉고, 다시 올리면 따라오기로 돌아감.
+     자리가 없는 페이지: 하단 상담 띠, 푸터와 겹치면 숨김 */
   const badge = $('#consultBadge');
-  if (badge) {
+  const dock = $('#badgeDock');
+  if (badge && dock) {
+    const home = badge.parentNode, next = badge.nextSibling;
+    let docked = false;
+    // 옮기기 전후 위치 차이만큼 거꾸로 밀어 두었다가 풀어서 미끄러지게
+    const flip = (move) => {
+      const a = badge.getBoundingClientRect();
+      move();
+      const b = badge.getBoundingClientRect();
+      const dx = a.left - b.left, dy = a.top - b.top, k = a.width / b.width;
+      badge.animate([
+        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + k + ')', transformOrigin: 'top left' },
+        { transform: 'none', transformOrigin: 'top left' }
+      ], { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)' });
+    };
+    const upd = () => {
+      const r = dock.getBoundingClientRect();
+      const want = r.bottom <= innerHeight - 24;
+      if (want && !docked) {
+        docked = true;
+        badge.classList.remove('is-hidden');
+        flip(() => { badge.classList.remove('is-fixed'); dock.appendChild(badge); });
+      } else if (!want && docked) {
+        docked = false;
+        flip(() => { badge.classList.add('is-fixed'); home.insertBefore(badge, next); });
+      }
+      if (!docked) badge.classList.toggle('is-hidden', scrollY < 200);
+    };
+    addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+  } else if (badge) {
     const guards = $$('.cta, .footer');
     const upd = () => {
       const hit = guards.some(g => g.getBoundingClientRect().top < innerHeight - 40);

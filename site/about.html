@@ -74,7 +74,7 @@
     </nav>
 
     <!-- ===== 01 회사 개요 ===== -->
-    <section class="sec" id="overview">
+    <section class="sec ov" id="overview" style="--img:url('../images/pt_overview.webp')">
       <div class="container">
         <div class="overview">
           <div class="reveal">
@@ -82,7 +82,7 @@
             <p class="overview__quote">건물의 상처를 <em>발견하고</em>,<br><em>치유하며</em>, 오래도록 <em>지켜냅니다</em><i class="sq-dot" aria-hidden="true"></i></p>
             <p class="overview__text">펜테크는 노후 건물의 지붕, 외벽, 바닥을 고치는 건설보수 전문 기업입니다. 현장에서 쌓은 시공 경험에 자체 개발한 방수 공법과 친환경 자재, AI 외벽 진단 기술을 더해 건물이 더 오래, 더 안전하게 쓰이도록 돕습니다.</p>
           </div>
-          <dl class="info reveal">
+          <dl class="info ov__card reveal">
             <div><dt>회사명</dt><dd>㈜펜테크 (PENTECH)</dd></div>
             <div><dt>설립</dt><dd>2007년 4월</dd></div>
             <div><dt>대표이사</dt><dd>김진수</dd></div>
@@ -91,26 +91,20 @@
             <div><dt>고객 문의</dt><dd><a href="tel:15997041" class="link-underline">1599-7041</a></dd></div>
           </dl>
         </div>
+      </div>
+    </section>
 
-        <figure class="photo photo--wide sec__body reveal"><img src="images/pt_overview.webp" alt="위에서 내려다본 흰색 건물과 주변 동네" loading="lazy"></figure>
-
-        <div class="facts reveal">
-          <div class="fact"><p class="fact__num" data-roll="2007" data-unit="년">2007년</p><p class="fact__label">설립</p></div>
-          <div class="fact"><p class="fact__num" data-roll="11" data-unit="건">11건</p><p class="fact__label">보유 특허</p></div>
-          <div class="fact"><p class="fact__num" data-roll="92" data-unit="곳">92곳</p><p class="fact__label">전국 협약 시공사</p></div>
-          <div class="fact"><p class="fact__num" data-roll="5" data-unit="종">5종</p><p class="fact__label">자체 방수, 보수 솔루션</p></div>
-        </div>
-
-        <div class="solutions reveal">
-          <p class="sub-h">펜테크의 솔루션</p>
-          <div class="solutions__list">
-            <a class="sol" href="tech.html#roof"><span class="sol__no">01</span><p class="sol__name">루프가드<small>ROOF GUARD (지붕방수)</small></p><p class="sol__text">노후 지붕을 위한 차열, 방수 복합 시스템</p><span class="sol__arr" aria-hidden="true">→</span></a>
-            <a class="sol" href="tech.html#wall"><span class="sol__no">02</span><p class="sol__name">월터가드<small>WALTER GUARD (외벽보수방수)</small></p><p class="sol__text">외벽 균열 보수와 방수 도장을 한 번에</p><span class="sol__arr" aria-hidden="true">→</span></a>
-            <a class="sol" href="tech.html#floor"><span class="sol__no">03</span><p class="sol__name">펜터가드<small>PENTER GUARD (지하주차장 포장)</small></p><p class="sol__text">차량 하중과 마모를 견디는 지하주차장 바닥 보호</p><span class="sol__arr" aria-hidden="true">→</span></a>
-            <a class="sol" href="tech.html#floor"><span class="sol__no">04</span><p class="sol__name">로드가드<small>ROAD GUARD (미끄럼방지 포장)</small></p><p class="sol__text">보행로, 경사로, 어린이보호구역의 미끄럼 사고 예방</p><span class="sol__arr" aria-hidden="true">→</span></a>
-            <a class="sol" href="tech.html#polyurea"><span class="sol__no">05</span><p class="sol__name">폴리우레아<small>POLYUREA (친환경 방수재)</small></p><p class="sol__text">수십 초 만에 굳는 초속경화, 고내구성 방수</p><span class="sol__arr" aria-hidden="true">→</span></a>
-            <a class="sol" href="tech.html#airreka"><span class="sol__no">+</span><p class="sol__name">에어레카<small>AIREKA (AI 외벽 진단)</small></p><p class="sol__text">드론 촬영과 AI 분석으로 외벽 균열을 정밀 진단</p><span class="sol__arr" aria-hidden="true">→</span></a>
-          </div>
+    <!-- ===== 01-2 펜테크의 솔루션 (회사 개요에 이어짐) ===== -->
+    <section class="sec sols">
+      <div class="container">
+        <p class="sub-h">펜테크의 솔루션</p>
+        <div class="sols__grid">
+          <a class="sol reveal" href="tech.html#roof"><span class="sol__no">01</span><p class="sol__name">루프가드<small>ROOF GUARD (지붕방수)</small></p><p class="sol__text">노후 지붕을 위한 차열, 방수 복합 시스템</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#wall"><span class="sol__no">02</span><p class="sol__name">월터가드<small>WALTER GUARD (외벽보수방수)</small></p><p class="sol__text">외벽 균열 보수와 방수 도장을 한 번에</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#floor"><span class="sol__no">03</span><p class="sol__name">펜터가드<small>PENTER GUARD (지하주차장 포장)</small></p><p class="sol__text">차량 하중과 마모를 견디는 지하주차장 바닥 보호</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#floor"><span class="sol__no">04</span><p class="sol__name">로드가드<small>ROAD GUARD (미끄럼방지 포장)</small></p><p class="sol__text">보행로, 경사로, 어린이보호구역의 미끄럼 사고 예방</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#polyurea"><span class="sol__no">05</span><p class="sol__name">폴리우레아<small>POLYUREA (친환경 방수재)</small></p><p class="sol__text">수십 초 만에 굳는 초속경화, 고내구성 방수</p><span class="sol__arr" aria-hidden="true">→</span></a>
+          <a class="sol reveal" href="tech.html#airreka"><span class="sol__no">+</span><p class="sol__name">에어레카<small>AIREKA (AI 외벽 진단)</small></p><p class="sol__text">드론 촬영과 AI 분석으로 외벽 균열을 정밀 진단</p><span class="sol__arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -137,12 +131,13 @@
       <div class="container">
         <p class="eyebrow">VISION</p>
         <p class="vision__statement reveal">더 완전한 방수 기술로 <em>안전한 건물</em>과<br><em>지속 가능한 생활환경</em>을 만듭니다.</p>
-        <figure class="photo photo--wide sec__body reveal"><img src="images/pt_vision.webp" alt="맑은 하늘 아래 펼쳐진 푸른 들판" loading="lazy"></figure>
-        <div class="cards cards--4">
-          <div class="card card--hover reveal"><span class="card__no">01</span><p class="card__title">방수의 기준을 높입니다</p><p class="card__text">프리미엄 방수 기술로 건물의 수명을 늘리고 구조 안전을 지킵니다.</p></div>
-          <div class="card card--hover reveal"><span class="card__no">02</span><p class="card__title">AI와 드론으로 정밀하게</p><p class="card__text">자체 개발한 에어레카의 데이터 진단으로 위험을 더 빨리 찾아냅니다.</p></div>
-          <div class="card card--hover reveal"><span class="card__no">03</span><p class="card__title">지속가능한 기술</p><p class="card__text">친환경 자재와 오래가는 공법으로 재시공과 폐기물을 줄입니다.</p></div>
-          <div class="card card--hover reveal"><span class="card__no">04</span><p class="card__title">정직한 시공, 신뢰</p><p class="card__text">투명한 공정과 책임 있는 기술로 고객의 신뢰를 지킵니다.</p></div>
+        <div class="vision__stage sec__body" style="--img:url('../images/pt_vision.webp')">
+          <div class="cards cards--4">
+            <div class="card card--hover reveal"><span class="card__no">01</span><p class="card__title">방수의 기준을 높입니다</p><p class="card__text">프리미엄 방수 기술로 건물의 수명을 늘리고 구조 안전을 지킵니다.</p></div>
+            <div class="card card--hover reveal"><span class="card__no">02</span><p class="card__title">AI와 드론으로 정밀하게</p><p class="card__text">자체 개발한 에어레카의 데이터 진단으로 위험을 더 빨리 찾아냅니다.</p></div>
+            <div class="card card--hover reveal"><span class="card__no">03</span><p class="card__title">지속가능한 기술</p><p class="card__text">친환경 자재와 오래가는 공법으로 재시공과 폐기물을 줄입니다.</p></div>
+            <div class="card card--hover reveal"><span class="card__no">04</span><p class="card__title">정직한 시공, 신뢰</p><p class="card__text">투명한 공정과 책임 있는 기술로 고객의 신뢰를 지킵니다.</p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -156,16 +151,16 @@
         </div>
         <div class="history sec__body">
           <div class="history__eras" role="group" aria-label="시기로 이동">
-            <button type="button"><b>Infinity</b><span>2024 —</span></button>
-            <button type="button"><b>Revolution</b><span>2020 — 2023</span></button>
-            <button type="button"><b>Evolution</b><span>2010 — 2019</span></button>
-            <button type="button"><b>Genesis</b><span>2007 — 2009</span></button>
+            <button type="button"><b>AI 기반 미래 확장과 지속 가능성</b><span>2024 —</span></button>
+            <button type="button"><b>시장 혁신의 전환점</b><span>2020 — 2023</span></button>
+            <button type="button"><b>성장과 확장, 기술 고도화</b><span>2010 — 2019</span></button>
+            <button type="button"><b>창립과 기반 형성의 시작</b><span>2007 — 2009</span></button>
           </div>
           <div class="history__list">
             <div class="history__line" aria-hidden="true"><span></span></div>
 
             <div class="era">
-              <p class="era__name">PENTECH INFINITY</p>
+              <p class="era__name">AI 기반 미래 확장과 지속 가능성</p>
               <div class="year"><p class="year__num">2025</p><ul class="year__items">
                 <li><b>12</b>AI 기반 외벽 균열 정밀 진단 시스템 ‘에어레카’ 출시, 환경표지 인증 갱신(루프가드, 방수 바닥재용 페인트)</li>
                 <li><b>11</b>중국 신생그룹(XIN SHENG) MOU 체결</li>
@@ -183,7 +178,7 @@
             </div>
 
             <div class="era">
-              <p class="era__name">PENTECH REVOLUTION</p>
+              <p class="era__name">시장 혁신의 전환점</p>
               <div class="year"><p class="year__num">2023</p><ul class="year__items">
                 <li><b>06</b>폴리우레아 KC 인증 획득</li>
                 <li><b>05</b>포항 삼도, DMC한양 아파트 외벽에 방수 페인트 적용</li>
@@ -210,7 +205,7 @@
             </div>
 
             <div class="era">
-              <p class="era__name">PENTECH EVOLUTION</p>
+              <p class="era__name">성장과 확장, 기술 고도화</p>
               <div class="year"><p class="year__num">2019</p><ul class="year__items">
                 <li><b>09</b>주안대학원대학교(JIU) 산학협약 체결</li>
               </ul></div>
@@ -242,7 +237,7 @@
             </div>
 
             <div class="era">
-              <p class="era__name">PENTECH GENESIS</p>
+              <p class="era__name">창립과 기반 형성의 시작</p>
               <div class="year"><p class="year__num">2009</p><ul class="year__items">
                 <li><b>05</b>KR산업 협력업체 등록</li>
               </ul></div>
@@ -266,7 +261,8 @@
           <div><p class="eyebrow">ESG</p><h2 class="title-56">기술로 건물과 자연을 지키고,<br>책임 있는 실천을 더합니다<i class="sq-dot" aria-hidden="true"></i></h2></div>
           <p class="sec__desc">오래가는 방수 기술, 데이터 기반 진단, 정직한 시공으로 환경과 사회, 투명한 경영을 함께 지켜 갑니다.</p>
         </div>
-        <div class="cards cards--4 sec__body">
+        <div class="esg__grid sec__body">
+          <figure class="photo esg__photo reveal"><img src="images/pt_esg_1.webp" alt="화분과 노트북이 놓인 테이블에서 이야기하는 직원들" loading="lazy"></figure>
           <div class="card card--hover reveal"><span class="esg__letter">E</span><span class="esg__en">ENVIRONMENTAL</span><p class="card__title">더 오래가는 건물</p>
             <ul class="ticks"><li>친환경 인증 방수 도막재 개발</li><li>오래가는 공법으로 재시공, 폐기물 감소</li><li>차열 기술로 냉방 에너지 절감</li></ul></div>
           <div class="card card--hover reveal"><span class="esg__letter">S</span><span class="esg__en">SOCIAL</span><p class="card__title">사람을 지키는 기술</p>
@@ -276,10 +272,7 @@
           <div class="card card--hover reveal"><span class="esg__letter">F</span><span class="esg__en">FOUNDATION</span><p class="card__title">사랑의 파란우산</p>
             <ul class="ticks"><li>2024년 사단법인 설립</li><li>주거 취약계층의 집을 방수, 도장 기술로 개선</li></ul>
             <a href="https://umbrella.or.kr/" target="_blank" rel="noopener" class="card__more">재단 사이트 보기<span class="arr" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="photo-pair">
-          <figure class="photo reveal"><img src="images/pt_esg_1.webp" alt="화분과 노트북이 놓인 테이블에서 이야기하는 직원들" loading="lazy"></figure>
-          <figure class="photo reveal"><img src="images/pt_esg_2.webp" alt="안전모와 실험 기구가 놓인 탁자" loading="lazy"></figure>
+          <figure class="photo esg__photo reveal"><img src="images/pt_esg_2.webp" alt="안전모와 실험 기구가 놓인 탁자" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -292,9 +285,9 @@
           <p class="sec__desc">방문 상담은 미리 연락 주시면 담당자가 안내해 드립니다. 고객 문의 1599-7041</p>
         </div>
         <div class="places sec__body">
-          <div class="place reveal"><span class="place__tag">HEAD OFFICE &amp; R&amp;D</span><p class="place__name">본사 &amp; 기업부설연구소</p><p class="place__addr">인천광역시 서해구 보도진로 73번길 10</p>
+          <div class="place reveal"><div class="place__map"><iframe src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%20%EB%B3%B4%EB%8F%84%EC%A7%84%EB%A1%9C73%EB%B2%88%EA%B8%B8%2010&amp;z=16&amp;output=embed" title="인천 보도진로73번길 10 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><span class="place__tag">HEAD OFFICE &amp; R&amp;D</span><p class="place__name">본사 &amp; 기업부설연구소</p><p class="place__addr">인천광역시 서해구 보도진로 73번길 10</p>
             <a class="link-underline" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%B3%B4%EB%8F%84%EC%A7%84%EB%A1%9C73%EB%B2%88%EA%B8%B8%2010" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a></div>
-          <div class="place reveal"><span class="place__tag">FACTORY</span><p class="place__name">제2공장</p><p class="place__addr">인천광역시 서해구 백범로 810번길 27-1</p>
+          <div class="place reveal"><div class="place__map"><iframe src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%20%EB%B0%B1%EB%B2%94%EB%A1%9C810%EB%B2%88%EA%B8%B8%2027-1&amp;z=16&amp;output=embed" title="인천 백범로810번길 27-1 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><span class="place__tag">FACTORY</span><p class="place__name">제2공장</p><p class="place__addr">인천광역시 서해구 백범로 810번길 27-1</p>
             <a class="link-underline" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%B0%B1%EB%B2%94%EB%A1%9C810%EB%B2%88%EA%B8%B8%2027-1" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a></div>
         </div>
       </div>
@@ -306,10 +299,7 @@
       <div class="cta__bg" aria-hidden="true"></div>
       <div class="container cta__inner">
         <div><p class="eyebrow">CONTACT</p><h2 class="title-44">우리 건물에 맞는 공법,<br>펜테크와 먼저 상의해 보세요<i class="sq-dot" aria-hidden="true"></i></h2><p class="sub">현장 진단부터 견적까지, 담당자가 직접 연락드립니다.</p></div>
-        <div class="cta__btns">
-          <a href="index.html?type=project50#contact" class="pill pill--outline">무료 AI 진단 신청</a>
-          <a href="index.html?type=estimate#contact" class="pill pill--white">시공 상담 신청 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        </div>
+        <div class="cta__dock" id="badgeDock"></div>
       </div>
     </section>
   </main>
