@@ -303,24 +303,28 @@ address { font-style: normal; }
 .banner__link:hover .pill--white { transform: translateX(-6px); }
 .banner__link:hover .pill__icon svg { animation: arrowLoop .55s var(--ease); }
 /* ================= 기술 공법 ================= */
-.expertise { padding: 120px 0 0; height: 960px; }
+.expertise { padding: 120px 0 0; height: 1110px; }
 .expertise .container { position: relative; height: 100%; }
 .expertise__lead { font-weight: 500; font-size: 24px; line-height: 1.5; letter-spacing: -.48px; margin-top: 6px; }
 .tech { position: absolute; top: 280px; left: var(--pad); right: var(--pad); }
 .tech__media { position: absolute; left: 0; top: 136px; width: 300px; height: 300px; overflow: hidden; }
+/* 전환은 항상 같은 방식: 새 이미지가 아래에서 위로 덮으며 살짝 줌아웃.
+   새 이미지(2) > 직전 이미지(1) > 나머지(0, 바로 숨김) 순으로 쌓아서 방향과 상관없이 똑같이 보이게 */
 .tech__media img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  clip-path: inset(100% 0 0 0); transform: scale(1.15);
+  clip-path: inset(100% 0 0 0); transform: scale(1.15); z-index: 0; transition: none;
+}
+.tech__media img.is-leaving { clip-path: inset(0 0 0 0); transform: scale(1); z-index: 1; }
+.tech__media img.is-active {
+  clip-path: inset(0 0 0 0); transform: scale(1); z-index: 2;
   transition: clip-path .8s var(--ease), transform 1.4s var(--ease);
 }
-.tech__media img.is-active { clip-path: inset(0 0 0 0); transform: scale(1); z-index: 1; }
-.tech__media img.is-leaving { clip-path: inset(0 0 0 0); transform: scale(1); z-index: 0; }
 
 .tech__list { margin-left: 528px; }
-.tech__item { position: relative; height: 112px; }
-.tech__item::after { content: ''; position: absolute; left: 0; right: 0; top: 100px; height: 1px; background: var(--line); }
+.tech__item { position: relative; height: 152px; }
+.tech__item::after { content: ''; position: absolute; left: 0; right: 0; top: 128px; height: 1px; background: var(--line); }
 .tech__item::before { /* 활성 줄 */
-  content: ''; position: absolute; left: 0; right: 0; top: 100px; height: 1px; background: var(--black); z-index: 1;
+  content: ''; position: absolute; left: 0; right: 0; top: 128px; height: 1px; background: var(--black); z-index: 1;
   transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease);
 }
 .tech__item.is-active::before { transform: scaleX(1); }
@@ -337,11 +341,13 @@ address { font-style: normal; }
 }
 .tech__item.is-active .tech__dot { transform: scale(1); }
 .tech__cta {
-  position: absolute; right: 0; top: 34px; opacity: 0; transform: translateX(-12px);
+  position: absolute; right: 0; top: 40px; display: inline-flex; gap: 10px; font-size: 16px; font-weight: 500; opacity: 0; transform: translateX(-12px);
   transition: opacity .4s, transform .5s var(--ease);
 }
 .tech__cta { pointer-events: none; }
 .tech__item.is-active .tech__cta { opacity: 1; transform: none; pointer-events: auto; }
+.tech__cta .arr { transition: transform .4s var(--ease); }
+.tech__cta:hover .arr { transform: translateX(6px); }   /* 밑줄 대신 화살표가 살짝 밀림 */
 .tech__name { cursor: pointer; }
 
 /* ================= 시공 전후 비교 ================= */
