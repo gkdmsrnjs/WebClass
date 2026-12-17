@@ -196,7 +196,7 @@
       pins.forEach(g => { const [x, y] = pinXY.get(g); g.style.transform = `translate(${x * k + tx}px, ${y * k + ty}px)`; });
     }
     const search = $('#plistSearch'), count = $('#plistCount'), empty = $('#plistEmpty'), pager = $('#plistPager');
-    const PAGE = 10;   // 처음 10곳, 더 보기마다 10곳씩
+    const PAGE = 7;   // 한 페이지에 7곳씩
     let region = '전체', page = 1;
     const resetBtn = $('.pmap__reset', pmap);
     const mark = (t, q) => { const s = esc(t); return q ? s.split(esc(q)).join(`<mark>${esc(q)}</mark>`) : s; };
