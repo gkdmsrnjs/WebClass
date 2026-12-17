@@ -39,24 +39,22 @@
         </nav>
         <div class="nav__panel" aria-hidden="true"></div>
         <div class="nav__icons">
-          <a
-            href="https://www.pentech.kr/eng/"
-            target="_blank"
-            rel="noopener"
-            class="nav__icon nav__lang"
-            aria-label="English (새 창)"
-            data-tip="ENGLISH"
-            ><img src="images/language.svg" alt="" width="22" height="22"
-          /></a>
-          <a
-            href="https://www.pentech.kr/kor/contact/download.html"
-            target="_blank"
-            rel="noopener"
-            class="nav__icon"
-            aria-label="E-카탈로그·시방서 다운로드 (새 창)"
-            data-tip="E-카탈로그·시방서"
-            ><img src="images/store.svg" alt="" width="22" height="22"
-          /></a>
+          <div class="nav__drop">
+            <button type="button" class="nav__icon" aria-label="언어 선택" aria-haspopup="true"><img src="images/language.svg" alt="" width="22" height="22" /></button>
+            <div class="nav__pop nav__pop--lang">
+              <span class="is-current" aria-current="true" lang="ko">KR</span>
+              <a href="https://www.pentech.kr/eng/" target="_blank" rel="noopener" lang="en" aria-label="English (새 창)">EN</a>
+            </div>
+          </div>
+          <div class="nav__drop nav__drop--store">
+            <button type="button" class="nav__icon" aria-label="스토어 (준비 중)" aria-haspopup="true"><img src="images/store.svg" alt="" width="22" height="22" /></button>
+            <div class="nav__pop nav__pop--store">
+              <p class="nav__pop-label">STORE</p>
+              <p class="nav__pop-title">준비 중인 서비스입니다</p>
+              <p class="nav__pop-text">펜테크 스토어를 준비하고 있어요.<br />조금만 기다려 주세요.</p>
+              <a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener" class="nav__pop-link">E-카탈로그·시방서 받기 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
           <button
             type="button"
             class="nav__icon"
