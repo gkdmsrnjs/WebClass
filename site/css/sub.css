@@ -48,6 +48,8 @@
 .sec--tint + .sec { border-top: 0; }
 .sec__head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; }
 .sec__head .title-56 { white-space: normal; }
+/* 하위 페이지 섹션 제목은 40px: 페이지 제목(68px) > 섹션 제목(40px) > 본문으로 위계 */
+.sec .title-56 { font-size: 40px; line-height: 1.3; letter-spacing: -1.4px; margin-left: -1px; }
 .sec__desc { font-size: 17px; line-height: 1.75; color: var(--gray); max-width: 560px; justify-self: end; }
 .sec__body { margin-top: 72px; }
 
@@ -132,7 +134,7 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 
 /* CEO 인사말 */
 .ceo { display: grid; grid-template-columns: 1fr 1.2fr; gap: 96px; }
-.ceo__headline { font-weight: 500; font-size: 48px; line-height: 1.3; letter-spacing: -1.8px; position: sticky; top: 190px; align-self: start; }
+.ceo__headline { font-weight: 500; font-size: 40px; line-height: 1.3; letter-spacing: -1.8px; position: sticky; top: 190px; align-self: start; }
 .ceo__headline span { color: var(--navy); }
 .ceo__body p { font-size: 18px; line-height: 1.9; color: #333; }
 .ceo__body p + p { margin-top: 26px; }
@@ -141,7 +143,7 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .ceo__sign b { font-weight: 500; font-size: 24px; letter-spacing: 2px; }
 
 /* 비전 */
-.vision__statement { font-weight: 500; font-size: 44px; line-height: 1.35; letter-spacing: -1.6px; max-width: 980px; }
+.vision__statement { font-weight: 500; font-size: 40px; line-height: 1.35; letter-spacing: -1.6px; max-width: 980px; }
 .vision__statement em { font-style: normal; color: var(--navy); }
 
 /* 연혁 */
@@ -278,8 +280,8 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .pmap__pin.is-on text { fill: var(--navy); }
 .pmap.is-filtered .pmap__pin:not(.is-on) { opacity: .55; }
 .plist__facts { justify-self: end; width: 440px; display: grid; grid-template-columns: 1fr 1fr; }
-.plist__facts .fact { padding-top: 24px; }
-.plist__facts .fact__num { font-size: 52px; }
+.plist__facts .fact { padding: 0; border: 0; }
+.plist__facts .fact__num { font-size: 44px; }
 .plist__reset { margin-left: 10px; font-size: 14px; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 .plist__tools { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .plist__search { width: 260px; flex: none; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(10,10,10,.3); font: 16px var(--kr); outline: none; background: transparent; }
