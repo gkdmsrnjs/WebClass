@@ -266,7 +266,11 @@ body.is-tv .consult-badge--tv { display: none !important; }
 .sublayout--tech > .sec#tv:not(#building) { padding-top: 56px; box-shadow: none; }
 .tv-back { display: inline-block; margin-bottom: 40px; font-size: 14px; color: var(--gray); cursor: var(--cursor-brush-down); transition: color .2s; }
 .tv-back:hover { color: var(--navy); }
-.tv-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--black); }
+.tv-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding: 56px 56px 52px; background: var(--navy); color: #fff; }   /* 선 대신 남색 면 */
+.tv-hero .eyebrow, .tv-hero .sec__desc { color: rgba(255,255,255,.78); }
+.tv-hero .sq-dot { background: #fff; }
+.tv-hero .tv-yt { border-color: #fff; }
+.tv-hero .tv-yt:hover { background: #fff; color: var(--navy); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
 .tv-hero .sec__desc { margin-top: 18px; }
 .tv-yt { flex: none; display: inline-flex; align-items: center; gap: 14px; height: 56px; padding: 0 24px; border: 1px solid var(--navy); background: #fff; color: var(--navy); font-size: 15px; font-weight: 500; transition: transform .2s, box-shadow .2s, background .2s, color .2s; cursor: var(--cursor-brush-down); }
 .tv-yt svg { display: block; height: 20px; width: auto; }
