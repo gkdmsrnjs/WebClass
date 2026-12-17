@@ -219,7 +219,7 @@
       // 페이지 번호: 한 페이지로 끝나면 숨김
       const arrow = d => `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`;
       pager.hidden = pages <= 1;
-      const BLOCK = 5, first = Math.floor((page - 1) / BLOCK) * BLOCK + 1;   // 번호는 5개씩 묶어서(1–5, 6–10)
+      const BLOCK = 5, first = Math.max(1, Math.min(page - 2, pages - BLOCK + 1));   // 번호 5개, 지금 페이지를 가운데에 두고 따라 움직임(5 → 3 4 5 6 7)
       pager.innerHTML = pages <= 1 ? '' :
         `<button type="button" class="plist__page plist__page--arrow" data-page="${page - 1}" aria-label="이전 페이지"${page === 1 ? ' disabled' : ''}>${arrow('M7.5 2.5L4 6l3.5 3.5')}</button>` +
         Array.from({ length: Math.min(BLOCK, pages - first + 1) }, (_, i) => first + i).map(n =>
