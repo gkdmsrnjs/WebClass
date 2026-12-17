@@ -289,7 +289,7 @@ address { font-style: normal; }
 /* 상담 배지 (히어로 → 따라다니기) */
 .consult-badge {
   position: absolute; z-index: 40; top: 620px; right: max(72px, calc((100% - var(--max)) / 2 + 72px));
-  width: 128px; height: 128px; border-radius: 0; background: #fff; color: var(--black);
+  width: 128px; height: 128px; border-radius: 0; background: #e9eaf4; color: var(--navy);   /* 흰 화면에 묻히지 않게 아주 옅은 남색 */
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   font-weight: 500; font-size: 15px; line-height: 1.35; letter-spacing: -.3px; text-align: center;
   box-shadow: 0 10px 30px rgba(0,0,0,.12);
@@ -301,7 +301,7 @@ address { font-style: normal; }
 .consult-badge.is-fixed {
   position: fixed; top: auto; left: auto; right: 24px; bottom: 24px; width: 96px; height: 96px; font-size: 13px; gap: 4px;
   animation: badgeIn .5s var(--ease-out);
-  border: 1px solid var(--line);
+  border: 1px solid #cfd2e6;
 }
 .consult-badge.is-hidden { transform: scale(0); opacity: 0; pointer-events: none; }
 @keyframes badgeIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
