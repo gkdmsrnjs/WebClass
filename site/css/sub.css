@@ -226,6 +226,11 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .esg .card { padding-top: 40px; min-height: 360px; }
 .esg__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .esg__photo { height: 100%; min-height: 360px; }
+/* ESG 사진도 옆 카드와 같은 호버: 떠오르고 남색 테두리와 그림자(사진 안 확대는 그대로) */
+.esg__photo { transition: opacity .9s var(--ease-out), transform .5s var(--ease), box-shadow .5s var(--ease); }
+.esg__photo::after { content: ''; position: absolute; inset: 0; border: 1px solid transparent; pointer-events: none; transition: border-color .3s; }
+.esg__photo:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(24,28,97,.08); }
+.esg__photo:hover::after { border-color: var(--navy); }
 .esg__letter { font-family: var(--en); font-weight: 300; font-size: 72px; line-height: 1; color: var(--navy); }
 .esg__en { font-family: var(--en); font-size: 12px; letter-spacing: 1px; color: var(--gray); }
 
