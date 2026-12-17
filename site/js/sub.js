@@ -221,10 +221,12 @@
       pager.hidden = pages <= 1;
       const BLOCK = 5, first = Math.max(1, Math.min(page - 2, pages - BLOCK + 1));   // 번호 5개, 지금 페이지를 가운데에 두고 따라 움직임(5 → 3 4 5 6 7)
       pager.innerHTML = pages <= 1 ? '' :
+        `<button type="button" class="plist__page plist__page--arrow" data-page="1" aria-label="맨 앞 페이지"${page === 1 ? ' disabled' : ''}>${arrow('M9.5 2.5L6 6l3.5 3.5M5.5 2.5L2 6l3.5 3.5')}</button>` +
         `<button type="button" class="plist__page plist__page--arrow" data-page="${page - 1}" aria-label="이전 페이지"${page === 1 ? ' disabled' : ''}>${arrow('M7.5 2.5L4 6l3.5 3.5')}</button>` +
         Array.from({ length: Math.min(BLOCK, pages - first + 1) }, (_, i) => first + i).map(n =>
           `<button type="button" class="plist__page" data-page="${n}"${n === page ? ' aria-current="page"' : ''}>${n}</button>`).join('') +
-        `<button type="button" class="plist__page plist__page--arrow" data-page="${page + 1}" aria-label="다음 페이지"${page === pages ? ' disabled' : ''}>${arrow('M4.5 2.5L8 6l-3.5 3.5')}</button>`;
+        `<button type="button" class="plist__page plist__page--arrow" data-page="${page + 1}" aria-label="다음 페이지"${page === pages ? ' disabled' : ''}>${arrow('M4.5 2.5L8 6l-3.5 3.5')}</button>` +
+        `<button type="button" class="plist__page plist__page--arrow" data-page="${pages}" aria-label="맨 뒤 페이지"${page === pages ? ' disabled' : ''}>${arrow('M2.5 2.5L6 6l-3.5 3.5M6.5 2.5L10 6l-3.5 3.5')}</button>`;
       pmap.classList.toggle('is-filtered', region !== '전체');
       [...areas, ...pins].forEach(el => el.classList.toggle('is-on', el.dataset.region === region));
       pins.forEach(g => g.setAttribute('aria-pressed', g.dataset.region === region));
