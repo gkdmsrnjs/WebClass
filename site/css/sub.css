@@ -401,7 +401,7 @@ body.is-tv .consult-badge--tv { display: none !important; }
 .plist__grid { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: start; }   /* 지도는 원래 크기, 표는 칸 폭을 정해 촘촘하게 */
 /* 지도 그림: 왼쪽 끝을 제목 '협약사 리스트'의 '협' 왼쪽 선에(그림은 SVG 왼쪽에서 7px 안쪽), 위 끝을 왼쪽 세로 메뉴 '협약 문의' 윗선에(SVG 위에서 3px 아래) 맞춤.
    따라 내려올 때도 메뉴(112px + 115px)와 같은 높이 */
-.pmap { position: sticky; top: 224px; margin: -41px 0 0 -7px; }
+.pmap { position: sticky; top: 224px; margin: -41px 0 0 -80px; }   /* 육지 서해안이 제목 왼쪽 선에 오게 (섬은 바깥으로) */
 .pmap__svg { display: block; width: 100%; height: auto; overflow: hidden; }
 /* 지역을 고르면 그 지역으로 확대 (sub.js가 transform을 바꿈). 경계선 굵기는 확대해도 그대로 */
 .pmap__areas { transform-origin: 0 0; }
@@ -629,3 +629,14 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .sublayout--tech > .sec:not(#building) { display: none; }
 .sublayout--tech > .sec.is-view:not(#building) { display: block; animation: viewIn .5s var(--ease-out); }
 @keyframes viewIn { from { opacity: 0; transform: translateY(16px); } }
+
+/* 협약 문의: 사진을 배경으로 깔고 그 위에 제목, 설명, 카드 */
+.join-hero { position: relative; padding: 80px 64px 64px; background: var(--img) center / cover no-repeat; color: #fff; overflow: hidden; }
+.join-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,16,51,.82) 0%, rgba(24,28,97,.55) 55%, rgba(14,16,51,.7) 100%); }
+.join-hero > * { position: relative; }
+.join-hero .sec__head { margin-bottom: 120px; }
+.join-hero .eyebrow, .join-hero .sec__desc { color: rgba(255,255,255,.85); }
+.join-hero .sq-dot { background: #fff; }
+.join-hero .card { border-color: transparent; color: var(--black); }
+.join-hero .card--hover:hover { border-color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.join-hero + .steps__title { margin-top: 72px; }
