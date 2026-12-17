@@ -228,10 +228,10 @@ address { font-style: normal; }
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 22%),             /* 위: 메뉴 */
               linear-gradient(0deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 42%, rgba(0,0,0,0) 62%), /* 아래: 제목 */
-              linear-gradient(270deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 22%, rgba(0,0,0,0) 42%), /* 오른쪽: 목록 */
+              radial-gradient(ellipse 50% 45% at 0% 0%, rgba(0,0,0,.5), rgba(0,0,0,0)), /* 왼쪽 위: 목록 */
               rgba(0,0,0,.12);
 }
-/* 배치: 제목은 왼쪽 아래에 크게, 슬라이드 목록은 오른쪽 가운데에 */
+/* 배치: 슬라이드 목록은 왼쪽 위, 제목은 왼쪽 아래에 크게 */
 .hero__title {
   position: absolute; z-index: 3; left: max(72px, calc((100% - var(--max)) / 2 + 72px)); bottom: 116px; max-width: 760px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
@@ -253,7 +253,7 @@ address { font-style: normal; }
 @keyframes riseIn { to { opacity: 1; transform: none; } }
 
 .hero__list {
-  position: absolute; z-index: 4; right: max(72px, calc((100% - var(--max)) / 2 + 72px)); top: 50%; transform: translateY(-50%);
+  position: absolute; z-index: 4; left: max(72px, calc((100% - var(--max)) / 2 + 72px)); top: 122px;
   width: 400px; display: flex; flex-direction: column; gap: 10px;
   text-shadow: 0 1px 14px rgba(0,0,0,.45);
 }
