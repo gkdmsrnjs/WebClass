@@ -194,7 +194,11 @@ address { font-style: normal; }
 .nav__pop--lang .is-current::after { content: ''; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--navy); }
 .nav__pop--lang a:hover, .nav__pop--lang a:focus-visible { color: var(--navy); background: var(--navy-soft); }
 
-/* 안내 말풍선 (스토어 준비 중 / 검색) — 화면 오른쪽 끝이라 오른쪽 정렬 */
+/* 검색: '검색' 두 글자만 있는 작은 말풍선 */
+.nav__pop--tip { padding: 7px 13px; border-radius: 8px; font-family: var(--kr); font-weight: 400; font-size: 13px; letter-spacing: -.2px; white-space: nowrap; }
+.nav__pop--tip::before { top: -5px; width: 9px; height: 9px; margin-left: -5px; }
+
+/* 안내 말풍선 (스토어 준비 중) — 화면 오른쪽 끝이라 오른쪽 정렬 */
 .nav__pop--note { left: auto; right: -12px; width: 236px; padding: 18px 20px 20px; text-align: left; transform: translateY(-8px); }
 .nav__pop--note::before { left: auto; right: 16px; margin-left: 0; }
 .nav__drop:hover .nav__pop--note, .nav__drop:has(:focus-visible) .nav__pop--note { transform: none; }
