@@ -158,7 +158,7 @@ address { font-style: normal; }
 .nav__grp { display: grid; grid-template-columns: 78px auto; align-items: start; }
 .nav .nav__grp-title { color: var(--black); font-weight: 500; white-space: normal; word-break: keep-all; line-height: 1.45; padding-right: 8px; }
 .nav__grp-items { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-left: 16px; border-left: 1px solid var(--line); font-size: 14px; }
-.nav__extra { margin-top: 0; padding-top: 22px; border-top: 1px solid var(--line); }
+.nav__extra { align-self: stretch; margin-top: 0; padding-top: 22px; border-top: 1px solid var(--line); }   /* 선이 하위 메뉴 폭 전체로 */
 
 .nav__inner {
   max-width: var(--max); height: 100%; margin: 0 auto; padding: 0 var(--pad);   /* 본문·탭과 같은 기준선 */
