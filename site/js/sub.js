@@ -483,7 +483,8 @@
     const place = () => {
       const W = bv.offsetWidth, r = stage.getBoundingClientRect();
       pts.forEach(o => {
-        const d = o.p.dataset.pt === 'drone' ? 1.25 : (o.d == null && map ? (o.d = at(o.u, o.v)[0]) : (o.d || FOCUS));
+        if (o.p.dataset.pt === 'drone') return;   // 드론 안에 있어 드론과 같이 움직임
+        const d = (o.d == null && map ? (o.d = at(o.u, o.v)[0]) : (o.d || FOCUS));
         o.p.style.transform = 'translate(' + (m.x * (d - FOCUS) * S * W) + 'px,' + (m.y * (d - FOCUS) * S * W) + 'px)';
       });
       pairs.forEach(([mk, o]) => { const q = o.p.getBoundingClientRect(); mk.style.transform = 'translate(' + (q.left - r.left) + 'px,' + (q.top - r.top) + 'px)'; });
