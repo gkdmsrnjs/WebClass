@@ -165,7 +165,7 @@
   /* ---------- 3. 무료 상담 배지 ---------- */
   const badge = $('#consultBadge');
   const contact = $('#contact');
-  const guards = () => $$('.banner, .tech__item.is-active .tech__cta, .ba__ctrl, .ba__chip--right, .partner__btns, .banner .pill, .arrows, .footer__menus, .footer__bottom address');
+  const guards = () => $$('.banner, .tech__item.is-active .tech__cta, .ba__ctrl, .ba__chip--right, .partner__btns, .banner .pill, .footer__menus, .footer__bottom address');
   const overlap = (a, b, pad = 16) => !(a.right + pad < b.left || a.left - pad > b.right || a.bottom + pad < b.top || a.top - pad > b.bottom);
   let badgeTick = false;
   function updateBadge() {
@@ -213,85 +213,85 @@
   addEventListener('scroll', fillSlogan, { passive: true });
   fillSlogan();
 
-  /* ---------- 5. 숫자 카운트업 ---------- */
-  const countIO = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      countIO.unobserve(e.target);
-      const el = e.target, to = +el.dataset.count, from = +(el.dataset.from || 0);
-      const dur = reduce ? 1 : 1600, t0 = performance.now();
-      const step = now => {
-        const k = Math.min(1, (now - t0) / dur);
-        el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 4)));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+  /* ---------- 5. 숫자 롤링 (슬롯머신처럼 굴러가다 딱 멈춤) ---------- */
+  $$('[data-roll]').forEach(el => {
+    const val = el.dataset.roll, unit = el.dataset.unit || '';
+    const digits = [...val];
+    el.innerHTML = `<span class="sr-only">${val}${unit}</span>` +
+      digits.map((_, i) => `<span class="roll" aria-hidden="true"><span class="roll__col">${
+        Array.from({ length: (i + 2) * 10 }, (_, k) => `<span>${k % 10}</span>`).join('')}</span></span>`).join('') +   // i번째 자리는 (i+1)바퀴 + 목표 숫자
+      (unit ? `<span class="stat__unit" aria-hidden="true">${unit}</span>` : '');
+    el._land = () => $$('.roll__col', el).forEach((col, i) => {
+      const spins = 1 + i;                         // 뒤 자리일수록 더 많이 돌고 늦게 멈춤
+      col.style.setProperty('--roll-dur', `${1.1 + i * 0.25}s`);
+      col.style.setProperty('--roll-delay', `${i * 0.08}s`);
+      col.style.transform = `translateY(-${spins * 10 + +digits[i]}em)`;
     });
-  }, { threshold: 0.6 });
-  $$('[data-count]').forEach(el => countIO.observe(el));
+    if (reduce) el._land();
+  });
+  if (!reduce) {
+    const rollIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        rollIO.unobserve(e.target);
+        $$('[data-roll]', e.target).forEach(el => el._land());
+      });
+    }, { threshold: 0.5 });
+    rollIO.observe($('.stats'));
+  }
 
-  /* ---------- 6. 특허·인증 슬라이더 ---------- */
+  /* ---------- 6. 특허·인증: 증서가 옆으로 계속 흐름 ---------- */
+  // 같은 묶음을 두 번 이어 붙여서, 한 묶음 길이만큼 지나가면 처음으로 되돌려 끊김 없이 반복
   const viewport = $('#certViewport');
   const strip = $('#certStrip');
   const cards = $$('.cert', strip);
-  const prevBtn = $('#certPrev'), nextBtn = $('#certNext');
-  const progress = $('#certProgress');
-  const CARD = 248 + 24;
-  let offset = 0;
+  const C_STEP = 248 + 24, C_SPEED = 42;               // 카드 폭+간격, 초당 42px
+  let cPos = 0, cSetW = 1, cHover = false, cDragX = null, cDragPos = 0, cLastT = 0, cFilter = 'all';
 
-  const visibleCards = () => cards.filter(c => !c.classList.contains('is-out'));
-  function fitCount() {
-    const pad = parseFloat(getComputedStyle(viewport).paddingLeft);
-    return Math.max(1, Math.floor((viewport.clientWidth - pad + 24) / CARD));
+  const hideCertClone = k => { k.setAttribute('aria-hidden', 'true'); $$('img', k).forEach(im => (im.alt = '')); return k; };
+  const drawCerts = () => { cPos = ((cPos % cSetW) + cSetW) % cSetW; strip.style.transform = `translateX(${-cPos}px)`; };
+  function buildStrip() {
+    const list = cards.filter(c => cFilter === 'all' || c.dataset.type === cFilter);
+    const reps = Math.max(1, Math.ceil(viewport.clientWidth / (list.length * C_STEP)));   // 한 묶음이 화면보다 길게
+    const set = [];
+    for (let r = 0; r < reps; r++) list.forEach(c => set.push(r === 0 ? c : hideCertClone(c.cloneNode(true))));
+    const copy = set.map(c => hideCertClone(c.cloneNode(true)));
+    cards.forEach(c => c.classList.toggle('is-out', !list.includes(c)));
+    strip.replaceChildren(...set, ...copy, ...cards.filter(c => !list.includes(c)));
+    cSetW = set.length * C_STEP;
+    cPos = 0; drawCerts();
   }
-  const maxOffset = () => Math.max(0, visibleCards().length - fitCount());
-  function renderCerts(animate = true) {
-    offset = Math.min(Math.max(0, offset), maxOffset());
-    strip.style.transition = animate ? '' : 'none';
-    strip.style.transform = `translateX(${-offset * CARD}px)`;
-    prevBtn.disabled = offset <= 0;
-    nextBtn.disabled = offset >= maxOffset();
-    const n = visibleCards().length || 1;
-    const w = Math.min(100, (Math.min(n, fitCount()) / n) * 100);
-    progress.style.width = w + '%';
-    progress.style.left = (maxOffset() ? (offset / maxOffset()) * (100 - w) : 0) + '%';
+  let cVisible = false;
+  new IntersectionObserver(([e]) => { cVisible = e.isIntersecting; }).observe(viewport);
+  function certTick(now) {
+    const dt = Math.min(0.05, (now - cLastT) / 1000); cLastT = now;
+    if (cVisible && !reduce && !cHover && cDragX === null) { cPos += C_SPEED * dt; drawCerts(); }
+    requestAnimationFrame(certTick);
   }
-  prevBtn.addEventListener('click', () => { offset -= 2; renderCerts(); });
-  nextBtn.addEventListener('click', () => { offset += 2; renderCerts(); });
-  $$('.certs .chip').forEach(chip => chip.addEventListener('click', () => {
-    $$('.certs .chip').forEach(c => c.classList.toggle('is-active', c === chip));
-    const f = chip.dataset.filter;
-    cards.forEach(c => c.classList.toggle('is-out', f !== 'all' && c.dataset.type !== f));
-    offset = 0;
-    renderCerts();
-  }));
-  let dragX = null, dragBase = 0, moved = 0;
+  requestAnimationFrame(t => { cLastT = t; certTick(t); });
+
+  viewport.addEventListener('mouseenter', () => (cHover = true));
+  viewport.addEventListener('mouseleave', () => (cHover = false));
   viewport.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    dragX = e.clientX; dragBase = -offset * CARD; moved = 0;
+    cDragX = e.clientX; cDragPos = cPos;
     viewport.classList.add('is-dragging');
     viewport.setPointerCapture(e.pointerId);
   });
-  viewport.addEventListener('pointermove', e => {
-    if (dragX === null) return;
-    moved = e.clientX - dragX;
-    const limit = -maxOffset() * CARD;
-    let x = dragBase + moved;
-    if (x > 0) x *= 0.35;
-    if (x < limit) x = limit + (x - limit) * 0.35;
-    strip.style.transform = `translateX(${x}px)`;
-  });
-  const endDrag = () => {
-    if (dragX === null) return;
-    viewport.classList.remove('is-dragging');
-    offset = Math.round(-(dragBase + moved) / CARD);
-    dragX = null;
-    renderCerts();
-  };
-  viewport.addEventListener('pointerup', endDrag);
-  viewport.addEventListener('pointercancel', endDrag);
-  addEventListener('resize', () => renderCerts(false));
-  renderCerts(false);
+  viewport.addEventListener('pointermove', e => { if (cDragX !== null) { cPos = cDragPos - (e.clientX - cDragX); drawCerts(); } });
+  const certEndDrag = () => { if (cDragX === null) return; cDragX = null; viewport.classList.remove('is-dragging'); };
+  viewport.addEventListener('pointerup', certEndDrag);
+  viewport.addEventListener('pointercancel', certEndDrag);
+
+  $$('.certs .chip').forEach(chip => chip.addEventListener('click', () => {
+    $$('.certs .chip').forEach(c => c.classList.toggle('is-active', c === chip));
+    cFilter = chip.dataset.filter;
+    strip.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 });
+    buildStrip();
+  }));
+  let cRebuildT;
+  addEventListener('resize', () => { clearTimeout(cRebuildT); cRebuildT = setTimeout(buildStrip, 200); });
+  buildStrip();
 
   /* ---------- 7. 기술 공법 리스트 ---------- */
   const techItems = $$('.tech__item');
@@ -572,7 +572,7 @@
   function showCert(c) {
     $('.certs .chip[data-filter="all"]').click();
     scrollToEl($('#patents'));
-    offset = cards.indexOf(c); renderCerts();
+    cPos = c.offsetLeft - 80; drawCerts();        // 해당 증서가 화면 왼쪽 가까이 오도록
     c.animate([{ outline: '2px solid #181c61', outlineOffset: '6px' }, { outline: '2px solid transparent', outlineOffset: '6px' }], { duration: 2000 });
   }
   const index = [

@@ -246,46 +246,44 @@ address { font-style: normal; }
 .word > span { display: inline-block; transform: translateY(105%); transition: transform 1s var(--ease-out); }
 .is-in .word > span { transform: none; }
 
-/* ================= 특허 및 인증 ================= */
-.patents { padding: 120px 0 80px; }
-.patents__head { display: flex; justify-content: space-between; align-items: flex-start; }
-.stats { display: flex; gap: min(94px, 4.5vw); margin-top: 7px; margin-right: min(50px, 1vw); flex: none; }
-.stat { display: flex; flex-direction: column; align-items: center; gap: 9px; color: var(--ink); }
-.stat__num { font-family: var(--en); font-weight: 300; font-size: min(76px, 5.3vw); line-height: 1; letter-spacing: -3.04px; font-variant-numeric: tabular-nums; }
-.stat dd { white-space: nowrap; font-size: 14px; letter-spacing: -.56px; }
+/* ================= 특허 및 인증 =================
+   위계: ① 제목 → ② 숫자 3개(제목보다 작게, 한 줄 표) → ③ 분류 칩 + 흐르는 증서 */
+.patents { padding: 120px 0 96px; }
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 64px;
+  border-top: 1px solid var(--black);
+}
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding: 28px 0 0 28px; border-left: 1px solid var(--line); color: var(--ink); }
+.stat:first-child { padding-left: 0; border-left: 0; }
+.stat dt { font-size: 15px; color: var(--gray); letter-spacing: -.3px; }
+.stat__num {
+  display: flex; align-items: baseline; font-family: var(--en); font-weight: 300; font-size: 64px;
+  line-height: 1; letter-spacing: -2.5px; font-variant-numeric: tabular-nums;
+}
+.stat__unit { margin-left: 6px; font-family: var(--kr, inherit); font-weight: 400; font-size: 20px; letter-spacing: 0; color: var(--gray); }
+/* 숫자 롤링: 자릿수마다 0~9가 세로로 굴러가다 목표 숫자에서 딱 멈춤 */
+.roll { display: inline-block; height: 1em; overflow: hidden; }
+.roll__col { display: flex; flex-direction: column; transition: transform var(--roll-dur, 1.4s) cubic-bezier(.2, .75, .25, 1.12); transition-delay: var(--roll-delay, 0s); }
+.roll__col > span { display: block; height: 1em; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.certs { margin-top: 96px; }
+.certs { margin-top: 88px; }
 .certs__bar { display: flex; justify-content: space-between; align-items: center; }
-.arrows { display: flex; gap: 10px; }
-.arrow {
-  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--black); display: grid; place-items: center;
-  transition: background-color .25s, color .25s, opacity .25s;
-}
-.arrow:hover:not(:disabled) { background: var(--black); color: #fff; }
-.arrow:disabled { opacity: .25; cursor: default; }
+.certs__hint { font-size: 13px; color: var(--gray); }
 
-.certs__viewport {
-  margin-top: 28px; overflow: hidden; cursor: grab;
-  padding-left: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)));
-}
+.certs__viewport { margin-top: 28px; overflow: hidden; cursor: grab; touch-action: pan-y; }
 .certs__viewport.is-dragging { cursor: grabbing; }
-.certs__strip { display: flex; gap: 24px; width: max-content; transition: transform .7s var(--ease); will-change: transform; }
-.certs__viewport.is-dragging .certs__strip { transition: none; }
-.cert { width: 248px; flex: none; user-select: none; transition: opacity .4s, transform .4s var(--ease), width .5s var(--ease), margin .5s var(--ease); }
-.cert.is-out { width: 0; margin-right: -24px; opacity: 0; transform: scale(.9); pointer-events: none; }
+.certs__strip { display: flex; gap: 24px; width: max-content; will-change: transform; }
+.cert { width: 248px; flex: none; user-select: none; }
+.cert.is-out { display: none; }
 .cert__img { position: relative; height: 350px; background: #f4f4f4; overflow: hidden; display: grid; place-items: center; }
 .cert__img img {
   width: 208px; height: 302px; object-fit: contain; box-shadow: 0 6px 16px rgba(0,0,0,.08); background: #fff;
   pointer-events: none; transition: transform .6s var(--ease), box-shadow .6s var(--ease);
 }
 .cert:hover .cert__img img { transform: translateY(-8px) scale(1.04); box-shadow: 0 18px 36px rgba(0,0,0,.16); }
-.cert__kind { margin-top: 14px; font-size: 13px; color: var(--gray); }
-.cert__name { margin-top: 4px; font-weight: 500; font-size: 15px; line-height: 1.4; letter-spacing: -.15px; width: 248px; }
-.certs__track { margin-top: 56px; height: 1px; background: var(--line); position: relative; }
-.certs__track span {
-  position: absolute; left: 0; top: -.5px; height: 2px; background: var(--black); width: 20%;
-  transition: left .7s var(--ease), width .5s var(--ease);
-}
+.cert__kind { margin-top: 16px; font-size: 13px; color: var(--gray); }
+.cert__name { margin-top: 4px; font-weight: 500; font-size: 16px; line-height: 1.4; letter-spacing: -.3px; color: var(--ink); }
 
 /* ================= 프로젝트 50 배너 ================= */
 .banner { background: var(--navy); color: #fff; }

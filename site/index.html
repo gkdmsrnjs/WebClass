@@ -104,15 +104,15 @@
 
     <!-- ===== 03 특허 및 인증 ===== -->
     <section class="patents" id="patents">
-      <div class="container patents__head">
-        <div class="reveal">
+      <div class="container">
+        <div class="patents__head reveal">
           <p class="eyebrow">PATENTS &amp; CERTIFICATES</p>
           <h2 class="title-56">검증된 기술, 증서로 보여드립니다</h2>
         </div>
         <dl class="stats">
-          <div class="stat"><dt class="stat__num" data-count="21">0</dt><dd>건의 특허·인증</dd></div>
-          <div class="stat"><dt class="stat__num" data-count="2007" data-from="1990">1990</dt><dd>㈜펜테크 설립</dd></div>
-          <div class="stat"><dt class="stat__num" data-count="92">0</dt><dd>곳의 협약 시공사</dd></div>
+          <div class="stat"><dt>특허·인증</dt><dd class="stat__num" data-roll="21" data-unit="건">21건</dd></div>
+          <div class="stat"><dt>설립</dt><dd class="stat__num" data-roll="2007" data-unit="년">2007년</dd></div>
+          <div class="stat"><dt>협약 시공사</dt><dd class="stat__num" data-roll="92" data-unit="곳">92곳</dd></div>
         </dl>
       </div>
 
@@ -124,10 +124,7 @@
             <button class="chip" data-filter="trademark">상표 4</button>
             <button class="chip" data-filter="eco">환경표지 3</button>
           </div>
-          <div class="arrows">
-            <button class="arrow" id="certPrev" aria-label="이전" disabled><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M10 6H2M5.5 9.5L2 6L5.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="arrow" id="certNext" aria-label="다음"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
+          <p class="certs__hint">마우스를 올리면 멈추고, 끌어서 넘겨볼 수 있어요</p>
         </div>
 
         <div class="certs__viewport" id="certViewport">
@@ -154,10 +151,6 @@
             <li class="cert" data-type="eco"><div class="cert__img"><img src="images/cert20.jpg" alt="환경표지 인증서: 폴리우레아" loading="lazy"></div><p class="cert__kind">환경표지 인증서</p><p class="cert__name">폴리우레아</p></li>
             <li class="cert" data-type="eco"><div class="cert__img"><img src="images/cert21.jpg" alt="환경표지 인증서: 도막형바닥재" loading="lazy"></div><p class="cert__kind">환경표지 인증서</p><p class="cert__name">도막형바닥재</p></li>
           </ul>
-        </div>
-
-        <div class="container">
-          <div class="certs__track"><span id="certProgress"></span></div>
         </div>
       </div>
     </section>
