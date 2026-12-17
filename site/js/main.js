@@ -37,52 +37,122 @@
   addEventListener('scroll', onScrollNav, { passive: true });
   onScrollNav();
 
-  /* ---------- 2. 히어로 사진 슬라이드 ---------- */
+  /* ---------- 2. 히어로 영상 슬라이드 ---------- */
   const hero = $('.hero');
   const slides = $$('.hero__slide', hero);
   const listBtns = $$('.hero__list button', hero);
   const bar = $('.hero__progress span', hero);
-  const pauseBtn = $('#heroPause');
-  const SLIDE_TIME = 7000;
-  let current = -1, elapsed = 0, lastTick = 0, paused = false, heroVisible = true, prevTimer = null;
+  const soundBtn = $('#heroSound');
+  const IMAGE_TIME = 6000;           // 영상 파일이 없는 슬라이드가 머무는 시간
+  const missing = [];
+  let current = -1, muted = true, imgStart = 0, prevTimer = null;
+
+  slides.forEach(slide => {
+    const v = $('video', slide);
+    const want = v.dataset.src || v.getAttribute('src');
+    const markMissing = () => {
+      if (slide.dataset.missing) return;
+      slide.dataset.missing = want;
+      missing.push(want);
+      console.warn('[펜테크] 히어로 영상 파일이 없습니다:', want);
+      if (v.dataset.fallback && !$('.hero__fallback', slide)) {
+        const img = new Image();
+        img.className = 'hero__fallback';
+        img.src = v.dataset.fallback;
+        img.alt = v.getAttribute('aria-label') || '';
+        v.after(img);
+        slide.classList.add('is-fallback');
+      }
+      if (slides[current] === slide) imgStart = performance.now();
+    };
+    v.addEventListener('error', markMissing);
+    if (v.dataset.src) {
+      fetch(want, { method: 'HEAD' }).then(r => {
+        if (r.ok) { v.src = want; v.load(); } else markMissing();
+      }).catch(markMissing);
+    }
+    v.muted = true;
+    v.addEventListener('ended', () => { if (slides[current] === slide) goSlide(current + 1); });
+  });
+  window.PENTECH_MISSING_VIDEOS = missing;
+
+  const isVideo = slide => !slide.dataset.missing && !!$('video', slide).getAttribute('src');
 
   function goSlide(i) {
     const next = (i + slides.length) % slides.length;
-    elapsed = 0;
     if (next === current) return;
     const old = slides[current];
+    const slide = slides[next];
     current = next;
-    // 이전 슬라이드는 페이드가 끝날 때까지 아래에 남겨 둔다 (검은 화면 방지)
-    slides.forEach(s => s.classList.remove('is-active', 'is-prev'));
-    if (old) old.classList.add('is-prev');
+
+    // 이전 슬라이드는 새 슬라이드 아래에 남겨 두었다가 페이드가 끝나면 정지·숨김 (검은 화면 방지)
+    slides.forEach(s => s.classList.remove('is-prev'));
+    if (old) {
+      old.classList.remove('is-active');
+      old.classList.add('is-prev');
+      const ov = $('video', old); ov.muted = true;
+    }
     clearTimeout(prevTimer);
-    prevTimer = setTimeout(() => slides.forEach(s => s.classList.remove('is-prev')), 1050);
-    slides[current].classList.add('is-active');
+    prevTimer = setTimeout(() => {
+      slides.forEach(s => {
+        if (s !== slides[current]) { s.classList.remove('is-prev'); $('video', s).pause(); }
+      });
+    }, 1050);
+    slides.forEach(s => { if (s !== slide && s !== old) { s.classList.remove('is-active'); $('video', s).pause(); } });
+
+    void slide.offsetWidth;
+    slide.classList.add('is-active');
     listBtns.forEach((b, k) => {
       b.classList.toggle('is-active', k === current);
       b.setAttribute('aria-current', k === current ? 'true' : 'false');
     });
+
+    const v = $('video', slide);
+    if (isVideo(slide)) {
+      try { v.currentTime = 0; } catch (_) {}
+      v.muted = muted;
+      const p = v.play();
+      if (p) p.catch(() => { v.muted = true; setMuted(true); v.play().catch(() => {}); });
+    }
+    imgStart = performance.now();
   }
 
-  function tick(now) {
-    if (lastTick && !paused && heroVisible) elapsed += Math.min(now - lastTick, 1500);
-    lastTick = now;
-    if (elapsed >= SLIDE_TIME) goSlide(current + 1);
-    bar.style.transform = `scaleX(${elapsed / SLIDE_TIME})`;
+  // 진행 막대: 영상의 실제 재생 시간과 연동
+  function tick() {
+    const slide = slides[current];
+    let k = 0;
+    if (slide) {
+      const v = $('video', slide);
+      if (isVideo(slide) && v.duration) k = v.currentTime / v.duration;
+      else if (slide.dataset.missing) {
+        k = (performance.now() - imgStart) / IMAGE_TIME;
+        if (k >= 1) { goSlide(current + 1); k = 0; }
+      }
+    }
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, k))})`;
     requestAnimationFrame(tick);
   }
 
-  function setPaused(p) {
-    paused = p;
-    hero.classList.toggle('is-paused', p);
-    pauseBtn.textContent = p ? '재생' : '일시정지';
+  function setMuted(m) {
+    muted = m;
+    soundBtn.setAttribute('aria-pressed', String(!m));
+    soundBtn.setAttribute('aria-label', m ? '소리 켜기' : '소리 끄기');
+    $('.hero__sound-label', soundBtn).textContent = m ? '소리 켜기' : '소리 끄기';
+    const v = slides[current] && $('video', slides[current]);
+    if (v) v.muted = m;
   }
-  pauseBtn.addEventListener('click', () => setPaused(!paused));
+  soundBtn.addEventListener('click', () => setMuted(!muted));
   listBtns.forEach((b, i) => b.addEventListener('click', () => goSlide(i)));
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }, { threshold: 0.15 }).observe(hero);
+
+  // 히어로가 화면에서 벗어나면 일시정지, 돌아오면 이어서 재생
+  new IntersectionObserver(([e]) => {
+    const slide = slides[current];
+    if (!slide || !isVideo(slide)) return;
+    const v = $('video', slide);
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }, { threshold: 0.15 }).observe(hero);
 
   goSlide(0);
-  setPaused(reduce);   // 동작 줄이기 설정이면 자동 넘김을 멈춘 채 시작
   requestAnimationFrame(tick);
 
   /* ---------- 3. 무료 상담 배지 ---------- */
