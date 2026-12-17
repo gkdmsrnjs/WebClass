@@ -284,7 +284,10 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
    기술공법 및 사례
    ========================================================= */
 .tech-sec__top { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-.tech-sec__brand { font-family: var(--en); font-weight: 500; font-size: 13px; letter-spacing: 1.2px; color: var(--navy); margin-bottom: 14px; }
+.tech-sec__cat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }   /* 카테고리(부위)가 맨 위, 공법명이 제목 */
+.tech-sec__cat b { padding: 5px 12px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 500; }
+.tech-sec__cat span { margin-left: 8px; font-family: var(--en); font-weight: 500; font-size: 13px; letter-spacing: 1.2px; color: var(--gray); }
+.tech-sec__catch { margin-top: 18px; font-size: 22px; line-height: 1.5; font-weight: 500; letter-spacing: -.5px; word-break: keep-all; }
 .tech-sec__problem { margin-top: 26px; font-size: 17px; line-height: 1.8; color: var(--gray); }
 .tech-sec__img { aspect-ratio: 4 / 3; }
 .tech-sec__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
@@ -504,6 +507,7 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .tk-chain li { position: relative; flex: 1; padding: 18px 28px 18px 20px; background: #f3f4f8; font-size: 15px; font-weight: 500; word-break: keep-all; }
 .tk-chain li + li { margin-left: 4px; }
 .tk-chain li:last-child { background: var(--navy); color: #fff; }
+.tk-chain li small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; line-height: 1.5; opacity: .75; }
 .tk-chain li:not(:last-child)::after { content: ''; position: absolute; right: 12px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 1.5px solid var(--navy); border-right: 1.5px solid var(--navy); transform: rotate(45deg); }
 /* 하자 사진 */
 .tk-photos { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 20px; margin-top: 24px; }
@@ -525,6 +529,8 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .tk-step:hover .tk-step__img img { transform: scale(1.05); }
 .tk-step__no { display: inline-block; margin-top: 16px; padding: 3px 8px; background: var(--navy); color: #fff; font-family: var(--en); font-size: 12px; font-weight: 500; }
 .tk-step b { display: block; margin-top: 10px; font-weight: 500; font-size: 16px; line-height: 1.45; letter-spacing: -.3px; word-break: keep-all; }
+.tk-step p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--gray); word-break: keep-all; }
+.tk-steps--sq .tk-step__img { aspect-ratio: 9 / 10; }
 
 /* 비교, 시험성적 표 */
 .tk-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--black); font-size: 15px; }

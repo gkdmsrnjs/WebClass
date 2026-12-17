@@ -13,7 +13,7 @@
     const y = el === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - offset() + 1;
     scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
   }
-  /* ---------- 기술공법: 위에는 늘 건물, 누르면 아래 내용만 바뀜(스크롤 이동 없음) ---------- */
+  /* ---------- 기술공법: 위에는 늘 건물, 누르면 아래 내용이 바뀌고 그 설명으로 부드럽게 내려감 ---------- */
   const layout = $('.sublayout--tech');
   const PART_OF = { roof: 'roof', polyurea: 'roof', wall: 'wall', floor: 'floor', airreka: 'drone' };
   const setView = (id, jump) => {
@@ -29,8 +29,8 @@
     $$('.mk, .bv__drone', layout).forEach(el => el.classList.toggle('is-sel', el.dataset.part === PART_OF[v.id]));
     const tv = $('.consult-badge--tv'); if (tv) tv.classList.toggle('is-sel', v.id === 'tv');
     dispatchEvent(new CustomEvent('techview', { detail: PART_OF[v.id] || '' }));
-    // 상단 메뉴나 다른 페이지에서 온 경우만 내용 위치로 바로(애니메이션 없이) 이동
-    if (jump) { let y = 0; for (let el = v; el; el = el.offsetParent) y += el.offsetTop; scrollTo({ top: y - offset(), behavior: 'instant' }); }   // 등장 애니메이션 중이라 offsetTop으로 계산
+    // 건물에서 누르면 부드럽게, 상단 메뉴나 다른 페이지에서 오면 바로 설명 위치로
+    if (jump) { let y = 0; for (let el = v; el; el = el.offsetParent) y += el.offsetTop; scrollTo({ top: y - offset(), behavior: jump === 'smooth' ? 'smooth' : 'instant' }); }   // 등장 애니메이션 중이라 offsetTop으로 계산
   };
   if (layout) {
     const isView = id => !!id && id !== 'building' && $$(':scope > .sec', layout).some(x => x.id === id);
@@ -42,7 +42,7 @@
       if (url.pathname !== location.pathname || !isView(id)) return;
       e.preventDefault(); e.stopImmediatePropagation();
       if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
-      setView(id, !a.closest('#building'));
+      setView(id, a.closest('#building') ? 'smooth' : true);
     }, true);
     const fromHash = jump => { const id = decodeURIComponent(location.hash.slice(1)); setView(id, jump && isView(id)); };
     if (isView(decodeURIComponent(location.hash.slice(1)))) addEventListener('load', () => setTimeout(() => fromHash(true), 60));
