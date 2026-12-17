@@ -640,3 +640,7 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .join-hero .card { border-color: transparent; color: var(--black); }
 .join-hero .card--hover:hover { border-color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
 .join-hero + .steps__title { margin-top: 72px; }
+
+/* 고객 지원 상담 신청서 (메인 문의 양식과 같은 모양) */
+.consult-form { display: grid; grid-template-columns: 1fr 672px; margin-top: 96px; padding-top: 72px; border-top: 1px solid var(--black); scroll-margin-top: 90px; }
+.consult-form.is-flash .form { animation: flash 1.2s var(--ease); }

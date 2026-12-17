@@ -76,10 +76,9 @@
           <div><p class="eyebrow">CONSULTING</p><h2 class="title-56">시공 상담</h2></div>
           <p class="sec__desc">부위를 몰라도 괜찮습니다. 건물 상태를 남겨 주시면 담당자가 확인하고 알맞은 공법을 제안해 드립니다.</p>
         </div>
-        <div class="cards sec__body">
-          <a class="card reveal" href="index.html?type=estimate#contact"><span class="card__no">01</span><p class="card__title">시공 상담, 견적</p><p class="card__text">지붕, 외벽, 바닥의 방수와 보수 공사를 상담하고 견적을 받아 보세요.</p><span class="card__more">상담 신청하기<span class="arr" aria-hidden="true">→</span></span></a>
-          <a class="card reveal" href="index.html?type=project50#contact"><span class="card__no">02</span><p class="card__title">무료 AI 진단</p><p class="card__text">에어레카 PROJECT 50. AI 외벽 균열 진단 무료 서비스로, 50개 단지를 한정 선정합니다.</p><span class="card__more">진단 신청하기<span class="arr" aria-hidden="true">→</span></span></a>
-          <a class="card reveal" href="partners.html#join"><span class="card__no">03</span><p class="card__title">협약 문의</p><p class="card__text">펜테크 공법으로 시공하고 싶은 업체라면 협력 기업 협약을 문의해 주세요.</p><span class="card__more">협약 안내 보기<span class="arr" aria-hidden="true">→</span></span></a>
+        <div class="cards cards--2 sec__body">
+          <a class="card reveal" href="#form" data-type="estimate"><span class="card__no">01</span><p class="card__title">시공 상담, 견적</p><p class="card__text">지붕, 외벽, 바닥의 방수와 보수 공사를 상담하고 견적을 받아 보세요.</p><span class="card__more">상담 신청하기<span class="arr" aria-hidden="true">→</span></span></a>
+          <a class="card reveal" href="#form" data-type="project50"><span class="card__no">02</span><p class="card__title">무료 AI 진단</p><p class="card__text">에어레카 PROJECT 50. AI 외벽 균열 진단 무료 서비스로, 50개 단지를 한정 선정합니다.</p><span class="card__more">진단 신청하기<span class="arr" aria-hidden="true">→</span></span></a>
         </div>
 
         <p class="steps__title">상담 순서</p>
@@ -88,9 +87,40 @@
           <li class="step"><b>담당자 연락</b><p>펜테크 담당자가 내용을 확인하고 연락드립니다</p></li>
           <li class="step"><b>공법 제안</b><p>현장을 보고 건물에 알맞은 공법을 제안해 드립니다</p></li>
         </ol>
-        <div class="tech-sec__ctas">
-          <a href="index.html?type=estimate#contact" class="pill pill--black">시공 상담 신청 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <a href="tel:15997041" class="pill pill--outline">전화 문의 1599-7041</a>
+        <!-- 상담 신청서 (고객 지원 전용: 시공 상담, 무료 AI 진단) -->
+        <div class="consult-form" id="form">
+          <div class="consult-form__left">
+            <p class="eyebrow">APPLY</p>
+            <h3 class="title-44">상담 신청서<i class="sq-dot" aria-hidden="true"></i></h3>
+            <p class="contact__label">전화 상담</p>
+            <a href="tel:1599-7041" class="contact__tel">1599-7041</a>
+            <p class="contact__note">시공 상담과 무료 AI 진단(PROJECT 50)을<br>이 양식 하나로 남길 수 있습니다.</p>
+          </div>
+          <form class="form" id="contactForm" novalidate>
+            <fieldset class="form__types">
+              <legend class="form__label">문의 유형 *</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="type" value="estimate" checked><span>시공 상담, 견적</span></label>
+                <label class="chip"><input type="radio" name="type" value="project50"><span>무료 AI 진단 (PROJECT 50)</span></label>
+              </div>
+            </fieldset>
+            <div class="form__grid">
+              <label class="field"><span class="form__label">담당자명 *</span><input type="text" name="name" placeholder="이름을 입력해 주세요" required></label>
+              <label class="field"><span class="form__label">연락처 *</span><input type="tel" name="phone" placeholder="휴대폰 또는 사무실 번호" required></label>
+              <label class="field"><span class="form__label">회사명 또는 단지명 *</span><input type="text" name="org" placeholder="예: OO아파트 관리사무소" required></label>
+              <label class="field"><span class="form__label">이메일</span><input type="email" name="email" placeholder="회신받을 이메일 (선택)"></label>
+              <label class="field field--wide field--select"><span class="form__label">시공 부위</span>
+                <select name="part" id="partSelect"><option value="">지붕, 외벽, 바닥, 잘 모르겠음 중 선택</option><option>지붕</option><option>외벽</option><option>바닥</option><option>잘 모르겠음</option></select>
+                <svg class="field__chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </label>
+            </div>
+            <label class="field--area"><span class="form__label">문의 내용 (선택)</span><textarea name="message" rows="4" placeholder="건물 종류, 누수나 균열 위치, 시공 희망 시기를 적어 주세요."></textarea></label>
+            <div class="form__bottom">
+              <label class="check"><input type="checkbox" name="agree" required><span class="check__box"></span><span class="check__text">개인정보 수집에 동의합니다. 문의 회신 목적으로만 사용하며, 응대 후 파기합니다.</span></label>
+              <button type="submit" class="pill pill--black"><span id="submitLabel">시공 상담 신청하기</span> <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            </div>
+            <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -157,17 +187,11 @@
         <div><p class="eyebrow">CONTACT</p><h2 class="title-44">찾는 답이 없다면,<br>전화로 편하게 물어보세요<i class="sq-dot" aria-hidden="true"></i></h2><p class="sub">고객 문의 1599-7041. 담당자가 건물 상태를 듣고 알맞은 방법을 안내해 드립니다.</p></div>
         <div class="cta__btns">
           <a href="tel:15997041" class="pill pill--outline">전화 문의 1599-7041</a>
-          <a href="index.html?type=estimate#contact" class="pill pill--white">시공 상담 신청 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="#form" data-type="estimate" class="pill pill--white">시공 상담 신청 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- 상담 배지 -->
-  <a href="index.html?type=estimate#contact" class="consult-badge is-fixed is-hidden" id="consultBadge">
-    <span>시공 상담<br>신청하기</span>
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5L10.5 3.5M10.5 9V3.5H5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
 
   <!-- ===== 푸터 (메인과 동일) ===== -->
   <footer class="footer">

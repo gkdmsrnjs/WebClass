@@ -396,7 +396,7 @@
       { t: '협약사 리스트 92곳', d: '협력 기업', u: 'partners.html#list' },
       { t: '협약 문의', d: '협력 기업', u: 'index.html?type=partner#contact' },
       { t: '시공 상담, 견적 (1599-7041)', d: '고객 지원', u: 'support.html#consult' },
-      { t: '무료 AI 진단 (PROJECT 50)', d: '고객 지원', u: 'index.html?type=project50#contact' },
+      { t: '무료 AI 진단 (PROJECT 50)', d: '고객 지원', u: 'support.html?type=project50#form' },
       { t: '자주 묻는 질문 (FAQ)', d: '고객 지원', u: 'support.html#faq' },
       { t: '자료 다운로드, 루프가드 시방서 (PDF)', d: '고객 지원', u: 'support.html#download' },
       ...partners.map(p => ({ t: p[1], d: `${p[0]} 협약사`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
@@ -582,6 +582,51 @@
       const part = partAt(e);
       const mk = part && mks.find(x => x.dataset.part === part);
       if (mk) mk.click();
+    });
+  }
+
+  /* ---------- 고객 지원 상담 신청서 (화면만, 전송·저장 없음) ---------- */
+  const form = $('#contactForm');
+  if (form) {
+    const box = $('#form'), msg = $('#formMsg'), partSelect = $('#partSelect');
+    partSelect.addEventListener('change', () => partSelect.classList.toggle('has-value', !!partSelect.value));
+    const SUBMIT = { estimate: '시공 상담 신청하기', project50: '무료 AI 진단 신청하기' };
+    const syncSubmit = () => { $('#submitLabel').textContent = SUBMIT[form.elements.type.value] || SUBMIT.estimate; };
+    form.addEventListener('change', e => { if (e.target.name === 'type') syncSubmit(); });
+    const preset = ({ type, part }) => {
+      if (type) { const r = form.querySelector(`input[name="type"][value="${type}"]`); if (r) r.checked = true; }
+      syncSubmit();
+      if (part) { partSelect.value = part; partSelect.classList.toggle('has-value', !!partSelect.value); }
+      msg.textContent = ''; msg.className = 'form__msg';
+      box.classList.remove('is-flash'); void box.offsetWidth; box.classList.add('is-flash');
+    };
+    $$('a[href="#form"][data-type]').forEach(a => a.addEventListener('click', () => preset({ type: a.dataset.type })));
+    // 다른 페이지에서 support.html?type=…&part=…#form 으로 들어오면 미리 골라 둠
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('type') || qs.get('part')) {
+      preset({ type: qs.get('type'), part: qs.get('part') });
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let ok = true;
+      ['name', 'phone', 'org'].forEach(n => {
+        const input = form.elements[n], bad = !input.value.trim();
+        input.closest('.field').classList.toggle('is-error', bad);
+        if (bad) ok = false;
+      });
+      const agree = form.elements.agree;
+      agree.closest('.check').classList.toggle('is-error', !agree.checked);
+      if (!agree.checked) ok = false;
+      msg.className = 'form__msg ' + (ok ? 'is-ok' : 'is-error');
+      if (!ok) { msg.textContent = '* 표시 항목과 개인정보 수집 동의를 확인해 주세요.'; return; }
+      const label = form.querySelector('input[name="type"]:checked + span').textContent;
+      msg.textContent = `[${label}] 접수 화면 예시입니다. 실제 운영 시 담당자가 확인 후 연락드립니다. (시연용 화면이라 입력 내용은 전송되거나 저장되지 않습니다)`;
+      form.reset(); syncSubmit(); partSelect.classList.remove('has-value');
+    });
+    form.addEventListener('input', e => {
+      const f = e.target.closest('.field'); if (f) f.classList.remove('is-error');
+      if (e.target.name === 'agree') e.target.closest('.check').classList.remove('is-error');
     });
   }
 })();
