@@ -26,6 +26,9 @@ def build(page):
     # 1) 경로
     s = re.sub(r'(["\'(])(css|js|images|docs|videos)/', r'\1../\2/', s)
     s = s.replace('<html lang="ko">', '<html lang="en">')
+    # 푸터 로고: 영문판은 영문 로고 (PENTECH, 가로로 길어 높이를 낮춤)
+    s, n = re.subn(r'<img\s+src="\.\./images/logo_footer\.svg"([^>]*?)width="142"\s+height="36"', r'<img src="../images/logo_footer_en.svg"\1width="150" height="30"', s, flags=re.S)
+    assert n == 1, page + ': footer logo not found'
     # 2) 언어 버튼
     en_link = '<a href="en/%s" lang="en" hreflang="en" data-lang>EN</a>' % page
     assert KR_SPAN in s and (EN_SOON in s or en_link in s), page + ': lang switch markup changed'
@@ -54,6 +57,9 @@ def build(page):
     s = re.sub(r'(?<![\w-])(alt|aria-label|title|placeholder|content)="([^"]*)"', att, s)   # data-* 값은 JS가 쓰는 키라 그대로
     out = os.path.join(SITE, 'en', page)
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    # 한국어용 줄바꿈(<br>)은 영어 제목에선 단어가 붙거나 어색하게 끊기므로 띄어쓰기로
+    def _nobr(m): return re.sub(r'\s*<br\s*/?>\s*', ' ', m.group(0))
+    s = re.sub(r'(?s)<(h2|p)\b[^>]*class="[^"]*(?:overview__quote|ceo__headline|vision__statement|title-56|title-44|contact__note)[^"]*"[^>]*>.*?</\1>', _nobr, s)
     open(out, 'w', encoding='utf-8').write(s)
     # 5) 남은 한국어 (스크립트, 스타일 제외)
     body = re.sub(r'(?is)<(script|style)\b.*?</\1>', '', s)
