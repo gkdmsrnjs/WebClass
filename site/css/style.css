@@ -151,7 +151,7 @@ address { font-style: normal; }
 .nav .nav__sub a:hover, .nav .nav__sub a:focus-visible { color: var(--navy); transform: translateX(4px); }
 
 .nav__inner {
-  max-width: var(--max); height: 100%; margin: 0 auto; padding: 0 20px 0 24px;
+  max-width: var(--max); height: 100%; margin: 0 auto; padding: 0 var(--pad);   /* 본문·탭과 같은 기준선 */
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
 }
 .nav__logo img { width: 22px; height: auto; }
