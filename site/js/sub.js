@@ -1,4 +1,4 @@
-/* ㈜펜테크 하위 페이지 공통 인터랙션 (회사 소개 / 기술공법 및 사례 / 협력 기업)
+/* ㈜펜테크 하위 페이지 공통 인터랙션 (회사 소개 / 기술공법 / 협력 기업)
    메인(main.js)과 같은 메뉴, 검색, 등장 효과를 쓰고, 페이지마다 필요한 기능은 요소가 있을 때만 켬 */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
@@ -47,6 +47,10 @@
       if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
       setView(id, a.closest('#building') ? 'smooth' : true);
     }, true);
+    // 옥상남TV 부위별 탭
+    $$('.tv-tabs [role=tab]').forEach(t => t.addEventListener('click', () => {
+      $$('.tv-tabs [role=tab]').forEach(x => { const on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    }));
     // 옥상남TV에서 '공법 보기로 돌아가기': 영상 화면을 닫고 다시 건물부터
     document.addEventListener('click', e => {
       if (!e.target.closest('[data-tech-back]')) return;

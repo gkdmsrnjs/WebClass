@@ -1,5 +1,5 @@
 /* =========================================================
-   ㈜펜테크 하위 페이지 공통 (회사 소개 / 기술공법 및 사례 / 협력 기업)
+   ㈜펜테크 하위 페이지 공통 (회사 소개 / 기술공법 / 협력 기업)
    메인(style.css)의 색·글꼴·버튼·칩을 그대로 쓰고, 하위 페이지에만 필요한 부분을 더함
    ========================================================= */
 
@@ -268,17 +268,16 @@ body.is-tv .consult-badge--tv { display: none !important; }
 .tv-back:hover { color: var(--navy); }
 .tv-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--black); }
 .tv-hero .sec__desc { margin-top: 18px; }
-.tv-yt { flex: none; display: inline-flex; align-items: center; gap: 14px; height: 60px; padding: 0 26px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 500; transition: transform .2s, box-shadow .2s; cursor: var(--cursor-brush-down); }
-.tv-yt img { height: 20px; width: auto; }
-.tv-yt span { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.35); }
-.tv-yt:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(24,28,97,.28); }
-.tv-chips { display: flex; gap: 8px; margin-top: 28px; }
-.tv-chip { padding: 9px 18px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 500; color: #444; transition: background .2s, color .2s, border-color .2s; cursor: var(--cursor-brush-down); }
-.tv-chip:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
-.tv-grp { margin-top: 72px; scroll-margin-top: 90px; }
-.tv-grp__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
-.tv-grp__t { font-size: 24px; font-weight: 500; letter-spacing: -.5px; }
-.tv-grp__t b { display: inline-block; margin-right: 12px; padding: 4px 10px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 500; letter-spacing: 0; vertical-align: 4px; }
+.tv-yt { flex: none; display: inline-flex; align-items: center; gap: 14px; height: 56px; padding: 0 24px; border: 1px solid var(--navy); background: #fff; color: var(--navy); font-size: 15px; font-weight: 500; transition: transform .2s, box-shadow .2s, background .2s, color .2s; cursor: var(--cursor-brush-down); }
+.tv-yt svg { display: block; height: 20px; width: auto; }
+.tv-yt span { padding-left: 14px; border-left: 1px solid currentColor; }
+.tv-yt:hover { background: var(--navy); color: #fff; }
+/* 부위별 탭: 한 번에 한 부위만, 4개씩 두 줄 */
+.tv-tabs { margin: 40px 0 32px; }
+.tv-tabs .tech-tab { background: none; border-top: 0; border-left: 0; border-right: 0; font-family: inherit; }
+.tv-tabs .tech-tab small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--gray); }
+.tv--grid { row-gap: 40px; }
+.tv-more { display: inline-block; margin-top: 36px; }
 
 /* 오시는 길 */
 .places { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -300,7 +299,7 @@ body.is-tv .consult-badge--tv { display: none !important; }
 .maplink:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(24,28,97,.12); }
 
 /* =========================================================
-   기술공법 및 사례
+   기술공법
    ========================================================= */
 /* 지붕, 바닥, 폴리우레아: 같은 부위에 쓰는 공법끼리 오가는 탭 */
 .tech-tabs { display: flex; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
