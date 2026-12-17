@@ -405,7 +405,9 @@
 }
 
 /* ================= 영문 페이지: 영어는 글자가 길어 큰 제목과 칩을 조금 더 줄임 ================= */
-html[lang="en"] .tech__name { font-size: min(66px, 4.6vw); letter-spacing: -2px; }   /* '자세히 보기'와 겹치지 않게 */
+/* 영문 공법 이름: 목록 폭에서 'Learn more'(약 115px)와 점 자리를 뺀 만큼만 쓰도록 글자 크기를 맞춤 (가장 긴 Roof Waterproofing 기준) */
+html[lang="en"] .tech__list { container-type: inline-size; }
+html[lang="en"] .tech__name { font-size: clamp(28px, calc((100cqi - 190px) / 9), 66px); letter-spacing: -2px; }
 /* 슬로건: 한 줄씩 들어가게 줄이고, 줄 사이 간격을 일정하게 (줄바꿈되어도 같은 간격) */
 html[lang="en"] .slogan__text { font-size: min(76px, 5.2vw); letter-spacing: -2.4px; line-height: 1.2; gap: 0; }
 @media (max-width: 1024px) {
