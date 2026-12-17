@@ -292,8 +292,12 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .plist .ptable td a { color: inherit; }
 .plist .ptable td a:hover { color: var(--navy); }
 .plist__empty { padding: 60px 0; text-align: center; color: var(--gray); }
-.plist__more { display: flex; justify-content: center; margin-top: 40px; }
-.plist__more[hidden], .plist__more [hidden] { display: none; }
-.plist__more { gap: 8px; }
+.plist__pager { display: flex; justify-content: center; gap: 4px; margin-top: 40px; }
+.plist__pager[hidden] { display: none; }
+.plist__page { min-width: 36px; height: 36px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--en); font-size: 14px; font-weight: 500; color: var(--gray); border: 1px solid transparent; transition: color .3s, background-color .3s, border-color .3s; }
+.plist__page:hover, .plist__page:focus-visible { color: var(--navy); border-color: var(--navy); }
+.plist__page[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.plist__page--arrow { color: var(--black); }
+.plist__page:disabled { color: var(--line); border-color: transparent; cursor: default; }
 .plist__src { margin-top: 18px; font-size: 13px; color: var(--gray); }
 mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }

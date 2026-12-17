@@ -201,45 +201,56 @@
       areaG.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
       pins.forEach(g => { const [x, y] = pinXY.get(g); g.style.transform = `translate(${x * k + tx}px, ${y * k + ty}px)`; });
     }
-    const search = $('#plistSearch'), count = $('#plistCount'), empty = $('#plistEmpty'), more = $('#plistMore');
+    const search = $('#plistSearch'), count = $('#plistCount'), empty = $('#plistEmpty'), pager = $('#plistPager');
     const PAGE = 10;   // 처음 10곳, 더 보기마다 10곳씩
-    let region = '전체', shown = PAGE;
+    let region = '전체', page = 1;
     const resetBtn = $('.pmap__reset', pmap);
-    const moreBtn = $('[data-act="more"]', more), foldBtn = $('[data-act="fold"]', more);
     const mark = (t, q) => { const s = esc(t); return q ? s.split(esc(q)).join(`<mark>${esc(q)}</mark>`) : s; };
     function render() {
       const q = search.value.trim();
       const list = partners.filter(p => (region === '전체' || p[0] === region) && (!q || (p[1] + ' ' + p[3] + ' ' + p[0]).includes(q)));
-      rows.innerHTML = list.slice(0, shown).map(p =>
+      const pages = Math.max(1, Math.ceil(list.length / PAGE));
+      page = Math.min(page, pages);
+      rows.innerHTML = list.slice((page - 1) * PAGE, page * PAGE).map(p =>
         `<tr data-region="${esc(p[0])}"><td>${esc(p[0])}</td><td>${mark(p[1], q)}</td><td><a href="tel:${esc(p[2].replace(/[^0-9]/g, ''))}">${esc(p[2])}</a></td><td>${mark(p[3], q)}</td></tr>`).join('');
       count.innerHTML = `${region === '전체' ? '전국' : esc(region)} 협약사 <b>${list.length}</b>곳`;
       resetBtn.hidden = region === '전체';   // 확대된 지도 위에서 전국으로 돌아가는 버튼
       empty.hidden = list.length > 0;
-      // 더 볼 것이 있으면 '더 보기', 한 번이라도 펼쳤으면 '접기'를 나란히. 처음부터 다 보이면 둘 다 없음
-      const canMore = list.length > shown, canFold = shown > PAGE && list.length > PAGE;
-      moreBtn.hidden = !canMore; foldBtn.hidden = !canFold;
-      more.hidden = !canMore && !canFold;
+      // 페이지 번호: 한 페이지로 끝나면 숨김
+      const arrow = d => `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`;
+      pager.hidden = pages <= 1;
+      pager.innerHTML = pages <= 1 ? '' :
+        `<button type="button" class="plist__page plist__page--arrow" data-page="${page - 1}" aria-label="이전 페이지"${page === 1 ? ' disabled' : ''}>${arrow('M7.5 2.5L4 6l3.5 3.5')}</button>` +
+        Array.from({ length: pages }, (_, i) => i + 1).map(n =>
+          `<button type="button" class="plist__page" data-page="${n}"${n === page ? ' aria-current="page"' : ''}>${n}</button>`).join('') +
+        `<button type="button" class="plist__page plist__page--arrow" data-page="${page + 1}" aria-label="다음 페이지"${page === pages ? ' disabled' : ''}>${arrow('M4.5 2.5L8 6l-3.5 3.5')}</button>`;
       pmap.classList.toggle('is-filtered', region !== '전체');
       [...areas, ...pins].forEach(el => el.classList.toggle('is-on', el.dataset.region === region));
       pins.forEach(g => g.setAttribute('aria-pressed', g.dataset.region === region));
       zoomTo(region);
     }
-    const pick = r => { region = region === r ? '전체' : r; shown = PAGE; render(); };
+    const pick = r => { region = region === r ? '전체' : r; page = 1; render(); };
     pmap.addEventListener('click', e => { const el = e.target.closest('[data-region]'); if (el) pick(el.dataset.region); });
     pmap.addEventListener('keydown', e => {
       const g = e.target.closest('.pmap__pin');
       if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.region); }
     });
-    resetBtn.addEventListener('click', e => { e.stopPropagation(); region = '전체'; shown = PAGE; render(); });
+    resetBtn.addEventListener('click', e => { e.stopPropagation(); region = '전체'; page = 1; render(); });
     // 지도 위 지역이나 목록의 행에 올리면 그 지역을 살짝 강조
     const hint = r => [...areas, ...pins].forEach(el => el.classList.toggle('is-hint', !!r && el.dataset.region === r));
     pmap.addEventListener('mouseover', e => { const el = e.target.closest('[data-region]'); hint(el && el.dataset.region); });
     pmap.addEventListener('mouseleave', () => hint(null));
     rows.addEventListener('mouseover', e => { const tr = e.target.closest('tr'); hint(tr && tr.dataset.region); });
     rows.addEventListener('mouseleave', () => hint(null));
-    search.addEventListener('input', () => { shown = PAGE; render(); });
-    moreBtn.addEventListener('click', () => { shown += PAGE; render(); });
-    foldBtn.addEventListener('click', () => { shown = PAGE; render(); scrollToEl($('#list')); });
+    search.addEventListener('input', () => { page = 1; render(); });
+    // 페이지를 넘기면 목록 머리가 화면 위로 가려져 있을 때만 그 자리로 올려 줌
+    pager.addEventListener('click', e => {
+      const b = e.target.closest('[data-page]');
+      if (!b || b.disabled || +b.dataset.page === page) return;
+      page = +b.dataset.page; render();
+      const tools = $('.plist__tools');
+      if (tools.getBoundingClientRect().top < offset()) scrollToEl(tools);
+    });
     const q0 = new URLSearchParams(location.search).get('q');
     if (q0) search.value = q0;
     render();
