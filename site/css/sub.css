@@ -9,33 +9,46 @@
    큰 한글 제목은 왼쪽, 바로가기는 같은 줄 오른쪽(제목 아래 선 위)에 놓고,
    스크롤하면 바로가기만 메뉴 아래에 흰 띠로 붙음 */
 .pagehead { padding-top: 62px; border-bottom: 1px solid var(--line); background: var(--navy-soft); }   /* 아주 연한 남색 기운의 회색 */
-.pagehead__inner { display: flex; flex-direction: column; align-items: flex-start; padding-top: 80px; padding-bottom: 116px;   /* 아래 61px는 탭 줄 자리(탭이 위로 겹쳐 올라옴), 제목과 탭 사이 55px */ }
+.pagehead__inner { display: flex; flex-direction: column; align-items: flex-start; padding-top: 80px; padding-bottom: 64px; }
 .pagehead__title { font-family: var(--kr); font-weight: 500; font-size: 68px; line-height: 1.1; letter-spacing: -2.6px; color: #a9aec4; }   /* 배경(#f3f4f7)과 같은 계열로 진하게, 마침표 사각형도 같은 색 */
 .pagehead__title .sq-dot { background: currentColor; }
 .pagehead__inner > * { opacity: 0; transform: translateY(20px); animation: riseIn .9s var(--ease-out) forwards; }
 
 
+/* 본문 왼쪽 세로 메뉴(SNB): 섹션 띠는 화면 끝까지 그대로, 내용만 메뉴 폭만큼 오른쪽으로 */
+.sublayout { position: relative; --snb: 184px; --snb-gap: 72px; }
 .subtabs {
-  position: sticky; top: 62px; z-index: 40; margin-top: -61px; pointer-events: none;
-  background: #fff; border-bottom: 1px solid var(--line); transition: background-color .3s;   /* 탭 줄은 색 없이 흰 바탕, 연한 색은 제목 부분에만 */
+  position: absolute; z-index: 5; top: 0; bottom: 0; width: var(--snb);
+  left: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)));
+  padding: 140px 0; pointer-events: none;
 }
-.subtabs.is-stuck { background: rgba(255,255,255,.96); border-bottom-color: var(--line); }
-.subtabs__inner { display: flex; justify-content: flex-start; gap: 32px; height: 60px; align-items: stretch; overflow-x: auto; scrollbar-width: none; }
-.subtabs__inner { opacity: 0; animation: riseIn .9s var(--ease-out) .2s forwards; }
+.subtabs__inner {
+  position: sticky; top: 112px; pointer-events: auto; display: flex; flex-direction: column;
+  border-top: 2px solid var(--navy); background: #fff;
+  opacity: 0; animation: riseIn .9s var(--ease-out) .2s forwards;
+}
 .subtabs a {
-  pointer-events: auto; position: relative; display: flex; align-items: center; white-space: nowrap; font-size: 15px; font-weight: 500; color: var(--gray);
-  transition: color .25s;
+  position: relative; z-index: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 14px 16px; border-bottom: 1px solid var(--line);
+  font-size: 15px; font-weight: 500; color: var(--gray); white-space: nowrap; transition: color .3s var(--ease);
+}
+/* 지금 보는 섹션은 남색 사각형이 칠해지듯 차오르고 글자는 흰색 */
+.subtabs a::before {
+  content: ''; position: absolute; inset: 0 0 -1px; z-index: -1; background: var(--navy);
+  transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease);
 }
 .subtabs a::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--navy);
-  transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
+  content: ''; width: 6px; height: 6px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: 0; transition: opacity .3s;
 }
 .subtabs a:hover { color: var(--navy); }
-.subtabs a.is-on { color: var(--navy); }
-.subtabs a.is-on::after { transform: scaleX(1); }
+.subtabs a.is-on { color: #fff; }
+.subtabs a.is-on::before { transform: scaleX(1); transform-origin: left; }
+.subtabs a.is-on::after { opacity: 1; }
+.sublayout .sec > .container { padding-left: calc(var(--pad) + var(--snb) + var(--snb-gap)); }
 
 /* ---------- 공통 섹션 ---------- */
-.sec { padding: 140px 0; scroll-margin-top: 122px; }
+.sec { padding: 140px 0; scroll-margin-top: 62px; }
 .sec + .sec { border-top: 1px solid var(--line); }
 .sec--tint { background: #f6f7fa; border-top: 0 !important; }
 .sec--tint + .sec { border-top: 0; }
@@ -252,8 +265,8 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
    협력 기업
    ========================================================= */
 /* 지도 + 목록: 왼쪽 지도는 스크롤해도 따라오고, 오른쪽에 목록 */
-.plist__grid { display: grid; grid-template-columns: 360px 1fr; gap: 80px; align-items: start; }
-.pmap { position: sticky; top: 146px; }
+.plist__grid { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: start; }   /* 지도는 원래 크기, 표는 칸 폭을 정해 촘촘하게 */
+.pmap { position: sticky; top: 112px; }
 .pmap__svg { display: block; width: 100%; height: auto; overflow: hidden; }
 /* 지역을 고르면 그 지역으로 확대 (sub.js가 transform을 바꿈). 경계선 굵기는 확대해도 그대로 */
 .pmap__areas { transform-origin: 0 0; }
@@ -285,7 +298,11 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .plist__count { font-size: 15px; color: var(--gray); }
 .plist__count b { font-family: var(--en); font-weight: 500; color: var(--navy); font-size: 18px; }
 .plist .ptable { margin-top: 14px; border-top: 1px solid var(--black); font-size: 15px; }
-.plist .ptable td { padding: 16px 10px; }
+.plist .ptable td { padding: 16px 8px; }
+.plist .ptable { table-layout: fixed; width: 100%; }
+.plist .ptable th:nth-child(1) { width: 52px; }
+.plist .ptable th:nth-child(2) { width: 30%; }
+.plist .ptable th:nth-child(3) { width: 128px; }
 .plist .ptable tr { transition: background-color .2s; }
 .plist .ptable tr:hover td { background: #f6f7fa; }
 .plist .ptable td a { color: inherit; }

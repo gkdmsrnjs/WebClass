@@ -6,13 +6,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tabsBar = $('.subtabs');
-  const offset = () => 62 + (tabsBar ? tabsBar.offsetHeight : 0);
-  // 바로가기가 메뉴 아래에 붙으면 흰 띠 배경을 깔아 줌 (붙기 전에는 제목 오른쪽에 투명하게)
-  if (tabsBar) {
-    const onStick = () => tabsBar.classList.toggle('is-stuck', tabsBar.getBoundingClientRect().top <= 62.5 && scrollY > 0);
-    addEventListener('scroll', onStick, { passive: true });
-    onStick();
-  }
+  const offset = () => 62;   // 상단 메뉴 높이(세로 메뉴는 본문 옆이라 빼지 않음)
 
   /* ---------- 부드러운 이동 (상단 메뉴 + 바로가기 띠 높이만큼 띄워서) ---------- */
   function scrollToEl(el) {
