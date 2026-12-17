@@ -523,16 +523,16 @@
     { t: '바닥재 (바닥 포장)', d: '기술 공법', go: () => goTech('floor') },
     { t: '에어레카 AI 외벽 진단', d: '기술 공법', go: () => goTech('airreka') },
     { t: '에어레카 PROJECT 50 · 무료 AI 진단 신청', d: '이벤트', go: () => { scrollToEl(contact); presetForm({ type: 'project50' }); } },
-    { t: '특허 및 인증 21건', d: '특허·인증', go: () => scrollToEl($('#patents')) },
+    { t: '특허 및 인증 21건', d: '특허, 인증', go: () => scrollToEl($('#patents')) },
     { t: '시공 전후 비교 체험', d: '시공 전후', go: () => scrollToEl($('#before-after')) },
-    { t: '협약사 모집 · 협약 문의', d: '협력 기업', go: () => { scrollToEl(contact); presetForm({ type: 'partner' }); } },
+    { t: '협약사 모집, 협약 문의', d: '협력 기업', go: () => { scrollToEl(contact); presetForm({ type: 'partner' }); } },
     { t: '협약사 리스트 92곳', d: '협력 기업', go: () => openPartners() },
-    { t: '시공 상담·견적 · 1599-7041', d: '상담 문의', go: () => scrollToEl(contact) },
-    { t: '회사 소개 · CEO 인사말 · 비전', d: '회사 소개', go: () => { location.href = 'about.html'; } },
+    { t: '시공 상담, 견적 · 1599-7041', d: '상담 문의', go: () => scrollToEl(contact) },
+    { t: '회사 소개, CEO 인사말, 비전', d: '회사 소개', go: () => { location.href = 'about.html'; } },
     { t: '연혁', d: '회사 소개', go: () => { location.href = 'about.html#history'; } },
-    { t: 'ESG 경영 · 사랑의 파란우산', d: '회사 소개', go: () => { location.href = 'about.html#esg'; } },
-    { t: '오시는 길 · 본사 · 제2공장', d: '회사 소개', go: () => { location.href = 'about.html#location'; } },
-    { t: '루프가드 · 월터가드 · 펜터가드 · 로드가드 · 폴리우레아 공법', d: '기술공법', go: () => { location.href = 'tech.html'; } },
+    { t: 'ESG 경영, 사랑의 파란우산', d: '회사 소개', go: () => { location.href = 'about.html#esg'; } },
+    { t: '오시는 길, 본사, 제2공장', d: '회사 소개', go: () => { location.href = 'about.html#location'; } },
+    { t: '루프가드, 월터가드, 펜터가드, 로드가드, 폴리우레아 공법', d: '기술공법', go: () => { location.href = 'tech.html'; } },
     { t: '자주 묻는 질문 (FAQ)', d: '기술공법', go: () => { location.href = 'tech.html#faq'; } },
     ...cards.map(c => ({ t: $('.cert__name', c).textContent, d: $('.cert__kind', c).textContent, go: () => showCert(c) })),
     ...partners.map(p => ({ t: p[1], d: `협약사 · ${p[0]}`, go: () => openPartners(p[1]) }))
@@ -609,7 +609,7 @@
     msg.className = 'form__msg ' + (ok ? 'is-ok' : 'is-error');
     if (!ok) { msg.textContent = '* 표시 항목과 개인정보 수집 동의를 확인해 주세요.'; return; }
     const label = form.querySelector('input[name="type"]:checked + span').textContent;
-    msg.textContent = `[${label}] 접수 화면 예시입니다. 실제 운영 시 담당자가 확인 후 연락드립니다. (시연용 화면이라 입력 내용은 전송·저장되지 않습니다)`;
+    msg.textContent = `[${label}] 접수 화면 예시입니다. 실제 운영 시 담당자가 확인 후 연락드립니다. (시연용 화면이라 입력 내용은 전송되거나 저장되지 않습니다)`;
     form.reset();
     syncSubmit();
     partSelect.classList.remove('has-value');

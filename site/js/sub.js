@@ -1,5 +1,5 @@
 /* ㈜펜테크 하위 페이지 공통 인터랙션 (회사 소개 / 기술공법 및 사례 / 협력 기업)
-   메인(main.js)과 같은 메뉴·검색·등장 효과를 쓰고, 페이지마다 필요한 기능은 요소가 있을 때만 켬 */
+   메인(main.js)과 같은 메뉴, 검색, 등장 효과를 쓰고, 페이지마다 필요한 기능은 요소가 있을 때만 켬 */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -286,8 +286,8 @@
       { t: 'CEO 인사말', d: '회사 소개', u: 'about.html#ceo' },
       { t: '비전', d: '회사 소개', u: 'about.html#vision' },
       { t: '연혁', d: '회사 소개', u: 'about.html#history' },
-      { t: 'ESG 경영 · 사랑의 파란우산', d: '회사 소개', u: 'about.html#esg' },
-      { t: '오시는 길 · 본사 · 제2공장', d: '회사 소개', u: 'about.html#location' },
+      { t: 'ESG 경영, 사랑의 파란우산', d: '회사 소개', u: 'about.html#esg' },
+      { t: '오시는 길, 본사, 제2공장', d: '회사 소개', u: 'about.html#location' },
       { t: '루프가드 지붕방수', d: '기술공법', u: 'tech.html#roof' },
       { t: '월터가드 외벽보수/방수', d: '기술공법', u: 'tech.html#wall' },
       { t: '펜터가드 지하주차장 바닥', d: '기술공법', u: 'tech.html#floor' },
@@ -300,7 +300,7 @@
       { t: '협약사 리스트 92곳', d: '협력 기업', u: 'partners.html#list' },
       { t: '협약 문의', d: '협력 기업', u: 'index.html?type=partner#contact' },
       { t: '무료 AI 진단 (PROJECT 50)', d: '상담 문의', u: 'index.html?type=project50#contact' },
-      { t: '시공 상담·견적 · 1599-7041', d: '상담 문의', u: 'index.html?type=estimate#contact' },
+      { t: '시공 상담, 견적 · 1599-7041', d: '상담 문의', u: 'index.html?type=estimate#contact' },
       ...partners.map(p => ({ t: p[1], d: `협약사 · ${p[0]}`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
     ];
     const KEYS = ['지붕방수', '외벽', '바닥', '에어레카', '연혁', 'ESG', '협약사'];
