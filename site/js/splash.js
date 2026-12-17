@@ -5,9 +5,13 @@
    - <body> 바로 뒤에서 불러와야 메인 화면이 먼저 번쩍 보이지 않음 */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) return;
-  try {   // 사이트 안 다른 페이지에서 왔으면 건너뜀 (새로 열기, 새로고침은 재생)
+  try {   // 펜테크 사이트(site/) 안 다른 페이지에서 왔으면 건너뜀
+          // 새로 열기, 새로고침, 첫 주소(/)에서 넘어온 경우는 재생
+    const root = new URL('../', document.currentScript.src).pathname;   // 예: /site/
+    const page = p => p.replace(/index\.html$/, '');
     const ref = document.referrer && new URL(document.referrer);
-    if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) return;
+    if (ref && ref.origin === location.origin && ref.pathname.startsWith(root) &&
+        page(ref.pathname) !== page(location.pathname)) return;
   } catch (e) {}
 
   const EN = document.documentElement.lang === 'en';
