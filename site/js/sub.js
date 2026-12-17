@@ -180,7 +180,7 @@
 
   /* ---------- 숫자 롤링 (메인과 같은 슬롯머신 효과) ---------- */
   $$('[data-roll]').forEach(el => {
-    const val = el.dataset.roll, unit = EN ? '' : (el.dataset.unit || '');   // 영문은 숫자만
+    const val = el.dataset.roll, unit = EN ? ({ '초': ' sec', '%': '%' }[el.dataset.unit] || '') : (el.dataset.unit || '');   // 영문은 숫자만
     const digits = [...val];
     el.innerHTML = `<span class="sr-only">${val}${unit}</span>` +
       digits.map((d, i) => `<span class="roll" aria-hidden="true"><span class="roll__size">${d}</span><span class="roll__col">${

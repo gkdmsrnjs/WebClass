@@ -159,7 +159,7 @@
   .mk__lb { font-size: 14px; }
   .mk__lb small { display: none; }
 
-  .tech-sec__top, .tech-sec__grid, .floor-pair { grid-template-columns: 1fr; gap: 48px; }
+  .tech-sec__top, .tech-sec__grid, .floor-pair { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .tk-block { margin-top: 88px; }
   .tk-h__t { font-size: 26px; }
   .tk-why, .tk-photos, .tk-specs { grid-template-columns: repeat(2, 1fr); }
@@ -410,4 +410,6 @@ html[lang="en"] .tech__name { font-size: min(84px, 5.4vw); letter-spacing: -2.4p
 @media (max-width: 768px) {
   html[lang="en"] .tech__name { font-size: 28px; letter-spacing: -.8px; }
   html[lang="en"] .certs .chips { flex-wrap: wrap; }
+  .pill { white-space: normal; max-width: 100%; text-align: left; }   /* 긴 버튼 글자는 두 줄로 */
+  .pill__icon { flex: none; }
 }

@@ -256,7 +256,7 @@
 
   /* ---------- 5. 숫자 롤링 (슬롯머신처럼 굴러가다 딱 멈춤) ---------- */
   $$('[data-roll]').forEach(el => {
-    const val = el.dataset.roll, unit = EN ? '' : (el.dataset.unit || '');   // 영문은 숫자만
+    const val = el.dataset.roll, unit = EN ? ({ '초': ' sec', '%': '%' }[el.dataset.unit] || '') : (el.dataset.unit || '');   // 영문은 숫자만
     const digits = [...val];
     el.innerHTML = `<span class="sr-only">${val}${unit}</span>` +
       digits.map((d, i) => `<span class="roll" aria-hidden="true"><span class="roll__size">${d}</span><span class="roll__col">${
