@@ -332,57 +332,63 @@
   }, { threshold: 0.5 }).observe($('.tech'));
   $$('a[data-tech]').forEach(a => a.addEventListener('click', () => { stopAuto(); setTech(a.dataset.tech); }));
 
-  /* ---------- 8. 시공 전후 비교: 세로선을 밀어서 비교 ---------- */
-  // 화면에 들어오면 첫 창문 기둥 옆(16%)에서 출발해 벽을 훑고 가운데에 멈춤.
-  // 그다음엔 마우스를 따라가거나(데스크톱) 끌어서(터치) 옮김. 키보드는 ← → 로 이동
+  /* ---------- 8. 시공 전후 비교: 세로선을 끌어서 비교 ---------- */
+  // 선은 첫 창문 기둥 옆(16%)에 서서 '움찔움찔' 끌어 보라는 신호를 보냄.
+  // 클릭한 채로 끌어야만 움직임(키보드는 ← →). 85% 이상 당기면 라벨이 '시공 후'로 바뀜
   const stage = $('#baStage');
+  const baChip = $('#baChip');
   const BA_START = 16;
-  let baX = BA_START, baIntro = null, baReady = false, baDown = false;
+  const CHIP_BEFORE = '시공 전&nbsp;&nbsp;/&nbsp;&nbsp;층간 균열, 빗물 침투 흔적';
+  const CHIP_AFTER = '시공 후&nbsp;&nbsp;/&nbsp;&nbsp;방수막 형성, 빗물 흘러내림';
+  let baX = BA_START, baDown = false, baTouched = false, baAfter = false, baWiggle = null, chipT;
   function setBa(x) {
     baX = Math.min(100, Math.max(0, x));
     stage.style.setProperty('--x', baX + '%');
     stage.setAttribute('aria-valuenow', Math.round(baX));
+    const after = baX >= 85;                  // 85% 이상 당기면 시공 후
+    if (after !== baAfter) {
+      baAfter = after;
+      clearTimeout(chipT);
+      baChip.classList.add('is-swap');
+      chipT = setTimeout(() => {
+        baChip.innerHTML = after ? CHIP_AFTER : CHIP_BEFORE;
+        baChip.classList.toggle('is-after', after);
+        baChip.classList.remove('is-swap');
+      }, 200);
+    }
   }
   const pctAt = e => { const r = stage.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
-  function playIntro() {
-    // 16% → 78% → 50%: 한 번 쭉 훑어서 차이를 보여 준 뒤 가운데에 정착
-    const keys = [[0, BA_START], [1500, 78], [2400, 50]];
-    const ease = t => 1 - Math.pow(1 - t, 3);
-    const t0 = performance.now();
-    const step = now => {
-      const t = now - t0;
-      let i = 1; while (i < keys.length - 1 && t > keys[i][0]) i++;
-      const [ta, xa] = keys[i - 1], [tb, xb] = keys[i];
-      const k = Math.min(1, Math.max(0, (t - ta) / (tb - ta)));
-      setBa(xa + (xb - xa) * ease(k));
-      if (t < keys[keys.length - 1][0]) baIntro = requestAnimationFrame(step);
-      else { baIntro = null; baReady = true; }
-    };
-    baIntro = requestAnimationFrame(step);
+
+  // 움찔움찔: 2.6초마다 오른쪽으로 두 번 톡톡 밀렸다 돌아옴 (사용자가 만지기 전까지만)
+  function wiggle(now) {
+    const t = now % 2600;
+    const bump = t < 700 ? Math.sin(Math.PI * (t % 350) / 350) * (t < 350 ? 2.6 : 1.6) : 0;
+    setBa(BA_START + bump);
+    baWiggle = requestAnimationFrame(wiggle);
   }
-  const stopIntro = () => { if (baIntro) cancelAnimationFrame(baIntro); baIntro = null; baReady = true; };
+  const stopWiggle = () => { cancelAnimationFrame(baWiggle); baWiggle = null; baTouched = true; };
   setBa(BA_START);
-  if (reduce) { setBa(50); baReady = true; }
-  else {
-    const baIO = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { baIO.disconnect(); setTimeout(playIntro, 300); }
-    }, { threshold: 0.55 });
-    baIO.observe(stage);
+  if (!reduce) {
+    new IntersectionObserver(([e]) => {
+      if (baTouched) return;
+      if (e.isIntersecting && !baWiggle) baWiggle = requestAnimationFrame(wiggle);
+      if (!e.isIntersecting && baWiggle) { cancelAnimationFrame(baWiggle); baWiggle = null; setBa(BA_START); }
+    }, { threshold: 0.4 }).observe(stage);
   }
-  stage.addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse' ? baReady || baDown : baDown) setBa(pctAt(e));
-  });
+
   stage.addEventListener('pointerdown', e => {
-    stopIntro(); baDown = true; stage.classList.add('is-down');
+    if (e.button !== 0) return;
+    stopWiggle(); baDown = true; stage.classList.add('is-down');
     stage.setPointerCapture(e.pointerId); setBa(pctAt(e));
   });
+  stage.addEventListener('pointermove', e => { if (baDown) setBa(pctAt(e)); });
   const baUp = () => { baDown = false; stage.classList.remove('is-down'); };
   stage.addEventListener('pointerup', baUp);
   stage.addEventListener('pointercancel', baUp);
   stage.addEventListener('keydown', e => {
     const d = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key];
     if (d === undefined) return;
-    e.preventDefault(); stopIntro(); setBa(baX + d);
+    e.preventDefault(); stopWiggle(); setBa(baX + d);
   });
 
   // 빗줄기: 선 왼쪽(시공 후)은 밝게 흘러내리고, 오른쪽(시공 전)은 흐리게 스며듦

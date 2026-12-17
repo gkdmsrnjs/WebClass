@@ -392,9 +392,10 @@ address { font-style: normal; }
 .ba__stage:hover .ba__knob, .ba__stage.is-down .ba__knob { transform: translate(-50%, -50%) scale(1.1); }
 .ba__chip {
   position: absolute; top: 29px; background: #fff; color: var(--black); border-radius: 999px; padding: 7px 14px; font-size: 15px; white-space: pre;
-  z-index: 3; pointer-events: none;
+  z-index: 3; pointer-events: none; transition: opacity .25s, transform .25s var(--ease-out);
 }
-.ba__chip--left { left: var(--pad); }
+.ba__chip.is-swap { opacity: 0; transform: translateY(-6px); }
+.ba__chip.is-after { background: var(--navy); color: #fff; }
 .ba__chip--right { right: var(--pad); }
 
 /* ================= 협약사 모집 ================= */
