@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>협력 기업 | ㈜펜테크</title>
+  <meta name="description" content="전국 92곳 펜테크 협약 시공사 리스트와 협약 문의">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sub.css">
+</head>
+<body class="page-partners">
+
+  <!-- ===== 상단 메뉴 (메인과 동일) ===== -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="펜테크 홈">
+        <img src="images/logo.svg" alt="PENTECH" width="22" height="16">
+      </a>
+      <nav class="nav__menu" aria-label="주 메뉴">
+        <a href="about.html">회사 소개</a>
+        <a href="tech.html">기술공법 및 사례</a>
+        <a href="partners.html" aria-current="page">협력 기업</a>
+      </nav>
+      <div class="nav__icons">
+        <a href="https://www.pentech.kr/eng/" target="_blank" rel="noopener" class="nav__icon nav__lang" aria-label="English (새 창)" data-tip="ENGLISH"><img src="images/language.svg" alt="" width="22" height="22"></a>
+        <a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener" class="nav__icon" aria-label="E-카탈로그·시방서 다운로드 (새 창)" data-tip="E-카탈로그·시방서"><img src="images/store.svg" alt="" width="22" height="22"></a>
+        <button type="button" class="nav__icon" id="searchOpen" aria-label="검색" data-tip="검색"><img src="images/search.svg" alt="" width="22" height="22"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== 대표 이미지 ===== -->
+    <section class="subhero" style="--img:url('../images/hero1.jpg')">
+      <div class="subhero__bg" aria-hidden="true"></div>
+      <div class="container subhero__inner">
+        <p class="subhero__crumb"><a href="index.html">홈</a><span aria-hidden="true">/</span><span>협력 기업</span></p>
+        <p class="eyebrow">PARTNERS</p>
+        <h1 class="subhero__title">전국 92곳의 협약사가<br>펜테크와 함께합니다</h1>
+        <p class="subhero__lead">서울·경기부터 부산·경남까지. 가까운 지역의 협약사를 찾아 바로 연락해 보세요.</p>
+      </div>
+    </section>
+
+    <nav class="subtabs" aria-label="협력 기업 바로가기">
+      <div class="container subtabs__inner">
+        <a href="#regions">지역별 현황</a>
+        <a href="#list">협약사 리스트</a>
+        <a href="#join">협약 문의</a>
+      </div>
+    </nav>
+
+    <!-- ===== 01 지역별 현황 ===== -->
+    <section class="sec" id="regions">
+      <div class="container regions">
+        <div class="reveal">
+          <p class="eyebrow">NETWORK</p>
+          <h2 class="title-56">함께 성장해 온<br>협력 파트너들</h2>
+          <p class="sec__desc" style="justify-self:start;margin-top:24px">지역 막대를 누르면 그 지역 협약사만 리스트에 보여 드립니다.</p>
+          <div class="facts facts--3" style="margin-top:56px;grid-template-columns:repeat(2,1fr)">
+            <div class="fact"><p class="fact__num" data-roll="92" data-unit="곳">92곳</p><p class="fact__label">협약 시공사</p></div>
+            <div class="fact"><p class="fact__num" data-roll="12" data-unit="개">12개</p><p class="fact__label">광역 시·도</p></div>
+          </div>
+        </div>
+        <div class="regions__bars reveal" id="regionBars" role="group" aria-label="지역별 협약사 수, 누르면 그 지역만 보기"></div>
+      </div>
+    </section>
+
+    <!-- ===== 02 협약사 리스트 ===== -->
+    <section class="sec sec--tint plist" id="list">
+      <div class="container">
+        <div class="sec__head">
+          <div><p class="eyebrow">LIST</p><h2 class="title-56">협약사 리스트</h2></div>
+          <p class="sec__desc">협약사명이나 주소로 찾을 수 있습니다. 전화번호를 누르면 바로 걸 수 있어요.</p>
+        </div>
+        <div class="sec__body">
+          <div class="plist__tools">
+            <div class="chips chips--wrap" id="plistChips"></div>
+            <input type="search" class="plist__search" id="plistSearch" placeholder="협약사명·주소 검색" aria-label="협약사 검색">
+          </div>
+          <p class="plist__count" id="plistCount" aria-live="polite"></p>
+          <table class="ptable">
+            <thead><tr><th>지역</th><th>협약사명</th><th>전화번호</th><th>주소</th></tr></thead>
+            <tbody id="plistRows"></tbody>
+          </table>
+          <p class="plist__empty" id="plistEmpty" hidden>검색 결과가 없습니다. 다른 이름이나 지역으로 찾아보세요.</p>
+          <div class="plist__more" id="plistMore"><button type="button" class="pill pill--outline">더 보기</button></div>
+          <p class="plist__src">출처: 펜테크 홈페이지 협약사 리스트 (pentech.kr)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 협약 문의 ===== -->
+    <section class="sec" id="join">
+      <div class="container">
+        <div class="sec__head">
+          <div><p class="eyebrow">PARTNERSHIP</p><h2 class="title-56">지속가능한 상생을 위한<br>협력 파트너를 기다립니다</h2></div>
+          <p class="sec__desc">펜테크는 공정한 계약과 기술 공유로 협력사와 함께 성장합니다. 펜테크 공법으로 시공하고 싶은 업체라면 협약을 문의해 주세요.</p>
+        </div>
+        <div class="cards sec__body">
+          <div class="card card--hover reveal"><span class="card__no">01</span><p class="card__title">공정한 계약</p><p class="card__text">ESG 경영의 하나로 협력사 상생과 공정 계약을 원칙으로 삼고 있습니다.</p></div>
+          <div class="card card--hover reveal"><span class="card__no">02</span><p class="card__title">검증된 공법</p><p class="card__text">특허와 환경표지 인증을 받은 루프가드·월터가드·펜터가드 등 펜테크 공법을 함께 씁니다.</p></div>
+          <div class="card card--hover reveal"><span class="card__no">03</span><p class="card__title">함께 만드는 기준</p><p class="card__text">2023년 50개 업체가 참여한 ‘K-방수 선포식’처럼, 방수 업계의 기준을 함께 높여 갑니다.</p></div>
+        </div>
+
+        <p class="steps__title">협약 문의 순서</p>
+        <ol class="steps" style="--n:3">
+          <li class="step"><b>문의 남기기</b><p>담당자명, 업체명, 연락처, 이메일과 문의 내용을 적어 주세요</p></li>
+          <li class="step"><b>담당자 연락</b><p>펜테크 담당자가 내용을 확인하고 연락드립니다</p></li>
+          <li class="step"><b>협약 상담</b><p>시공 지역과 분야, 협약 조건을 함께 협의합니다</p></li>
+        </ol>
+        <div class="tech-sec__ctas">
+          <a href="index.html?type=partner#contact" class="pill pill--black">협약 문의하기 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="tel:15997041" class="pill pill--outline">전화 문의 1599-7041</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 상담 띠 ===== -->
+    <section class="cta" style="--img:url('../images/tech_roof.jpg')">
+      <div class="cta__bg" aria-hidden="true"></div>
+      <div class="container cta__inner">
+        <div><p class="eyebrow">CONTACT</p><h2 class="title-44">가까운 협약사가 없어도<br>펜테크가 직접 안내해 드립니다</h2><p class="sub">시공 상담을 남겨 주시면 담당자가 현장에 맞게 안내해 드립니다.</p></div>
+        <div class="cta__btns">
+          <a href="index.html?type=partner#contact" class="pill pill--outline">협약 문의</a>
+          <a href="index.html?type=estimate#contact" class="pill pill--white">시공 상담 신청 <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 상담 배지 -->
+  <a href="index.html?type=estimate#contact" class="consult-badge is-fixed is-hidden" id="consultBadge">
+    <span>시공 상담<br>신청하기</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5L10.5 3.5M10.5 9V3.5H5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <!-- ===== 푸터 (메인과 동일) ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <img src="images/logo_footer.svg" alt="PENTECH 펜테크" width="142" height="36">
+        <div class="footer__menus">
+          <div><p class="footer__h">기술공법과 사례</p><a href="tech.html#roof">지붕 방수</a><a href="tech.html#wall">외벽 보수/방수</a><a href="tech.html#floor">바닥 포장</a><a href="tech.html#airreka">에어레카 AI 진단</a><a href="index.html#patents">특허 및 인증</a></div>
+          <div><p class="footer__h">회사소개</p><a href="about.html#ceo">CEO 인사말</a><a href="about.html#overview">회사소개</a><a href="about.html#history">연혁</a><a href="about.html#vision">회사비전</a><a href="about.html#esg">ESG 경영</a></div>
+          <div><p class="footer__h">협력 기업</p><a href="partners.html#list">협약사 리스트</a><a href="index.html?type=partner#contact">협약 문의</a></div>
+          <div><p class="footer__h">상담 문의</p><a href="index.html?type=estimate#contact">시공 상담·견적</a><a href="tech.html#faq">자주 묻는 질문</a><a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener">시방서 다운로드</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>Copyright 펜테크. All rights reserved.</p>
+        <address>
+          <span><b>본사 &amp; 기업부설연구소</b>인천광역시 서해구 보도진로 73번길 10</span>
+          <span><b>제2공장</b>인천광역시 서해구 백범로 810번길 27-1</span>
+          <span><b>고객문의</b>1599-7041</span>
+        </address>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 검색 -->
+  <div class="modal modal--search" id="searchModal" role="dialog" aria-modal="true" aria-label="사이트 검색" hidden>
+    <div class="modal__dim" data-close></div>
+    <div class="modal__panel">
+      <div class="search__bar">
+        <img src="images/search.svg" alt="" width="22" height="22">
+        <input type="search" id="searchInput" placeholder="공법, 연혁, 협약사 등을 검색해 보세요" aria-label="검색어">
+        <button type="button" class="modal__close" data-close aria-label="닫기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="search__keys" id="searchKeys"></div>
+      <ul class="search__results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <script src="js/partners.js"></script>
+  <script src="js/sub.js"></script>
+</body>
+</html>

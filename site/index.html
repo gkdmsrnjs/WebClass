@@ -1,387 +1,1087 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>㈜펜테크 | 경험에 데이터를 더하다</title>
-  <meta name="description" content="지붕 방수, 외벽 보수·방수, 바닥 포장, 에어레카 AI 외벽 진단. 펜테크 상담·견적 문의 1599-7041">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="images/logo.svg">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-  <!-- ===== 상단 메뉴 ===== -->
-  <header class="nav" id="top">
-    <div class="nav__inner">
-      <a href="#top" class="nav__logo" id="logoTop" aria-label="펜테크 홈, 맨 위로">
-        <img src="images/logo.svg" alt="PENTECH" width="22" height="16">
-      </a>
-      <nav class="nav__menu" aria-label="주 메뉴">
-        <a href="#about">회사 소개</a>
-        <a href="#expertise">기술공법 및 사례</a>
-        <a href="#partnership">협력 기업</a>
-      </nav>
-      <div class="nav__icons">
-        <a href="https://www.pentech.kr/eng/" target="_blank" rel="noopener" class="nav__icon nav__lang" aria-label="English (새 창)" data-tip="ENGLISH"><img src="images/language.svg" alt="" width="22" height="22"></a>
-        <a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener" class="nav__icon" aria-label="E-카탈로그·시방서 다운로드 (새 창)" data-tip="E-카탈로그·시방서"><img src="images/store.svg" alt="" width="22" height="22"></a>
-        <button type="button" class="nav__icon" id="searchOpen" aria-label="검색" data-tip="검색"><img src="images/search.svg" alt="" width="22" height="22"></button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- ===== 01 히어로 (자동 슬라이드) ===== -->
-    <section class="hero" aria-label="주요 소식">
-      <div class="hero__slides">
-        <article class="hero__slide is-active" data-index="0">
-          <video class="hero__bg" src="videos/hero1.mp4" poster="videos/hero1-poster.jpg" muted playsinline preload="auto" aria-label="코엑스 Korea Build Week 2025 펜테크 부스 현장"></video>
-          <div class="hero__title">
-            <h2>Korea Build Week 2025</h2>
-            <p>코엑스 전시 현장, 펜테크 부스 영상</p>
-            <a href="https://www.youtube.com/watch?v=4pfsYcn83pU" target="_blank" rel="noopener" class="hero__more" aria-label="Korea Build Week 2025 영상 유튜브에서 보기 (새 창)">VIEW MORE <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </article>
-        <article class="hero__slide" data-index="1">
-          <video class="hero__bg" src="videos/hero2.mp4" poster="videos/hero2-poster.jpg" muted playsinline preload="auto" aria-label="에어레카 PROJECT 50 이벤트"></video>
-          <div class="hero__title">
-            <h2>에어레카 PROJECT 50</h2>
-            <p>AI 외벽 균열 진단 무료 서비스, 50개 단지 한정 선정</p>
-            <a href="https://www.youtube.com/watch?v=XQ4YYhC5gVc" target="_blank" rel="noopener" class="hero__more" aria-label="에어레카 PROJECT 50 영상 유튜브에서 보기 (새 창)">VIEW MORE <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </article>
-        <article class="hero__slide" data-index="2">
-          <video class="hero__bg" src="videos/hero3.mp4" poster="videos/hero3-poster.jpg" muted playsinline preload="auto" aria-label="방수 도장된 아파트 옥상, 외벽 보수, 지하주차장 바닥 시공 장면"></video>
-          <div class="hero__title">
-            <h2>지붕부터 바닥까지, 부위별 공법</h2>
-            <p>지붕 방수, 외벽 보수/방수, 바닥 포장</p>
-            <a href="https://www.youtube.com/watch?v=JEzi6P0wnTM" target="_blank" rel="noopener" class="hero__more" aria-label="부위별 공법 영상 유튜브에서 보기 (새 창)" data-yt-cuts='[[0,"JEzi6P0wnTM"],[5.3,"hbvS1plrwv0"]]'>VIEW MORE <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </article>
-        <article class="hero__slide" data-index="3">
-          <video class="hero__bg" src="videos/hero4.mp4" poster="videos/hero4-poster.jpg" data-fallback="images/hero4.jpg" muted playsinline preload="auto" aria-label="펜테크 협약사 초청 송년회 현장과 아파트 단지"></video>
-          <div class="hero__title">
-            <h2>전국 92개 협약사와 함께 시공합니다</h2>
-            <p>지역별 협약사 목록을 확인하거나, 협약 문의를 남겨 주세요.</p>
-            <a href="https://www.youtube.com/watch?v=PUakuL82jq0" target="_blank" rel="noopener" class="hero__more" aria-label="협약사 초청 송년회 영상 유튜브에서 보기 (새 창)">VIEW MORE <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </article>
-      </div>
-      <div class="hero__overlay"></div>
-
-      <ol class="hero__list" aria-label="슬라이드 목록">
-        <li><button class="is-active" data-go="0"><span class="hero__tag">FILM 2025</span><span class="hero__name">Korea Build Week 2025</span></button></li>
-        <li><button data-go="1"><span class="hero__tag">EVENT</span><span class="hero__name">에어레카 PROJECT 50</span></button></li>
-        <li><button data-go="2"><span class="hero__tag">TECHNOLOGY</span><span class="hero__name">지붕부터 바닥까지</span></button></li>
-        <li><button data-go="3"><span class="hero__tag">PARTNERS</span><span class="hero__name">협약사 92곳</span></button></li>
-      </ol>
-      <div class="hero__progress"><span></span></div>
-      <button class="hero__sound" id="heroSound" aria-pressed="false" aria-label="소리 켜기">
-        <svg class="ico-off" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <svg class="ico-on" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span class="hero__sound-label">소리 켜기</span>
-      </button>
-    </section>
-
-    <!-- 상담 배지: 히어로에서 시작해, 스크롤하면 화면 오른쪽 아래에 따라다님 -->
-    <a href="#contact" class="consult-badge" id="consultBadge">
-      <span>시공 상담<br>신청하기</span>
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5L10.5 3.5M10.5 9V3.5H5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-
-    <!-- ===== 02 슬로건 ===== -->
-    <section class="slogan" id="about">
-      <div class="container">
-        <h1 class="slogan__text">
-          <span class="slogan__line slogan__line--dark" data-reveal-words>경험에 데이터를 더하다</span>
-          <span class="slogan__line slogan__line--gray" data-reveal-words>민원은 줄이고, 책임은 분명하게.</span>
-        </h1>
-      </div>
-    </section>
-
-    <!-- ===== 03 특허 및 인증 ===== -->
-    <section class="patents" id="patents">
-      <div class="container">
-        <div class="patents__head reveal">
-          <p class="eyebrow">PATENTS &amp; CERTIFICATES</p>
-          <h2 class="title-56">검증된 기술, 증서로 보여드립니다</h2>
-        </div>
-        <dl class="stats">
-          <div class="stat"><dt>특허·인증</dt><dd class="stat__num" data-roll="21" data-unit="건">21건</dd></div>
-          <div class="stat"><dt>설립</dt><dd class="stat__num" data-roll="2007" data-unit="년">2007년</dd></div>
-          <div class="stat"><dt>협약 시공사</dt><dd class="stat__num" data-roll="92" data-unit="곳">92곳</dd></div>
-        </dl>
-      </div>
-
-      <div class="certs">
-        <div class="container certs__bar">
-          <div class="chips" role="tablist" aria-label="증서 종류">
-            <button class="chip is-active" data-filter="all">전체 21</button>
-            <button class="chip" data-filter="patent">특허 14</button>
-            <button class="chip" data-filter="trademark">상표 4</button>
-            <button class="chip" data-filter="eco">환경표지 3</button>
-          </div>
-          <p class="certs__hint">마우스를 올리면 멈추고, 끌어서 넘겨볼 수 있어요</p>
-        </div>
-
-        <div class="certs__viewport" id="certViewport">
-          <ul class="certs__strip" id="certStrip">
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert01.jpg" alt="특허증: 콘크리트 바닥용 친환경 폴리우레탄계 도료" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">콘크리트 바닥용 친환경 폴리우레탄계 도료</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert02.jpg" alt="특허증: 미끄럼방지 포장재" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">미끄럼방지 포장재</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert03.jpg" alt="특허증: 건물 외벽 보수보강 및 방수공법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">건물 외벽 보수보강 및 방수공법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert04.jpg" alt="특허증: 건물옥상면 반사차열공법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">건물옥상면 반사차열공법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert05.jpg" alt="특허증: 바닥재 시공방법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">바닥재 시공방법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert06.jpg" alt="특허증: 건축물 외벽 시트보수공법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">건축물 외벽 시트보수공법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert07.jpg" alt="특허증: 무기질 복합 방수공법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">무기질 복합 방수공법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert08.jpg" alt="특허증: 옥상 방수층 보수공법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">옥상 방수층 보수공법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert09.jpg" alt="특허증: 융복합형 차열방수페인트" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">융복합형 차열방수페인트</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert10.jpg" alt="특허증: 탄성복합방수공법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">탄성복합방수공법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert11.jpg" alt="특허증: 건축물 외관 검사 시스템" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">건축물 외관 검사 시스템</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert12.jpg" alt="특허증: 차열 폴리우레아 도막방수재 제조 방법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">차열 폴리우레아 도막방수재 제조 방법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert13.jpg" alt="해외 특허증: 노출식 차열방수 복합공법" loading="lazy"></div><p class="cert__kind">해외 특허증</p><p class="cert__name">노출식 차열방수 복합공법</p></li>
-            <li class="cert" data-type="patent"><div class="cert__img"><img src="images/cert14.jpg" alt="특허증: 노출식 차열방수 복합공법" loading="lazy"></div><p class="cert__kind">특허증</p><p class="cert__name">노출식 차열방수 복합공법</p></li>
-            <li class="cert" data-type="trademark"><div class="cert__img"><img src="images/cert15.jpg" alt="베트남 상표 출원 자료: Mr. ROOF" loading="lazy"></div><p class="cert__kind">베트남 상표 출원 자료</p><p class="cert__name">Mr. ROOF</p></li>
-            <li class="cert" data-type="trademark"><div class="cert__img"><img src="images/cert16.jpg" alt="상표등록증: 로드가드 제02류" loading="lazy"></div><p class="cert__kind">상표등록증</p><p class="cert__name">로드가드 제02류</p></li>
-            <li class="cert" data-type="trademark"><div class="cert__img"><img src="images/cert17.jpg" alt="상표등록증: 펜터가드 제19류" loading="lazy"></div><p class="cert__kind">상표등록증</p><p class="cert__name">펜터가드 제19류</p></li>
-            <li class="cert" data-type="trademark"><div class="cert__img"><img src="images/cert18.jpg" alt="상표등록증: 펜터가드 제02류" loading="lazy"></div><p class="cert__kind">상표등록증</p><p class="cert__name">펜터가드 제02류</p></li>
-            <li class="cert" data-type="eco"><div class="cert__img"><img src="images/cert19.jpg" alt="환경표지 인증서: 루프가드 프리미엄" loading="lazy"></div><p class="cert__kind">환경표지 인증서</p><p class="cert__name">루프가드 프리미엄</p></li>
-            <li class="cert" data-type="eco"><div class="cert__img"><img src="images/cert20.jpg" alt="환경표지 인증서: 폴리우레아" loading="lazy"></div><p class="cert__kind">환경표지 인증서</p><p class="cert__name">폴리우레아</p></li>
-            <li class="cert" data-type="eco"><div class="cert__img"><img src="images/cert21.jpg" alt="환경표지 인증서: 도막형바닥재" loading="lazy"></div><p class="cert__kind">환경표지 인증서</p><p class="cert__name">도막형바닥재</p></li>
-          </ul>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>㈜펜테크 | 경험에 데이터를 더하다</title>
+    <meta
+      name="description"
+      content="지붕 방수, 외벽 보수·방수, 바닥 포장, 에어레카 AI 외벽 진단. 펜테크 상담·견적 문의 1599-7041"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="images/logo.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===== 상단 메뉴 ===== -->
+    <header class="nav" id="top">
+      <div class="nav__inner">
+        <a
+          href="#top"
+          class="nav__logo"
+          id="logoTop"
+          aria-label="펜테크 홈, 맨 위로"
+        >
+          <img src="images/logo.svg" alt="PENTECH" width="22" height="16" />
+        </a>
+        <nav class="nav__menu" aria-label="주 메뉴">
+          <a href="about.html">회사 소개</a>
+          <a href="tech.html">기술공법 및 사례</a>
+          <a href="partners.html">협력 기업</a>
+        </nav>
+        <div class="nav__icons">
+          <a
+            href="https://www.pentech.kr/eng/"
+            target="_blank"
+            rel="noopener"
+            class="nav__icon nav__lang"
+            aria-label="English (새 창)"
+            data-tip="ENGLISH"
+            ><img src="images/language.svg" alt="" width="22" height="22"
+          /></a>
+          <a
+            href="https://www.pentech.kr/kor/contact/download.html"
+            target="_blank"
+            rel="noopener"
+            class="nav__icon"
+            aria-label="E-카탈로그·시방서 다운로드 (새 창)"
+            data-tip="E-카탈로그·시방서"
+            ><img src="images/store.svg" alt="" width="22" height="22"
+          /></a>
+          <button
+            type="button"
+            class="nav__icon"
+            id="searchOpen"
+            aria-label="검색"
+            data-tip="검색"
+          >
+            <img src="images/search.svg" alt="" width="22" height="22" />
+          </button>
         </div>
       </div>
-    </section>
+    </header>
 
-    <!-- ===== 04 프로젝트 50 배너 ===== -->
-    <section class="banner" aria-label="이벤트">
-      <a href="#contact" class="banner__link" data-type="project50">
-        <div class="banner__img"><img src="images/banner.jpg" alt="AI가 건물 유지보수 시장 판 바꾼다 - 에어레카"></div>
-        <div class="banner__text">
-          <p class="banner__eyebrow">EVENT</p>
-          <h2 class="banner__title">에어레카 PROJECT 50</h2>
-          <p class="banner__desc">AI 외벽 균열 진단 무료 서비스, 50개 단지 한정 선정</p>
-        </div>
-        <span class="pill pill--white">
-          무료 AI 진단 신청하기
-          <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </span>
-      </a>
-    </section>
-
-    <!-- ===== 05 기술 공법 (호버 리스트) ===== -->
-    <section class="expertise" id="expertise">
-      <div class="container">
-        <div class="reveal">
-          <p class="eyebrow">OUR EXPERTISE</p>
-          <p class="expertise__lead">펜테크는 건물의 상처를 발견하고, 치유하며, 오래도록 지켜냅니다.<br>
-            축적된 현장 경험과 독자적인 특허 기술을 바탕으로 건축물의 수명을 연장하고<br>
-            더 안전하고 지속 가능한 도시를 만들어갑니다.</p>
-        </div>
-
-        <div class="tech">
-          <div class="tech__media" aria-hidden="true">
-            <img src="images/tech_roof.jpg" alt="" class="is-active" data-key="roof">
-            <img src="images/tech_wall.jpg" alt="" data-key="wall">
-            <img src="images/tech_floor.jpg" alt="" data-key="floor">
-            <img src="images/tech_airreka.jpg" alt="" data-key="airreka">
-          </div>
-          <ul class="tech__list">
-            <li class="tech__item is-active" data-key="roof" data-part="지붕">
-              <button class="tech__name">지붕방수<i class="tech__dot"></i></button>
-              <a href="#contact" class="tech__cta">이 공법으로 시공 상담<span class="arr" aria-hidden="true">→</span></a>
-            </li>
-            <li class="tech__item" data-key="wall" data-part="외벽">
-              <button class="tech__name">외벽보수/방수<i class="tech__dot"></i></button>
-              <a href="#contact" class="tech__cta">이 공법으로 시공 상담<span class="arr" aria-hidden="true">→</span></a>
-            </li>
-            <li class="tech__item" data-key="floor" data-part="바닥">
-              <button class="tech__name">바닥재<i class="tech__dot"></i></button>
-              <a href="#contact" class="tech__cta">이 공법으로 시공 상담<span class="arr" aria-hidden="true">→</span></a>
-            </li>
-            <li class="tech__item" data-key="airreka" data-part="외벽" data-type="project50">
-              <button class="tech__name">에어레카<i class="tech__dot"></i></button>
-              <a href="#contact" class="tech__cta">무료 AI 진단 신청하기<span class="arr" aria-hidden="true">→</span></a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 06 시공 전후 비교 (드래그 체험) ===== -->
-    <section class="ba" id="before-after">
-      <div class="container reveal">
-        <p class="eyebrow">BEFORE / AFTER</p>
-        <h2 class="title-56">비 오는 날, 방수 전후의 외벽은 이렇게 다릅니다</h2>
-      </div>
-
-      <div class="ba__stage" id="baStage" role="slider" tabindex="0" aria-label="시공 전후 비교선 위치. 왼쪽은 시공 후, 오른쪽은 시공 전" aria-valuemin="0" aria-valuemax="100" aria-valuenow="16">
-        <div class="ba__img ba__img--before" role="img" aria-label="시공 전: 층간 균열과 빗물 침투 흔적이 있는 외벽"></div>
-        <div class="ba__img ba__img--after" role="img" aria-label="시공 후: 방수막이 형성되어 빗물이 흘러내리는 외벽"></div>
-        <canvas class="ba__rain" id="baRain" aria-hidden="true"></canvas>
-        <div class="ba__line" aria-hidden="true"><span class="ba__knob"><svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M6 1.5L1.5 6L6 10.5M14 1.5L18.5 6L14 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <span class="ba__chip ba__chip--right" id="baChip" aria-live="polite">시공 전&nbsp;&nbsp;/&nbsp;&nbsp;층간 균열, 빗물 침투 흔적</span>
-      </div>
-    </section>
-
-    <!-- ===== 07 협약사 모집 ===== -->
-    <section class="partner" id="partnership">
-      <div class="partner__bg" aria-hidden="true"></div>
-      <div class="container partner__inner">
-        <div class="reveal">
-          <p class="eyebrow">PARTNERSHIP</p>
-          <h2 class="title-44">펜테크 공법으로 함께 시공할<br>협약사를 모집합니다</h2>
-          <p class="sub">지역별 협약사 목록을 확인하거나, 협약 문의를 남겨 주세요.</p>
-        </div>
-        <div class="partner__btns">
-          <button type="button" class="pill pill--outline" id="partnerOpen" aria-haspopup="dialog">협약사 리스트</button>
-          <a href="#contact" class="pill pill--white" data-type="partner">
-            협약 문의
-            <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 08 상담 및 견적 문의 ===== -->
-    <section class="contact" id="contact">
-      <div class="container contact__inner">
-        <div class="contact__left reveal">
-          <p class="eyebrow">CONTACT</p>
-          <h2 class="title-44">건물 상태를 알려 주시면<br>맞는 해결 방법을 제안해 드립니다</h2>
-          <p class="contact__label">전화 상담</p>
-          <a href="tel:1599-7041" class="contact__tel">1599-7041</a>
-          <p class="contact__note">시공 상담, 무료 AI 진단(PROJECT 50), 협약 문의를<br>이 양식 하나로 남길 수 있습니다.</p>
-        </div>
-
-        <form class="form" id="contactForm" novalidate>
-          <fieldset class="form__types">
-            <legend class="form__label">문의 유형 *</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="type" value="estimate" checked><span>시공 상담·견적</span></label>
-              <label class="chip"><input type="radio" name="type" value="partner"><span>협약 문의</span></label>
-              <label class="chip"><input type="radio" name="type" value="project50"><span>무료 AI 진단 (PROJECT 50)</span></label>
+    <main>
+      <!-- ===== 01 히어로 (자동 슬라이드) ===== -->
+      <section class="hero" aria-label="주요 소식">
+        <div class="hero__slides">
+          <article class="hero__slide is-active" data-index="0">
+            <video
+              class="hero__bg"
+              src="videos/hero1.mp4"
+              poster="videos/hero1-poster.jpg"
+              muted
+              playsinline
+              preload="auto"
+              aria-label="코엑스 Korea Build Week 2025 펜테크 부스 현장"
+            ></video>
+            <div class="hero__title">
+              <h2>Korea Build Week 2025</h2>
+              <p>코엑스 전시 현장, 펜테크 부스 영상</p>
+              <a
+                href="https://www.youtube.com/watch?v=4pfsYcn83pU"
+                target="_blank"
+                rel="noopener"
+                class="hero__more"
+                aria-label="Korea Build Week 2025 영상 유튜브에서 보기 (새 창)"
+                >VIEW MORE
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 6H10M6.5 9.5L10 6L6.5 2.5"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
             </div>
-          </fieldset>
+          </article>
+          <article class="hero__slide" data-index="1">
+            <video
+              class="hero__bg"
+              src="videos/hero2.mp4"
+              poster="videos/hero2-poster.jpg"
+              muted
+              playsinline
+              preload="auto"
+              aria-label="에어레카 PROJECT 50 이벤트"
+            ></video>
+            <div class="hero__title">
+              <h2>에어레카 PROJECT 50</h2>
+              <p>AI 외벽 균열 진단 무료 서비스, 50개 단지 한정 선정</p>
+              <a
+                href="https://www.youtube.com/watch?v=XQ4YYhC5gVc"
+                target="_blank"
+                rel="noopener"
+                class="hero__more"
+                aria-label="에어레카 PROJECT 50 영상 유튜브에서 보기 (새 창)"
+                >VIEW MORE
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 6H10M6.5 9.5L10 6L6.5 2.5"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </article>
+          <article class="hero__slide" data-index="2">
+            <video
+              class="hero__bg"
+              src="videos/hero3.mp4"
+              poster="videos/hero3-poster.jpg"
+              muted
+              playsinline
+              preload="auto"
+              aria-label="방수 도장된 아파트 옥상, 외벽 보수, 지하주차장 바닥 시공 장면"
+            ></video>
+            <div class="hero__title">
+              <h2>지붕부터 바닥까지, 부위별 공법</h2>
+              <p>지붕 방수, 외벽 보수/방수, 바닥 포장</p>
+              <a
+                href="https://www.youtube.com/watch?v=JEzi6P0wnTM"
+                target="_blank"
+                rel="noopener"
+                class="hero__more"
+                aria-label="부위별 공법 영상 유튜브에서 보기 (새 창)"
+                data-yt-cuts='[[0,"JEzi6P0wnTM"],[5.3,"hbvS1plrwv0"]]'
+                >VIEW MORE
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 6H10M6.5 9.5L10 6L6.5 2.5"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </article>
+          <article class="hero__slide" data-index="3">
+            <video
+              class="hero__bg"
+              src="videos/hero4.mp4"
+              poster="videos/hero4-poster.jpg"
+              data-fallback="images/hero4.jpg"
+              muted
+              playsinline
+              preload="auto"
+              aria-label="펜테크 협약사 초청 송년회 현장과 아파트 단지"
+            ></video>
+            <div class="hero__title">
+              <h2>전국 92개 협약사와 함께 시공합니다</h2>
+              <p>지역별 협약사 목록을 확인하거나, 협약 문의를 남겨 주세요.</p>
+              <a
+                href="https://www.youtube.com/watch?v=PUakuL82jq0"
+                target="_blank"
+                rel="noopener"
+                class="hero__more"
+                aria-label="협약사 초청 송년회 영상 유튜브에서 보기 (새 창)"
+                >VIEW MORE
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 6H10M6.5 9.5L10 6L6.5 2.5"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </article>
+        </div>
+        <div class="hero__overlay"></div>
 
-          <div class="form__grid">
-            <label class="field">
-              <span class="form__label">담당자명 *</span>
-              <input type="text" name="name" placeholder="이름을 입력해 주세요" required>
-            </label>
-            <label class="field">
-              <span class="form__label">연락처 *</span>
-              <input type="tel" name="phone" placeholder="휴대폰 또는 사무실 번호" required>
-            </label>
-            <label class="field">
-              <span class="form__label" id="orgLabel">회사명 또는 단지명 *</span>
-              <input type="text" name="org" placeholder="예: OO아파트 관리사무소" required>
-            </label>
-            <label class="field">
-              <span class="form__label">이메일</span>
-              <input type="email" name="email" placeholder="회신받을 이메일 (선택)">
-            </label>
-            <label class="field field--wide field--select">
-              <span class="form__label">시공 부위</span>
-              <select name="part" id="partSelect">
-                <option value="">지붕, 외벽, 바닥, 잘 모르겠음 중 선택</option>
-                <option>지붕</option>
-                <option>외벽</option>
-                <option>바닥</option>
-                <option>잘 모르겠음</option>
-              </select>
-              <svg class="field__chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </label>
-          </div>
-
-          <label class="field--area">
-            <span class="form__label">문의 내용 (선택)</span>
-            <textarea name="message" rows="4" placeholder="건물 종류, 누수나 균열 위치, 시공 희망 시기를 적어 주세요."></textarea>
-          </label>
-
-          <div class="form__bottom">
-            <label class="check">
-              <input type="checkbox" name="agree" required>
-              <span class="check__box"></span>
-              <span class="check__text">개인정보 수집에 동의합니다. 문의 회신 목적으로만 사용하며, 응대 후 파기합니다.</span>
-            </label>
-            <button type="submit" class="pill pill--black">
-              <span id="submitLabel">시공 상담 신청하기</span>
-              <span class="pill__icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M6.5 9.5L10 6L6.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <ol class="hero__list" aria-label="슬라이드 목록">
+          <li>
+            <button class="is-active" data-go="0">
+              <span class="hero__tag">FILM 2025</span
+              ><span class="hero__name">Korea Build Week 2025</span>
             </button>
+          </li>
+          <li>
+            <button data-go="1">
+              <span class="hero__tag">EVENT</span
+              ><span class="hero__name">에어레카 PROJECT 50</span>
+            </button>
+          </li>
+          <li>
+            <button data-go="2">
+              <span class="hero__tag">TECHNOLOGY</span
+              ><span class="hero__name">지붕부터 바닥까지</span>
+            </button>
+          </li>
+          <li>
+            <button data-go="3">
+              <span class="hero__tag">PARTNERS</span
+              ><span class="hero__name">협약사 92곳</span>
+            </button>
+          </li>
+        </ol>
+        <div class="hero__progress"><span></span></div>
+        <button
+          class="hero__sound"
+          id="heroSound"
+          aria-pressed="false"
+          aria-label="소리 켜기"
+        >
+          <svg
+            class="ico-off"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+            <path
+              d="M17 9l5 6M22 9l-5 6"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <svg
+            class="ico-on"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+            <path
+              d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="hero__sound-label">소리 켜기</span>
+        </button>
+      </section>
+
+      <!-- 상담 배지: 히어로에서 시작해, 스크롤하면 화면 오른쪽 아래에 따라다님 -->
+      <a href="#contact" class="consult-badge" id="consultBadge">
+        <span>시공 상담<br />신청하기</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path
+            d="M3.5 10.5L10.5 3.5M10.5 9V3.5H5"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+
+      <!-- ===== 02 슬로건 ===== -->
+      <section class="slogan" id="about">
+        <div class="container">
+          <h1 class="slogan__text">
+            <span class="slogan__line slogan__line--dark" data-reveal-words
+              >경험에 데이터를 더하다</span
+            >
+            <span class="slogan__line slogan__line--gray" data-reveal-words
+              >민원은 줄이고, 책임은 분명하게.</span
+            >
+          </h1>
+        </div>
+      </section>
+
+      <!-- ===== 03 특허 및 인증 ===== -->
+      <section class="patents" id="patents">
+        <div class="container">
+          <div class="patents__head reveal">
+            <p class="eyebrow">PATENTS &amp; CERTIFICATES</p>
+            <h2 class="title-56">검증된 기술, 증서로 보여드립니다</h2>
           </div>
-          <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
+          <dl class="stats">
+            <div class="stat">
+              <dt>특허·인증</dt>
+              <dd class="stat__num" data-roll="21" data-unit="건">21건</dd>
+            </div>
+            <div class="stat">
+              <dt>설립</dt>
+              <dd class="stat__num" data-roll="2007" data-unit="년">2007년</dd>
+            </div>
+            <div class="stat">
+              <dt>협약 시공사</dt>
+              <dd class="stat__num" data-roll="92" data-unit="곳">92곳</dd>
+            </div>
+          </dl>
+        </div>
 
-  <!-- ===== 푸터 ===== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <img src="images/logo_footer.svg" alt="PENTECH 펜테크" width="142" height="36">
-        <div class="footer__menus">
-          <div><p class="footer__h">기술공법과 사례</p><a href="#expertise" data-tech="roof">지붕 방수</a><a href="#expertise" data-tech="wall">외벽 보수/방수</a><a href="#expertise" data-tech="floor">바닥 포장</a><a href="#expertise" data-tech="airreka">에어레카 AI 진단</a><a href="#patents">특허 및 인증</a></div>
-          <div><p class="footer__h">회사소개</p><a href="https://www.pentech.kr/kor/about/ceo.html" target="_blank" rel="noopener">CEO 인사말</a><a href="https://www.pentech.kr/kor/about/company.html" target="_blank" rel="noopener">회사소개</a><a href="https://www.pentech.kr/kor/about/history.html" target="_blank" rel="noopener">연혁</a><a href="https://www.pentech.kr/kor/about/vision.html" target="_blank" rel="noopener">회사비전</a><a href="https://www.pentech.kr/kor/about/esg.html" target="_blank" rel="noopener">ESG 경영</a></div>
-          <div><p class="footer__h">협력 기업</p><a href="#partnership" data-open-partners>협약사 리스트</a><a href="#contact" data-type="partner">협약 문의</a></div>
-          <div><p class="footer__h">상담 문의</p><a href="#contact" data-type="estimate">시공 상담·견적</a><a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener">E-카탈로그</a><a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener">시방서 다운로드</a></div>
+        <div class="certs">
+          <div class="container certs__bar">
+            <div class="chips" role="tablist" aria-label="증서 종류">
+              <button class="chip is-active" data-filter="all">전체 21</button>
+              <button class="chip" data-filter="patent">특허 14</button>
+              <button class="chip" data-filter="trademark">상표 4</button>
+              <button class="chip" data-filter="eco">환경표지 3</button>
+            </div>
+            <p class="certs__hint">
+              마우스를 올리면 멈추고, 끌어서 넘겨볼 수 있어요
+            </p>
+          </div>
+
+          <div class="certs__viewport" id="certViewport">
+            <ul class="certs__strip" id="certStrip">
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert01.jpg"
+                    alt="특허증: 콘크리트 바닥용 친환경 폴리우레탄계 도료"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">
+                  콘크리트 바닥용 친환경 폴리우레탄계 도료
+                </p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert02.jpg"
+                    alt="특허증: 미끄럼방지 포장재"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">미끄럼방지 포장재</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert03.jpg"
+                    alt="특허증: 건물 외벽 보수보강 및 방수공법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">건물 외벽 보수보강 및 방수공법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert04.jpg"
+                    alt="특허증: 건물옥상면 반사차열공법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">건물옥상면 반사차열공법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert05.jpg"
+                    alt="특허증: 바닥재 시공방법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">바닥재 시공방법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert06.jpg"
+                    alt="특허증: 건축물 외벽 시트보수공법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">건축물 외벽 시트보수공법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert07.jpg"
+                    alt="특허증: 무기질 복합 방수공법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">무기질 복합 방수공법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert08.jpg"
+                    alt="특허증: 옥상 방수층 보수공법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">옥상 방수층 보수공법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert09.jpg"
+                    alt="특허증: 융복합형 차열방수페인트"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">융복합형 차열방수페인트</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert10.jpg"
+                    alt="특허증: 탄성복합방수공법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">탄성복합방수공법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert11.jpg"
+                    alt="특허증: 건축물 외관 검사 시스템"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">건축물 외관 검사 시스템</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert12.jpg"
+                    alt="특허증: 차열 폴리우레아 도막방수재 제조 방법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">차열 폴리우레아 도막방수재 제조 방법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert13.jpg"
+                    alt="해외 특허증: 노출식 차열방수 복합공법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">해외 특허증</p>
+                <p class="cert__name">노출식 차열방수 복합공법</p>
+              </li>
+              <li class="cert" data-type="patent">
+                <div class="cert__img">
+                  <img
+                    src="images/cert14.jpg"
+                    alt="특허증: 노출식 차열방수 복합공법"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">특허증</p>
+                <p class="cert__name">노출식 차열방수 복합공법</p>
+              </li>
+              <li class="cert" data-type="trademark">
+                <div class="cert__img">
+                  <img
+                    src="images/cert15.jpg"
+                    alt="베트남 상표 출원 자료: Mr. ROOF"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">베트남 상표 출원 자료</p>
+                <p class="cert__name">Mr. ROOF</p>
+              </li>
+              <li class="cert" data-type="trademark">
+                <div class="cert__img">
+                  <img
+                    src="images/cert16.jpg"
+                    alt="상표등록증: 로드가드 제02류"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">상표등록증</p>
+                <p class="cert__name">로드가드 제02류</p>
+              </li>
+              <li class="cert" data-type="trademark">
+                <div class="cert__img">
+                  <img
+                    src="images/cert17.jpg"
+                    alt="상표등록증: 펜터가드 제19류"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">상표등록증</p>
+                <p class="cert__name">펜터가드 제19류</p>
+              </li>
+              <li class="cert" data-type="trademark">
+                <div class="cert__img">
+                  <img
+                    src="images/cert18.jpg"
+                    alt="상표등록증: 펜터가드 제02류"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">상표등록증</p>
+                <p class="cert__name">펜터가드 제02류</p>
+              </li>
+              <li class="cert" data-type="eco">
+                <div class="cert__img">
+                  <img
+                    src="images/cert19.jpg"
+                    alt="환경표지 인증서: 루프가드 프리미엄"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">환경표지 인증서</p>
+                <p class="cert__name">루프가드 프리미엄</p>
+              </li>
+              <li class="cert" data-type="eco">
+                <div class="cert__img">
+                  <img
+                    src="images/cert20.jpg"
+                    alt="환경표지 인증서: 폴리우레아"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">환경표지 인증서</p>
+                <p class="cert__name">폴리우레아</p>
+              </li>
+              <li class="cert" data-type="eco">
+                <div class="cert__img">
+                  <img
+                    src="images/cert21.jpg"
+                    alt="환경표지 인증서: 도막형바닥재"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="cert__kind">환경표지 인증서</p>
+                <p class="cert__name">도막형바닥재</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 04 프로젝트 50 배너 ===== -->
+      <section class="banner" aria-label="이벤트">
+        <a href="#contact" class="banner__link" data-type="project50">
+          <div class="banner__img">
+            <img
+              src="images/banner.jpg"
+              alt="AI가 건물 유지보수 시장 판 바꾼다 - 에어레카"
+            />
+          </div>
+          <div class="banner__text">
+            <p class="banner__eyebrow">EVENT</p>
+            <h2 class="banner__title">에어레카 PROJECT 50</h2>
+            <p class="banner__desc">
+              AI 외벽 균열 진단 무료 서비스, 50개 단지 한정 선정
+            </p>
+          </div>
+          <span class="pill pill--white">
+            무료 AI 진단 신청하기
+            <span class="pill__icon"
+              ><svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path
+                  d="M2 6H10M6.5 9.5L10 6L6.5 2.5"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></span>
+          </span>
+        </a>
+      </section>
+
+      <!-- ===== 05 기술 공법 (호버 리스트) ===== -->
+      <section class="expertise" id="expertise">
+        <div class="container">
+          <div class="reveal">
+            <p class="eyebrow">OUR EXPERTISE</p>
+            <p class="expertise__lead">
+              펜테크는 건물의 상처를 발견하고, 치유하며, 오래도록 지켜냅니다.<br />
+              축적된 현장 경험과 독자적인 특허 기술을 바탕으로 건축물의 수명을
+              연장하고<br />
+              더 안전하고 지속 가능한 도시를 만들어갑니다.
+            </p>
+          </div>
+
+          <div class="tech">
+            <div class="tech__media" aria-hidden="true">
+              <img
+                src="images/tech_roof.jpg"
+                alt=""
+                class="is-active"
+                data-key="roof"
+              />
+              <img src="images/tech_wall.jpg" alt="" data-key="wall" />
+              <img src="images/tech_floor.jpg" alt="" data-key="floor" />
+              <img src="images/tech_airreka.jpg" alt="" data-key="airreka" />
+            </div>
+            <ul class="tech__list">
+              <li class="tech__item is-active" data-key="roof" data-part="지붕">
+                <button class="tech__name">
+                  지붕방수<i class="tech__dot"></i>
+                </button>
+                <a href="#contact" class="tech__cta"
+                  >이 공법으로 시공 상담<span class="arr" aria-hidden="true"
+                    >→</span
+                  ></a
+                >
+              </li>
+              <li class="tech__item" data-key="wall" data-part="외벽">
+                <button class="tech__name">
+                  외벽보수/방수<i class="tech__dot"></i>
+                </button>
+                <a href="#contact" class="tech__cta"
+                  >이 공법으로 시공 상담<span class="arr" aria-hidden="true"
+                    >→</span
+                  ></a
+                >
+              </li>
+              <li class="tech__item" data-key="floor" data-part="바닥">
+                <button class="tech__name">
+                  바닥재<i class="tech__dot"></i>
+                </button>
+                <a href="#contact" class="tech__cta"
+                  >이 공법으로 시공 상담<span class="arr" aria-hidden="true"
+                    >→</span
+                  ></a
+                >
+              </li>
+              <li
+                class="tech__item"
+                data-key="airreka"
+                data-part="외벽"
+                data-type="project50"
+              >
+                <button class="tech__name">
+                  에어레카<i class="tech__dot"></i>
+                </button>
+                <a href="#contact" class="tech__cta"
+                  >무료 AI 진단 신청하기<span class="arr" aria-hidden="true"
+                    >→</span
+                  ></a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 06 시공 전후 비교 (드래그 체험) ===== -->
+      <section class="ba" id="before-after">
+        <div class="container reveal">
+          <p class="eyebrow">BEFORE / AFTER</p>
+          <h2 class="title-56">
+            비 오는 날, 시공 전후의 외벽은 이렇게 다릅니다
+          </h2>
+        </div>
+
+        <div
+          class="ba__stage"
+          id="baStage"
+          role="slider"
+          tabindex="0"
+          aria-label="시공 전후 비교선 위치. 왼쪽은 시공 후, 오른쪽은 시공 전"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="16"
+        >
+          <div
+            class="ba__img ba__img--before"
+            role="img"
+            aria-label="시공 전: 층간 균열과 빗물 침투 흔적이 있는 외벽"
+          ></div>
+          <div
+            class="ba__img ba__img--after"
+            role="img"
+            aria-label="시공 후: 방수막이 형성되어 빗물이 흘러내리는 외벽"
+          ></div>
+          <canvas class="ba__rain" id="baRain" aria-hidden="true"></canvas>
+          <div class="ba__line" aria-hidden="true">
+            <span class="ba__knob"
+              ><svg width="20" height="12" viewBox="0 0 20 12" fill="none">
+                <path
+                  d="M6 1.5L1.5 6L6 10.5M14 1.5L18.5 6L14 10.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></span>
+          </div>
+          <span class="ba__chip ba__chip--right" id="baChip" aria-live="polite"
+            >시공 전&nbsp;&nbsp;/&nbsp;&nbsp;층간 균열, 빗물 침투 흔적</span
+          >
+        </div>
+      </section>
+
+      <!-- ===== 07 협약사 모집 ===== -->
+      <section class="partner" id="partnership">
+        <div class="partner__bg" aria-hidden="true"></div>
+        <div class="container partner__inner">
+          <div class="reveal">
+            <p class="eyebrow">PARTNERSHIP</p>
+            <h2 class="title-44">
+              펜테크 공법으로 함께 시공할<br />협약사를 모집합니다
+            </h2>
+            <p class="sub">
+              지역별 협약사 목록을 확인하거나, 협약 문의를 남겨 주세요.
+            </p>
+          </div>
+          <div class="partner__btns">
+            <button
+              type="button"
+              class="pill pill--outline"
+              id="partnerOpen"
+              aria-haspopup="dialog"
+            >
+              협약사 리스트
+            </button>
+            <a href="#contact" class="pill pill--white" data-type="partner">
+              협약 문의
+              <span class="pill__icon"
+                ><svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 6H10M6.5 9.5L10 6L6.5 2.5"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 08 상담 및 견적 문의 ===== -->
+      <section class="contact" id="contact">
+        <div class="container contact__inner">
+          <div class="contact__left reveal">
+            <p class="eyebrow">CONTACT</p>
+            <h2 class="title-44">
+              건물 상태를 알려 주시면<br />맞는 해결 방법을 제안해 드립니다
+            </h2>
+            <p class="contact__label">전화 상담</p>
+            <a href="tel:1599-7041" class="contact__tel">1599-7041</a>
+            <p class="contact__note">
+              시공 상담, 무료 AI 진단(PROJECT 50), 협약 문의를<br />이 양식
+              하나로 남길 수 있습니다.
+            </p>
+          </div>
+
+          <form class="form" id="contactForm" novalidate>
+            <fieldset class="form__types">
+              <legend class="form__label">문의 유형 *</legend>
+              <div class="chips">
+                <label class="chip"
+                  ><input
+                    type="radio"
+                    name="type"
+                    value="estimate"
+                    checked
+                  /><span>시공 상담·견적</span></label
+                >
+                <label class="chip"
+                  ><input type="radio" name="type" value="partner" /><span
+                    >협약 문의</span
+                  ></label
+                >
+                <label class="chip"
+                  ><input type="radio" name="type" value="project50" /><span
+                    >무료 AI 진단 (PROJECT 50)</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+
+            <div class="form__grid">
+              <label class="field">
+                <span class="form__label">담당자명 *</span>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="이름을 입력해 주세요"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span class="form__label">연락처 *</span>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="휴대폰 또는 사무실 번호"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span class="form__label" id="orgLabel"
+                  >회사명 또는 단지명 *</span
+                >
+                <input
+                  type="text"
+                  name="org"
+                  placeholder="예: OO아파트 관리사무소"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span class="form__label">이메일</span>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="회신받을 이메일 (선택)"
+                />
+              </label>
+              <label class="field field--wide field--select">
+                <span class="form__label">시공 부위</span>
+                <select name="part" id="partSelect">
+                  <option value="">
+                    지붕, 외벽, 바닥, 잘 모르겠음 중 선택
+                  </option>
+                  <option>지붕</option>
+                  <option>외벽</option>
+                  <option>바닥</option>
+                  <option>잘 모르겠음</option>
+                </select>
+                <svg
+                  class="field__chev"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M3.5 6L8 10.5L12.5 6"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </label>
+            </div>
+
+            <label class="field--area">
+              <span class="form__label">문의 내용 (선택)</span>
+              <textarea
+                name="message"
+                rows="4"
+                placeholder="건물 종류, 누수나 균열 위치, 시공 희망 시기를 적어 주세요."
+              ></textarea>
+            </label>
+
+            <div class="form__bottom">
+              <label class="check">
+                <input type="checkbox" name="agree" required />
+                <span class="check__box"></span>
+                <span class="check__text"
+                  >개인정보 수집에 동의합니다. 문의 회신 목적으로만 사용하며,
+                  응대 후 파기합니다.</span
+                >
+              </label>
+              <button type="submit" class="pill pill--black">
+                <span id="submitLabel">시공 상담 신청하기</span>
+                <span class="pill__icon"
+                  ><svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2 6H10M6.5 9.5L10 6L6.5 2.5"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+              </button>
+            </div>
+            <p
+              class="form__msg"
+              id="formMsg"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== 푸터 ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <img
+            src="images/logo_footer.svg"
+            alt="PENTECH 펜테크"
+            width="142"
+            height="36"
+          />
+          <div class="footer__menus">
+            <div>
+              <p class="footer__h">기술공법과 사례</p>
+              <a href="tech.html#roof">지붕 방수</a
+              ><a href="tech.html#wall">외벽 보수/방수</a
+              ><a href="tech.html#floor">바닥 포장</a
+              ><a href="tech.html#airreka">에어레카 AI 진단</a
+              ><a href="#patents">특허 및 인증</a>
+            </div>
+            <div>
+              <p class="footer__h">회사소개</p>
+              <a href="about.html#ceo">CEO 인사말</a
+              ><a href="about.html#overview">회사소개</a
+              ><a href="about.html#history">연혁</a
+              ><a href="about.html#vision">회사비전</a
+              ><a href="about.html#esg">ESG 경영</a>
+            </div>
+            <div>
+              <p class="footer__h">협력 기업</p>
+              <a href="partners.html#list">협약사 리스트</a
+              ><a href="#contact" data-type="partner">협약 문의</a>
+            </div>
+            <div>
+              <p class="footer__h">상담 문의</p>
+              <a href="#contact" data-type="estimate">시공 상담·견적</a
+              ><a href="tech.html#faq">자주 묻는 질문</a
+              ><a
+                href="https://www.pentech.kr/kor/contact/download.html"
+                target="_blank"
+                rel="noopener"
+                >시방서 다운로드</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>Copyright 펜테크. All rights reserved.</p>
+          <address>
+            <span
+              ><b>본사 &amp; 기업부설연구소</b>인천광역시 서해구 보도진로 73번길
+              10</span
+            >
+            <span><b>제2공장</b>인천광역시 서해구 백범로 810번길 27-1</span>
+            <span><b>고객문의</b>1599-7041</span>
+          </address>
         </div>
       </div>
-      <div class="footer__bottom">
-        <p>Copyright 펜테크. All rights reserved.</p>
-        <address>
-          <span><b>본사 &amp; 기업부설연구소</b>인천광역시 서해구 보도진로 73번길 10</span>
-          <span><b>제2공장</b>인천광역시 서해구 백범로 810번길 27-1</span>
-          <span><b>고객문의</b>1599-7041</span>
-        </address>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <!-- 협약사 리스트 (pentech.kr 공개 자료) -->
-  <div class="modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerTitle" hidden>
-    <div class="modal__dim" data-close></div>
-    <div class="modal__panel">
-      <div class="modal__head">
-        <div>
-          <p class="eyebrow">PARTNERS</p>
-          <h2 class="modal__title" id="partnerTitle">협약사 리스트 <span id="partnerCount">92</span>곳</h2>
+    <!-- 협약사 리스트 (pentech.kr 공개 자료) -->
+    <div
+      class="modal"
+      id="partnerModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="partnerTitle"
+      hidden
+    >
+      <div class="modal__dim" data-close></div>
+      <div class="modal__panel">
+        <div class="modal__head">
+          <div>
+            <p class="eyebrow">PARTNERS</p>
+            <h2 class="modal__title" id="partnerTitle">
+              협약사 리스트 <span id="partnerCount">92</span>곳
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="modal__close"
+            data-close
+            aria-label="닫기"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M4 4l12 12M16 4L4 16"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
         </div>
-        <button type="button" class="modal__close" data-close aria-label="닫기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="modal__tools">
+          <div class="chips chips--wrap" id="regionChips"></div>
+          <input
+            type="search"
+            class="modal__search"
+            id="partnerSearch"
+            placeholder="협약사명·주소 검색"
+            aria-label="협약사 검색"
+          />
+        </div>
+        <div class="modal__body">
+          <table class="ptable">
+            <thead>
+              <tr>
+                <th>지역</th>
+                <th>협약사명</th>
+                <th>전화번호</th>
+                <th>주소</th>
+              </tr>
+            </thead>
+            <tbody id="partnerRows"></tbody>
+          </table>
+          <p class="modal__empty" id="partnerEmpty" hidden>
+            검색 결과가 없습니다.
+          </p>
+        </div>
+        <p class="modal__src">
+          출처: 펜테크 홈페이지 협약사 리스트 (pentech.kr)
+        </p>
       </div>
-      <div class="modal__tools">
-        <div class="chips chips--wrap" id="regionChips"></div>
-        <input type="search" class="modal__search" id="partnerSearch" placeholder="협약사명·주소 검색" aria-label="협약사 검색">
-      </div>
-      <div class="modal__body">
-        <table class="ptable">
-          <thead><tr><th>지역</th><th>협약사명</th><th>전화번호</th><th>주소</th></tr></thead>
-          <tbody id="partnerRows"></tbody>
-        </table>
-        <p class="modal__empty" id="partnerEmpty" hidden>검색 결과가 없습니다.</p>
-      </div>
-      <p class="modal__src">출처: 펜테크 홈페이지 협약사 리스트 (pentech.kr)</p>
     </div>
-  </div>
 
-  <!-- 검색 -->
-  <div class="modal modal--search" id="searchModal" role="dialog" aria-modal="true" aria-label="사이트 검색" hidden>
-    <div class="modal__dim" data-close></div>
-    <div class="modal__panel">
-      <div class="search__bar">
-        <img src="images/search.svg" alt="" width="22" height="22">
-        <input type="search" id="searchInput" placeholder="공법, 특허, 협약사, 프로젝트 50 등을 검색해 보세요" aria-label="검색어">
-        <button type="button" class="modal__close" data-close aria-label="닫기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <!-- 검색 -->
+    <div
+      class="modal modal--search"
+      id="searchModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="사이트 검색"
+      hidden
+    >
+      <div class="modal__dim" data-close></div>
+      <div class="modal__panel">
+        <div class="search__bar">
+          <img src="images/search.svg" alt="" width="22" height="22" />
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="공법, 특허, 협약사, 프로젝트 50 등을 검색해 보세요"
+            aria-label="검색어"
+          />
+          <button
+            type="button"
+            class="modal__close"
+            data-close
+            aria-label="닫기"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M4 4l12 12M16 4L4 16"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="search__keys" id="searchKeys"></div>
+        <ul class="search__results" id="searchResults"></ul>
       </div>
-      <div class="search__keys" id="searchKeys"></div>
-      <ul class="search__results" id="searchResults"></ul>
     </div>
-  </div>
 
-  <script src="js/partners.js"></script>
-  <script src="js/main.js"></script>
-</body>
+    <script src="js/partners.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>

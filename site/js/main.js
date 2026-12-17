@@ -516,6 +516,12 @@
     { t: '협약사 모집 · 협약 문의', d: '협력 기업', go: () => { scrollToEl(contact); presetForm({ type: 'partner' }); } },
     { t: '협약사 리스트 92곳', d: '협력 기업', go: () => openPartners() },
     { t: '시공 상담·견적 · 1599-7041', d: '상담 문의', go: () => scrollToEl(contact) },
+    { t: '회사 소개 · CEO 인사말 · 비전', d: '회사 소개', go: () => { location.href = 'about.html'; } },
+    { t: '연혁', d: '회사 소개', go: () => { location.href = 'about.html#history'; } },
+    { t: 'ESG 경영 · 사랑의 파란우산', d: '회사 소개', go: () => { location.href = 'about.html#esg'; } },
+    { t: '오시는 길 · 본사 · 제2공장', d: '회사 소개', go: () => { location.href = 'about.html#location'; } },
+    { t: '루프가드 · 월터가드 · 펜터가드 · 로드가드 · 폴리우레아 공법', d: '기술공법', go: () => { location.href = 'tech.html'; } },
+    { t: '자주 묻는 질문 (FAQ)', d: '기술공법', go: () => { location.href = 'tech.html#faq'; } },
     ...cards.map(c => ({ t: $('.cert__name', c).textContent, d: $('.cert__kind', c).textContent, go: () => showCert(c) })),
     ...partners.map(p => ({ t: p[1], d: `협약사 · ${p[0]}`, go: () => openPartners(p[1]) }))
   ];
@@ -564,6 +570,17 @@
   }
   $$('a[data-type]').forEach(a => a.addEventListener('click', () => presetForm({ type: a.dataset.type })));
   badge.addEventListener('click', () => presetForm({ type: 'estimate' }));
+
+  // 하위 페이지에서 index.html?type=…&part=…#contact 로 들어오면 문의 유형·부위를 미리 골라 둠
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('type') || qs.get('part')) {
+    presetForm({ type: qs.get('type'), part: qs.get('part') });
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+  if (location.hash.length > 1) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t) addEventListener('load', () => setTimeout(() => scrollTo({ top: t.getBoundingClientRect().top + scrollY - HEADER, behavior: 'instant' }), 60));
+  }
 
   form.addEventListener('submit', e => {
     e.preventDefault();                  // 어디로도 전송하지 않음

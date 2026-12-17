@@ -1,0 +1,262 @@
+/* ㈜펜테크 하위 페이지 공통 인터랙션 (회사 소개 / 기술공법 및 사례 / 협력 기업)
+   메인(main.js)과 같은 메뉴·검색·등장 효과를 쓰고, 페이지마다 필요한 기능은 요소가 있을 때만 켬 */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tabsBar = $('.subtabs');
+  const offset = () => 62 + (tabsBar ? tabsBar.offsetHeight : 0);
+
+  /* ---------- 부드러운 이동 (상단 메뉴 + 바로가기 띠 높이만큼 띄워서) ---------- */
+  function scrollToEl(el) {
+    const y = el === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - offset() + 1;
+    scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (!id || id === 'top') { e.preventDefault(); scrollToEl('top'); return; }
+    const t = document.getElementById(id);
+    if (!t) return;
+    e.preventDefault();
+    history.replaceState(null, '', '#' + id);
+    scrollToEl(t);
+  });
+  // 다른 페이지에서 #주소로 들어왔을 때도 메뉴에 가리지 않게
+  if (location.hash.length > 1) {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) addEventListener('load', () => setTimeout(() => scrollTo({ top: t.getBoundingClientRect().top + scrollY - offset() + 1, behavior: 'instant' }), 60));
+  }
+
+  /* ---------- 상단 메뉴: 대표 이미지 위에서는 투명, 지나면 흰 배경 ---------- */
+  const nav = $('.nav');
+  const subhero = $('.subhero');
+  const onScrollNav = () => {
+    nav.classList.toggle('is-scrolled', scrollY > 4);
+    nav.classList.toggle('is-solid', !subhero || subhero.getBoundingClientRect().bottom <= 62);
+  };
+  addEventListener('scroll', onScrollNav, { passive: true });
+  onScrollNav();
+
+  // 대표 이미지·하단 띠 배경이 스크롤보다 천천히 움직임
+  const layers = $$('.subhero__bg, .cta__bg');
+  if (layers.length && !reduce) {
+    const moveBg = () => layers.forEach(bg => {
+      const r = bg.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      bg.style.setProperty('--py', ((r.top + r.height / 2 - innerHeight / 2) * -0.15).toFixed(1) + 'px');
+      if (bg.classList.contains('cta__bg')) bg.style.transform = `translateY(var(--py)) scale(1.12)`;
+    });
+    addEventListener('scroll', moveBg, { passive: true });
+    moveBg();
+  }
+
+  /* ---------- 바로가기 띠: 지금 보고 있는 섹션 표시 ---------- */
+  if (tabsBar) {
+    const links = $$('a[href^="#"]', tabsBar);
+    const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    const spy = () => {
+      const line = offset() + innerHeight * 0.25;
+      let cur = null;
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= line) cur = s; });
+      links.forEach(a => {
+        const on = cur && a.getAttribute('href') === '#' + cur.id;
+        a.classList.toggle('is-on', !!on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    addEventListener('scroll', spy, { passive: true });
+    spy();
+  }
+
+  /* ---------- 스크롤 등장 ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  $$('.reveal, .steps, .regions').forEach(el => io.observe(el));
+
+  /* ---------- 숫자 롤링 (메인과 같은 슬롯머신 효과) ---------- */
+  $$('[data-roll]').forEach(el => {
+    const val = el.dataset.roll, unit = el.dataset.unit || '';
+    const digits = [...val];
+    el.innerHTML = `<span class="sr-only">${val}${unit}</span>` +
+      digits.map((_, i) => `<span class="roll" aria-hidden="true"><span class="roll__col">${
+        Array.from({ length: (i + 2) * 10 }, (_, k) => `<span>${k % 10}</span>`).join('')}</span></span>`).join('') +
+      (unit ? `<small aria-hidden="true">${unit}</small>` : '');
+    el._land = () => $$('.roll__col', el).forEach((col, i) => {
+      col.style.setProperty('--roll-dur', `${1.1 + i * 0.25}s`);
+      col.style.setProperty('--roll-delay', `${i * 0.08}s`);
+      col.style.transform = `translateY(-${(1 + i) * 10 + +digits[i]}em)`;
+    });
+    if (reduce) el._land();
+  });
+  if (!reduce) {
+    const rollIO = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      rollIO.unobserve(e.target);
+      e.target._land();
+    }), { threshold: 0.6 });
+    $$('[data-roll]').forEach(el => rollIO.observe(el));
+  }
+
+  /* ---------- 상담 배지: 하단 상담 띠·푸터와 겹치면 숨김 ---------- */
+  const badge = $('#consultBadge');
+  if (badge) {
+    const guards = $$('.cta, .footer');
+    const upd = () => {
+      const hit = guards.some(g => g.getBoundingClientRect().top < innerHeight - 40);
+      badge.classList.toggle('is-hidden', hit || scrollY < 200);
+    };
+    addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
+
+  /* ---------- 연혁: 지나간 해는 진하게, 왼쪽 시기 버튼이 따라감 ---------- */
+  const hList = $('.history__list');
+  if (hList) {
+    const years = $$('.year', hList);
+    const eras = $$('.era', hList);
+    const eraBtns = $$('.history__eras button');
+    const fill = $('.history__line span');
+    const upd = () => {
+      const line = innerHeight * 0.6;
+      years.forEach(y => y.classList.toggle('is-on', y.getBoundingClientRect().top < line));
+      const r = hList.getBoundingClientRect();
+      fill.style.setProperty('--fill', Math.min(100, Math.max(0, (line - r.top) / r.height * 100)).toFixed(1) + '%');
+      let cur = 0;
+      eras.forEach((e, i) => { if (e.getBoundingClientRect().top < line) cur = i; });
+      eraBtns.forEach((b, i) => b.classList.toggle('is-on', i === cur));
+    };
+    addEventListener('scroll', upd, { passive: true });
+    upd();
+    eraBtns.forEach((b, i) => b.addEventListener('click', () => scrollToEl(eras[i])));
+  }
+
+  /* ---------- 자주 묻는 질문: 하나를 열면 같은 묶음의 다른 답은 닫힘 ---------- */
+  $$('.faq details').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) $$('details', d.parentElement).forEach(o => { if (o !== d) o.open = false; });
+  }));
+
+  /* ---------- 협력 기업: 지역 막대 + 전체 목록 ---------- */
+  const partners = window.PENTECH_PARTNERS || [];
+  const bars = $('#regionBars');
+  const rows = $('#plistRows');
+  if (bars && rows && partners.length) {
+    const counts = {};
+    partners.forEach(p => { counts[p[0]] = (counts[p[0]] || 0) + 1; });
+    const regionList = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const max = counts[regionList[0]];
+    bars.innerHTML = regionList.map(r =>
+      `<button type="button" class="rbar" data-region="${esc(r)}" aria-pressed="false"><span class="rbar__name">${esc(r)}</span><span class="rbar__track"><span class="rbar__fill" style="--w:${(counts[r] / max * 100).toFixed(1)}%"></span></span><span class="rbar__num">${counts[r]}</span></button>`).join('');
+    const chips = $('#plistChips');
+    chips.innerHTML = ['전체', ...regionList].map(r =>
+      `<button type="button" class="chip${r === '전체' ? ' is-active' : ''}" data-region="${esc(r)}">${esc(r)} ${r === '전체' ? partners.length : counts[r]}</button>`).join('');
+    const search = $('#plistSearch'), count = $('#plistCount'), empty = $('#plistEmpty'), more = $('#plistMore');
+    const PAGE = 20;
+    let region = '전체', shown = PAGE;
+    const mark = (t, q) => { const s = esc(t); return q ? s.split(esc(q)).join(`<mark>${esc(q)}</mark>`) : s; };
+    function render() {
+      const q = search.value.trim();
+      const list = partners.filter(p => (region === '전체' || p[0] === region) && (!q || (p[1] + ' ' + p[3] + ' ' + p[0]).includes(q)));
+      rows.innerHTML = list.slice(0, shown).map(p =>
+        `<tr><td>${esc(p[0])}</td><td>${mark(p[1], q)}</td><td><a href="tel:${esc(p[2].replace(/[^0-9]/g, ''))}">${esc(p[2])}</a></td><td>${mark(p[3], q)}</td></tr>`).join('');
+      count.innerHTML = `${region === '전체' ? '전국' : esc(region)} 협약사 <b>${list.length}</b>곳`;
+      empty.hidden = list.length > 0;
+      more.hidden = list.length <= shown;
+      $$('.chip', chips).forEach(c => c.classList.toggle('is-active', c.dataset.region === region));
+      $$('.rbar', bars).forEach(b => {
+        const on = b.dataset.region === region;
+        b.classList.toggle('is-on', on);
+        b.classList.toggle('is-dim', region !== '전체' && !on);
+        b.setAttribute('aria-pressed', on);
+      });
+    }
+    const pick = r => { region = r; shown = PAGE; render(); };
+    chips.addEventListener('click', e => { const b = e.target.closest('[data-region]'); if (b) pick(b.dataset.region); });
+    bars.addEventListener('click', e => {
+      const b = e.target.closest('[data-region]'); if (!b) return;
+      pick(region === b.dataset.region ? '전체' : b.dataset.region);
+      scrollToEl($('#list'));
+    });
+    search.addEventListener('input', () => { shown = PAGE; render(); });
+    $('button', more).addEventListener('click', () => { shown += 40; render(); });
+    const q0 = new URLSearchParams(location.search).get('q');
+    if (q0) search.value = q0;
+    render();
+  }
+
+  /* ---------- 모달 공통 ---------- */
+  let lastFocus = null;
+  function openModal(m, focusEl) {
+    lastFocus = document.activeElement;
+    m.hidden = false;
+    document.body.classList.add('is-locked');
+    (focusEl || $('.modal__close', m)).focus();
+  }
+  function closeModal(m) {
+    if (m.hidden) return;
+    m.hidden = true;
+    document.body.classList.remove('is-locked');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(m); }));
+  addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal').forEach(closeModal); });
+
+  /* ---------- 검색 (페이지 사이를 이동) ---------- */
+  const sModal = $('#searchModal');
+  if (sModal) {
+    const sInput = $('#searchInput'), sResults = $('#searchResults');
+    const index = [
+      { t: '회사 소개', d: '회사 소개', u: 'about.html' },
+      { t: 'CEO 인사말', d: '회사 소개', u: 'about.html#ceo' },
+      { t: '비전', d: '회사 소개', u: 'about.html#vision' },
+      { t: '연혁', d: '회사 소개', u: 'about.html#history' },
+      { t: 'ESG 경영 · 사랑의 파란우산', d: '회사 소개', u: 'about.html#esg' },
+      { t: '오시는 길 · 본사 · 제2공장', d: '회사 소개', u: 'about.html#location' },
+      { t: '루프가드 지붕방수', d: '기술공법', u: 'tech.html#roof' },
+      { t: '월터가드 외벽보수/방수', d: '기술공법', u: 'tech.html#wall' },
+      { t: '펜터가드 지하주차장 바닥', d: '기술공법', u: 'tech.html#floor' },
+      { t: '로드가드 미끄럼방지 포장', d: '기술공법', u: 'tech.html#floor' },
+      { t: '폴리우레아 친환경 방수재', d: '기술공법', u: 'tech.html#polyurea' },
+      { t: '에어레카 AI 외벽 진단', d: '기술공법', u: 'tech.html#airreka' },
+      { t: '자주 묻는 질문 (FAQ)', d: '기술공법', u: 'tech.html#faq' },
+      { t: '특허 및 인증', d: '메인', u: 'index.html#patents' },
+      { t: '시공 전후 비교', d: '메인', u: 'index.html#before-after' },
+      { t: '협약사 리스트 92곳', d: '협력 기업', u: 'partners.html#list' },
+      { t: '협약 문의', d: '협력 기업', u: 'index.html?type=partner#contact' },
+      { t: '무료 AI 진단 (PROJECT 50)', d: '상담 문의', u: 'index.html?type=project50#contact' },
+      { t: '시공 상담·견적 · 1599-7041', d: '상담 문의', u: 'index.html?type=estimate#contact' },
+      ...partners.map(p => ({ t: p[1], d: `협약사 · ${p[0]}`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
+    ];
+    const KEYS = ['지붕방수', '외벽', '바닥', '에어레카', '연혁', 'ESG', '협약사'];
+    $('#searchKeys').innerHTML = KEYS.map(k => `<button type="button">${k}</button>`).join('');
+    $('#searchKeys').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      sInput.value = b.textContent; render(); sInput.focus();
+    });
+    let hits = [];
+    function render() {
+      const q = sInput.value.trim().replace(/\s+/g, '').toLowerCase();
+      if (!q) { sResults.innerHTML = ''; hits = []; return; }
+      hits = index.filter(x => (x.t + x.d).replace(/\s+/g, '').toLowerCase().includes(q)).slice(0, 30);
+      sResults.innerHTML = hits.length
+        ? hits.map(x => `<li><a href="${esc(x.u)}"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></a></li>`).join('')
+        : '<li class="is-empty">검색 결과가 없습니다. 전화 상담 1599-7041로 문의해 주세요.</li>';
+    }
+    // 같은 페이지 안의 결과는 창을 닫고 그 자리로 이동
+    sResults.addEventListener('click', e => {
+      const a = e.target.closest('a'); if (!a) return;
+      const url = new URL(a.href);
+      if (url.pathname === location.pathname && !url.search && url.hash) {
+        e.preventDefault(); closeModal(sModal);
+        const t = document.getElementById(url.hash.slice(1));
+        if (t) setTimeout(() => scrollToEl(t), 30);
+      }
+    });
+    sInput.addEventListener('input', render);
+    sInput.addEventListener('keydown', e => { if (e.key === 'Enter' && hits[0]) { e.preventDefault(); $('a', sResults).click(); } });
+    $('#searchOpen').addEventListener('click', () => { openModal(sModal, sInput); sInput.select(); });
+  }
+})();
