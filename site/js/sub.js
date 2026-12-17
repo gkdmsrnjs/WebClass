@@ -244,12 +244,6 @@
       { t: '시공 상담·견적 · 1599-7041', d: '상담 문의', u: 'index.html?type=estimate#contact' },
       ...partners.map(p => ({ t: p[1], d: `협약사 · ${p[0]}`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
     ];
-    const KEYS = ['지붕방수', '외벽', '바닥', '에어레카', '연혁', 'ESG', '협약사'];
-    $('#searchKeys').innerHTML = KEYS.map(k => `<button type="button">${k}</button>`).join('');
-    $('#searchKeys').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      sInput.value = b.textContent; render(); sInput.focus();
-    });
     let hits = [];
     function render() {
       const q = sInput.value.trim().replace(/\s+/g, '').toLowerCase();
