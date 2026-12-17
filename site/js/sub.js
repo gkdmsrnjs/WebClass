@@ -288,14 +288,15 @@
       { t: '로드가드 미끄럼방지 포장', d: '기술공법', u: 'tech.html#floor' },
       { t: '폴리우레아 친환경 방수재', d: '기술공법', u: 'tech.html#polyurea' },
       { t: '에어레카 AI 외벽 진단', d: '기술공법', u: 'tech.html#airreka' },
-      { t: '옥상남TV 유튜브 영상', d: '기술공법', u: 'tech.html#tv' },
-      { t: '자주 묻는 질문 (FAQ)', d: '기술공법', u: 'tech.html#faq' },
+      { t: '시공 영상 (옥상남TV) 유튜브', d: '기술공법', u: 'tech.html#tv' },
       { t: '특허 및 인증', d: '메인', u: 'index.html#patents' },
       { t: '시공 전후 비교', d: '메인', u: 'index.html#before-after' },
       { t: '협약사 리스트 92곳', d: '협력 기업', u: 'partners.html#list' },
       { t: '협약 문의', d: '협력 기업', u: 'index.html?type=partner#contact' },
-      { t: '무료 AI 진단 (PROJECT 50)', d: '상담 문의', u: 'index.html?type=project50#contact' },
-      { t: '시공 상담, 견적 (1599-7041)', d: '상담 문의', u: 'index.html?type=estimate#contact' },
+      { t: '시공 상담, 견적 (1599-7041)', d: '고객 지원', u: 'support.html#consult' },
+      { t: '무료 AI 진단 (PROJECT 50)', d: '고객 지원', u: 'index.html?type=project50#contact' },
+      { t: '자주 묻는 질문 (FAQ)', d: '고객 지원', u: 'support.html#faq' },
+      { t: '자료 다운로드, 루프가드 시방서 (PDF)', d: '고객 지원', u: 'support.html#download' },
       ...partners.map(p => ({ t: p[1], d: `${p[0]} 협약사`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
     ];
     const KEYS = ['지붕방수', '외벽', '바닥', '에어레카', '연혁', 'ESG', '협약사'];

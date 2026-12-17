@@ -254,6 +254,16 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .floor-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 88px; }
 .floor-pair .card { padding: 40px; }
 
+/* 자료 다운로드: 한 줄에 형식, 공법, 파일 이름, 보기 버튼. 호버 시 남색 */
+.dl { border-top: 1px solid var(--black); }
+.dl__row { display: grid; grid-template-columns: 64px 120px 1fr auto; align-items: center; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); transition: color .3s; }
+.dl__type { font-family: var(--en); font-size: 13px; letter-spacing: 1px; color: var(--navy); }
+.dl__cat { font-size: 15px; color: var(--gray); }
+.dl__name { font-weight: 500; font-size: 18px; letter-spacing: -.4px; }
+.dl__btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; transition: background .3s, color .3s, border-color .3s; }
+.dl__btn:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.dl__row:hover .dl__name { color: var(--navy); }
+
 /* FAQ */
 .faq { border-top: 1px solid var(--black); }
 .faq__group { margin-top: 56px; }

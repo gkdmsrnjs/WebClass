@@ -527,14 +527,15 @@
     { t: '시공 전후 비교 체험', d: '시공 전후', go: () => scrollToEl($('#before-after')) },
     { t: '협약사 모집, 협약 문의', d: '협력 기업', go: () => { scrollToEl(contact); presetForm({ type: 'partner' }); } },
     { t: '협약사 리스트 92곳', d: '협력 기업', go: () => openPartners() },
-    { t: '시공 상담, 견적 (1599-7041)', d: '상담 문의', go: () => scrollToEl(contact) },
+    { t: '시공 상담, 견적 (1599-7041)', d: '고객 지원', go: () => scrollToEl(contact) },
     { t: '회사 소개, CEO 인사말, 비전', d: '회사 소개', go: () => { location.href = 'about.html'; } },
     { t: '연혁', d: '회사 소개', go: () => { location.href = 'about.html#history'; } },
     { t: 'ESG 경영, 사랑의 파란우산', d: '회사 소개', go: () => { location.href = 'about.html#esg'; } },
     { t: '오시는 길, 본사, 제2공장', d: '회사 소개', go: () => { location.href = 'about.html#location'; } },
     { t: '루프가드, 월터가드, 펜터가드, 로드가드, 폴리우레아 공법', d: '기술공법', go: () => { location.href = 'tech.html'; } },
-    { t: '옥상남TV 유튜브 영상', d: '기술공법', go: () => { location.href = 'tech.html#tv'; } },
-    { t: '자주 묻는 질문 (FAQ)', d: '기술공법', go: () => { location.href = 'tech.html#faq'; } },
+    { t: '시공 영상 (옥상남TV) 유튜브', d: '기술공법', go: () => { location.href = 'tech.html#tv'; } },
+    { t: '자주 묻는 질문 (FAQ)', d: '고객 지원', go: () => { location.href = 'support.html#faq'; } },
+    { t: '자료 다운로드, 루프가드 시방서 (PDF)', d: '고객 지원', go: () => { location.href = 'support.html#download'; } },
     ...cards.map(c => ({ t: $('.cert__name', c).textContent, d: $('.cert__kind', c).textContent, go: () => showCert(c) })),
     ...partners.map(p => ({ t: p[1], d: `${p[0]} 협약사`, go: () => openPartners(p[1]) }))
   ];
