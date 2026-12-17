@@ -33,6 +33,9 @@
   st.setProperty('--sw', SW + 'px');
   st.setProperty('--ww', WW + 'px');
   st.setProperty('--c', (SW / 2 - SYM_W / 2) + 'px');
+  // 새로고침해도 맨 위에서 시작 (네비 로고가 히어로 위 흰색일 때 심볼과 같은 모양)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
   document.documentElement.classList.add('is-splash');
   document.body.prepend(el);
 
@@ -62,5 +65,8 @@
   el.addEventListener('animationend', e => {
     if (e.target === el) end();
   });
-  el.addEventListener('click', () => el.classList.add('is-skip'));
+  el.addEventListener('click', () => {   // 건너뛰기: 진짜 로고를 먼저 보이고 스플래시만 사라지게
+    document.documentElement.classList.remove('is-splash');
+    el.classList.add('is-skip');
+  });
 })();

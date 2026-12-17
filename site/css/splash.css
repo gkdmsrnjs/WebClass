@@ -5,11 +5,18 @@
    키프레임 시점과 이징은 Figma 모션 값 그대로
    ========================================================= */
 html.is-splash { overflow: hidden; }
+/* 스플래시 동안 진짜 네비 로고는 숨겨 두고, 끝날 때 심볼과 같은 자리에서 바꿔 끼움 */
+html.is-splash .nav__logo img { visibility: hidden; }
 
 .splash {
   position: fixed; inset: 0; z-index: 10000;
-  background: #181c61;
   cursor: pointer;
+  animation: splash-hold 3.5s linear forwards;   /* 끝나는 시점 알림용 */
+}
+/* 남색 배경만 사라지고, 심볼은 그대로 남아 네비 로고가 됨 */
+.splash::before {
+  content: ""; position: absolute; inset: 0;
+  background: #181c61;
   animation: splash-field 3.5s linear forwards;
 }
 /* 무대: Figma 1440 화면 기준 크기를 그대로 두고, 좁은 화면에선 --k 만큼 줄임 */
@@ -30,6 +37,7 @@ html.is-splash { overflow: hidden; }
   position: absolute; left: 175.5px; top: 0;
   width: var(--ww); height: 119.5px;
   overflow: hidden;
+  animation: splash-word 3.5s linear forwards;   /* 다 가려진 뒤엔 남색 판도 치움 */
 }
 .splash__wm {
   position: absolute; inset: 0;
@@ -41,6 +49,11 @@ html.is-splash { overflow: hidden; }
   animation: splash-cover 3.5s linear forwards;
 }
 
+@keyframes splash-hold { from { opacity: 1; } to { opacity: 1; } }
+@keyframes splash-word {
+  0%, 75.429% { visibility: visible; }
+  75.5%, 100% { visibility: hidden; }
+}
 @keyframes splash-field {
   0% { opacity: 1; }
   81.714% { animation-timing-function: ease-in-out; opacity: 1; }
