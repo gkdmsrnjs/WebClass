@@ -27,7 +27,7 @@
     }
     // 건물에서 고른 부위 표시
     $$('.mk, .bv__drone', layout).forEach(el => el.classList.toggle('is-sel', el.dataset.part === PART_OF[v.id]));
-    const tv = $('.bldg__tv', layout); if (tv) tv.classList.toggle('is-sel', v.id === 'tv');
+    const tv = $('.consult-badge--tv'); if (tv) tv.classList.toggle('is-sel', v.id === 'tv');
     dispatchEvent(new CustomEvent('techview', { detail: PART_OF[v.id] || '' }));
     // 상단 메뉴나 다른 페이지에서 온 경우만 내용 위치로 바로(애니메이션 없이) 이동
     if (jump) { let y = 0; for (let el = v; el; el = el.offsetParent) y += el.offsetTop; scrollTo({ top: y - offset(), behavior: 'instant' }); }   // 등장 애니메이션 중이라 offsetTop으로 계산
@@ -193,7 +193,7 @@
     const guards = $$('.cta, .footer');
     const upd = () => {
       const hit = guards.some(g => g.getBoundingClientRect().top < innerHeight - 40);
-      badge.classList.toggle('is-hidden', hit || scrollY < 200);
+      badge.classList.toggle('is-hidden', hit || (scrollY < 200 && !('always' in badge.dataset)));
     };
     addEventListener('scroll', upd, { passive: true });
     upd();
