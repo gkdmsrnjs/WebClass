@@ -425,6 +425,18 @@
     }).observe(stage);
   }
 
+  // 협약사 띠: 배경 사진이 스크롤보다 살짝 느리게 움직임(패럴랙스)
+  const partnerSec = $('.partner'), partnerBg = $('.partner__bg');
+  if (partnerBg && !reduce) {
+    const moveBg = () => {
+      const r = partnerSec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      partnerBg.style.setProperty('--py', ((r.top + r.height / 2 - innerHeight / 2) * -0.12).toFixed(1) + 'px');
+    };
+    addEventListener('scroll', moveBg, { passive: true });
+    moveBg();
+  }
+
   /* ---------- 9. 모달 공통 ---------- */
   let lastFocus = null;
   function openModal(m, focusEl) {
