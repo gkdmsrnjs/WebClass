@@ -294,8 +294,8 @@
       { t: '협약사 리스트 92곳', d: '협력 기업', u: 'partners.html#list' },
       { t: '협약 문의', d: '협력 기업', u: 'index.html?type=partner#contact' },
       { t: '무료 AI 진단 (PROJECT 50)', d: '상담 문의', u: 'index.html?type=project50#contact' },
-      { t: '시공 상담, 견적 · 1599-7041', d: '상담 문의', u: 'index.html?type=estimate#contact' },
-      ...partners.map(p => ({ t: p[1], d: `협약사 · ${p[0]}`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
+      { t: '시공 상담, 견적 (1599-7041)', d: '상담 문의', u: 'index.html?type=estimate#contact' },
+      ...partners.map(p => ({ t: p[1], d: `${p[0]} 협약사`, u: 'partners.html?q=' + encodeURIComponent(p[1]) + '#list' }))
     ];
     const KEYS = ['지붕방수', '외벽', '바닥', '에어레카', '연혁', 'ESG', '협약사'];
     $('#searchKeys').innerHTML = KEYS.map(k => `<button type="button">${k}</button>`).join('');
