@@ -120,7 +120,7 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 /* =========================================================
    회사 소개
    ========================================================= */
-.overview { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: start; }
+.overview { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: start; }   /* 왼쪽 정보 표, 오른쪽 설명 */
 .overview__quote { font-weight: 500; font-size: 40px; line-height: 1.35; letter-spacing: -1.4px; }
 .overview__quote em { font-style: normal; color: var(--navy); }
 .overview__text { margin-top: 28px; font-size: 17px; line-height: 1.8; color: var(--gray); }
@@ -132,11 +132,11 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 /* 회사 개요: 사진을 섹션 배경으로. 왼쪽(글, 세로 메뉴)은 흰색으로 밝게 풀고 오른쪽으로 갈수록 사진이 드러남 */
 .ov { position: relative; }
 /* 사진은 세로 메뉴 오른쪽(메뉴와 본문 사이 간격의 가운데)부터 화면 끝까지만 깔고,
-   왼쪽은 흰색으로 풀어 글이 읽히게, 아래로 갈수록 투명해져 다음 섹션으로 자연스럽게 사라짐 */
+   설명이 놓인 오른쪽은 흰색으로 풀어 글이 읽히게, 아래로 갈수록 투명해져 다음 섹션으로 자연스럽게 사라짐 */
 .ov::before {
   content: ''; position: absolute; top: 0; bottom: 0; right: 0; z-index: 0; pointer-events: none;
   left: calc(max(0px, (100% - var(--max)) / 2) + var(--pad) + var(--snb) + var(--snb-gap) / 2);
-  background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.85) 40%, rgba(255,255,255,.3) 100%), var(--img) center 60% / cover no-repeat;
+  background: linear-gradient(90deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.5) 35%, rgba(255,255,255,.92) 60%, rgba(255,255,255,.95) 100%), var(--img) center 60% / cover no-repeat;   /* 설명이 있는 오른쪽을 밝게 */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 120px), linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
   -webkit-mask-composite: source-in;
           mask-image: linear-gradient(90deg, transparent 0, #000 120px), linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
