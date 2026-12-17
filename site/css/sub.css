@@ -7,10 +7,10 @@
 .nav .nav__menu a[aria-current="page"]::after { width: 100%; left: 0; }
 .nav.is-solid .nav__menu a[aria-current="page"], .nav.is-open .nav__menu a[aria-current="page"] { color: var(--navy); }
 
-/* ---------- 페이지 제목 (흰 바탕에 큰 영문 제목만, 메인처럼 센 이미지 띠는 쓰지 않음) ---------- */
+/* ---------- 페이지 제목 (흰 바탕에 큰 한글 제목만, 메인처럼 센 이미지 띠는 쓰지 않음) ---------- */
 .pagehead { padding-top: 62px; border-bottom: 1px solid var(--line); background: #fff; }
 .pagehead__inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-top: 72px; padding-bottom: 52px; }
-.pagehead__title { font-family: var(--en); font-weight: 500; font-size: 96px; line-height: .9; letter-spacing: -4px; color: var(--black); }
+.pagehead__title { font-family: var(--kr); font-weight: 500; font-size: 80px; line-height: 1.05; letter-spacing: -3.2px; color: var(--black); }
 .pagehead__dot { font-style: normal; color: var(--navy); margin-left: 2px; }
 .pagehead__crumb { display: flex; gap: 8px; padding-bottom: 6px; font-size: 13px; color: var(--gray); }
 .pagehead__crumb span:last-child { color: var(--black); }
