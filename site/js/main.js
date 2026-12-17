@@ -537,6 +537,12 @@
     ...cards.map(c => ({ t: $('.cert__name', c).textContent, d: $('.cert__kind', c).textContent, go: () => showCert(c) })),
     ...partners.map(p => ({ t: p[1], d: `협약사 · ${p[0]}`, go: () => openPartners(p[1]) }))
   ];
+  const KEYS = ['지붕방수', '외벽', '바닥재', '에어레카', '프로젝트 50', '특허', '협약사'];
+  $('#searchKeys').innerHTML = KEYS.map(k => `<button type="button">${k}</button>`).join('');
+  $('#searchKeys').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sInput.value = b.textContent; renderSearch(); sInput.focus();
+  });
   let hits = [];
   function renderSearch() {
     const q = sInput.value.trim().replace(/\s+/g, '').toLowerCase();
