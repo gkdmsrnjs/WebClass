@@ -134,7 +134,7 @@ address { font-style: normal; }
 /* 메뉴에 올리면 아래로 하위 메뉴가 쫘르륵 펼쳐짐 (흰 패널 + 항목이 차례로 내려옴) */
 .nav__item { position: relative; }
 .nav__panel {
-  position: absolute; left: 0; right: 0; top: 62px; height: 340px; z-index: -1;
+  position: absolute; left: 0; right: 0; top: 62px; height: 355px; z-index: -1;
   background: #fff; box-shadow: 0 1px 0 var(--line), 0 24px 40px rgba(14,16,51,.07);
   clip-path: inset(0 0 100% 0); transition: clip-path .45s var(--ease); pointer-events: none;
 }
@@ -151,11 +151,12 @@ address { font-style: normal; }
 .nav .nav__sub a::after { display: none; }
 .nav .nav__sub a:hover, .nav .nav__sub a:focus-visible { color: var(--navy); transform: translateX(4px); }
 /* 기술공법 하위 메뉴: 부위(지붕, 외벽, 바닥, 에어레카) 옆에 공법을 묶고, 아래에 옥상남TV, 자주 묻는 질문 */
-.nav__sub--group { gap: 12px; }
-.nav__grp { display: grid; grid-template-columns: 64px auto; align-items: start; }
+/* 묶음 사이는 넓게(26px), 묶음 안 항목은 촘촘하게(4px) 해서 네 묶음이 따로 보이게 */
+.nav__sub--group { gap: 26px; }
+.nav__grp { display: grid; grid-template-columns: 78px auto; align-items: start; }
 .nav .nav__grp-title { color: var(--black); font-weight: 500; }
-.nav__grp-items { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-left: 14px; border-left: 1px solid var(--line); font-size: 14px; }
-.nav__extra { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.nav__grp-items { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-left: 16px; border-left: 1px solid var(--line); font-size: 14px; }
+.nav__extra { margin-top: 0; padding-top: 22px; border-top: 1px solid var(--line); }
 
 .nav__inner {
   max-width: var(--max); height: 100%; margin: 0 auto; padding: 0 var(--pad);   /* 본문·탭과 같은 기준선 */
@@ -473,7 +474,7 @@ address { font-style: normal; }
   position: relative; overflow: hidden; color: #fff; background: #0e1033;
 }
 .partner__bg {
-  position: absolute; inset: -6% 0; background: url(../images/hero4.jpg) center 40% / cover no-repeat;
+  position: absolute; inset: -6% 0; background: url(../images/pt_partner_aerial.webp) center 40% / cover no-repeat;
   transform: translateY(var(--py, 0px)) scale(1.04); will-change: transform;
 }
 .partner::before {
