@@ -165,7 +165,7 @@
   /* ---------- 3. 무료 상담 배지 ---------- */
   const badge = $('#consultBadge');
   const contact = $('#contact');
-  const guards = () => $$('.banner, .slogan__foot a, .tech__item.is-active .tech__cta, .ba__ctrl, .ba__chip--right, .partner__btns, .banner .pill, .arrows, .footer__menus, .footer__bottom address');
+  const guards = () => $$('.banner, .tech__item.is-active .tech__cta, .ba__ctrl, .ba__chip--right, .partner__btns, .banner .pill, .arrows, .footer__menus, .footer__bottom address');
   const overlap = (a, b, pad = 16) => !(a.right + pad < b.left || a.left - pad > b.right || a.bottom + pad < b.top || a.top - pad > b.bottom);
   let badgeTick = false;
   function updateBadge() {
@@ -192,19 +192,23 @@
   $$('[data-reveal-words]').forEach(line => {
     const words = line.textContent.trim().split(/\s+/);
     const extra = line.classList.contains('slogan__line--gray') ? 260 : 0;
+    // 글자마다 감싸서, 스크롤 정도에 따라 한 글자씩 회색 → 검정으로 칠함
     line.innerHTML = words.map((w, i) =>
-      `<span class="word"><span style="transition-delay:${i * 90 + extra}ms">${w}</span></span>`).join(' ');
+      `<span class="word"><span style="transition-delay:${i * 90 + extra}ms">${[...w].map(ch => `<span class="ch">${ch}</span>`).join('')}</span></span>`).join(' ');
   });
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
   }, { threshold: 0.2 });
   $$('.reveal, .slogan__text').forEach(el => io.observe(el));
 
-  const grayLine = $('.slogan__line--gray');
+  // 슬로건: 글자 윗부분이 화면 80% 지점에 오면 칠하기 시작, 30% 지점에 오면 전부 검정
+  const sloganText = $('.slogan__text');
+  const sloganChars = $$('.ch', sloganText);
   function fillSlogan() {
-    const r = grayLine.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.55)));
-    grayLine.style.setProperty('--fill', p.toFixed(3));
+    const top = sloganText.getBoundingClientRect().top;
+    const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.8 - top) / (innerHeight * 0.5)));
+    const n = Math.round(p * sloganChars.length);
+    sloganChars.forEach((c, i) => c.classList.toggle('is-on', i < n));
   }
   addEventListener('scroll', fillSlogan, { passive: true });
   fillSlogan();

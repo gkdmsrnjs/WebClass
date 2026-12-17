@@ -232,28 +232,19 @@ address { font-style: normal; }
 @keyframes badgeIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* ================= 슬로건 ================= */
-.slogan { height: 601px; position: relative; }
+.slogan { height: 480px; position: relative; }
 .slogan .container { position: relative; height: 100%; }
 .slogan__text {
   position: absolute; top: 117px; left: 42px; display: flex; flex-direction: column; gap: 11px;
   font-weight: 500; font-size: 104px; line-height: 1.12; letter-spacing: -5.2px;
 }
 .slogan__line { display: block; }
-.slogan__line--dark { color: var(--black); }
-.slogan__line--gray { color: var(--muted); }
+/* 두 줄 모두 회색에서 시작, 스크롤하면 한 글자씩 검정으로 (main.js가 .is-on을 붙임) */
+.slogan .ch { color: var(--muted); transition: color .35s; }
+.slogan .ch.is-on { color: var(--black); }
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .word > span { display: inline-block; transform: translateY(105%); transition: transform 1s var(--ease-out); }
 .is-in .word > span { transform: none; }
-/* 회색 줄: 스크롤하면 글자가 검정으로 채워짐 */
-.slogan__line--gray .word > span {
-  background: linear-gradient(90deg, var(--black) 50%, var(--muted) 50%);
-  background-size: 200% 100%; background-position: calc(100% - var(--fill, 0) * 100%) 0;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.slogan__foot {
-  position: absolute; left: var(--pad); right: var(--pad); top: 436px; border-top: 1px solid var(--line);
-  display: flex; justify-content: flex-end; padding-top: 28px;
-}
 
 /* ================= 특허 및 인증 ================= */
 .patents { padding: 120px 0 80px; }
