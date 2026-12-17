@@ -91,6 +91,11 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .photo { position: relative; overflow: hidden; margin: 0; background: #eceef3; }
 .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .photo:hover img { transform: scale(1.05); }
+/* 넓은 사진 띠(회사 개요, 비전, 협약 문의)와 두 장 나란히(ESG) */
+.photo--wide { aspect-ratio: 3 / 1; }
+.photo--wide + .facts, .photo--wide + .cards { margin-top: 24px; }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.photo-pair .photo { aspect-ratio: 8 / 5; }
 .photo figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(255,255,255,.95); color: var(--black); font-size: 13px; padding: 6px 12px; border-radius: 0; }
 
 /* 하단 상담 띠 */
@@ -142,6 +147,7 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .ceo__headline span { color: var(--navy); }
 .ceo__body p { font-size: 18px; line-height: 1.9; color: #333; }
 .ceo__body p + p { margin-top: 26px; }
+.ceo__photo { aspect-ratio: 5 / 3; margin-bottom: 48px; }
 .ceo__sign { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: 16px; }
 .ceo__sign span { font-size: 14px; color: var(--gray); }
 .ceo__sign b { font-weight: 500; font-size: 24px; letter-spacing: 2px; }

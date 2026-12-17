@@ -320,6 +320,8 @@ address { font-style: normal; }
 .slogan .ch.is-on { color: var(--black); }
 /* 큰 제목에 일부러 찍은 마침표는 정사각형 (슬로건은 글자처럼 회색 → 칠해지면 남색) */
 .sq-dot, .ch--dot { display: inline-block; width: .15em; height: .15em; margin-left: .08em; vertical-align: baseline; background: var(--navy); font-style: normal; }
+/* 어두운 띠(하단 상담 띠, 메인 협약사 모집) 위에서는 남색이 묻히므로 흰색 */
+.cta .sq-dot, .partner .sq-dot { background: #fff; }
 .slogan .ch--dot { background: var(--muted); transition: background-color .35s; }
 .slogan .ch--dot.is-on { background: var(--navy); }
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
