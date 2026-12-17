@@ -168,11 +168,14 @@
     partners.forEach(p => { counts[p[0]] = (counts[p[0]] || 0) + 1; });
     const areas = $$('.pmap__area', pmap);
     areas.forEach(a => { if (counts[a.dataset.area]) { a.classList.add('has'); a.dataset.region = a.dataset.area; } });
-    // 협약사가 있는 지역만 원을 남기고, 많을수록 크게
+    // 협약사가 있는 지역만 네모 표시를 남기고, 많을수록 크게
     const pins = $$('.pmap__pin', pmap).filter(g => {
       const n = counts[g.dataset.region] || 0;
       if (!n) { g.style.display = 'none'; return false; }
-      $('circle', g).setAttribute('r', (9 + Math.sqrt(n) * 2.6).toFixed(1));
+      const h = +(9 + Math.sqrt(n) * 2.6).toFixed(1);   // 정사각형 한 변의 절반
+      const sq = $('rect', g);
+      sq.setAttribute('x', -h); sq.setAttribute('y', -h);
+      sq.setAttribute('width', h * 2); sq.setAttribute('height', h * 2);
       $('text', g).textContent = n;
       g.setAttribute('aria-label', `${g.dataset.region} 협약사 ${n}곳`);
       return true;
