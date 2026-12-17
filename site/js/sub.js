@@ -204,6 +204,7 @@
     const search = $('#plistSearch'), count = $('#plistCount'), empty = $('#plistEmpty'), more = $('#plistMore');
     const PAGE = 10;   // 처음 10곳, 더 보기마다 10곳씩
     let region = '전체', shown = PAGE;
+    const resetBtn = $('.pmap__reset', pmap);
     const moreBtn = $('[data-act="more"]', more), foldBtn = $('[data-act="fold"]', more);
     const mark = (t, q) => { const s = esc(t); return q ? s.split(esc(q)).join(`<mark>${esc(q)}</mark>`) : s; };
     function render() {
@@ -211,8 +212,8 @@
       const list = partners.filter(p => (region === '전체' || p[0] === region) && (!q || (p[1] + ' ' + p[3] + ' ' + p[0]).includes(q)));
       rows.innerHTML = list.slice(0, shown).map(p =>
         `<tr data-region="${esc(p[0])}"><td>${esc(p[0])}</td><td>${mark(p[1], q)}</td><td><a href="tel:${esc(p[2].replace(/[^0-9]/g, ''))}">${esc(p[2])}</a></td><td>${mark(p[3], q)}</td></tr>`).join('');
-      count.innerHTML = `${region === '전체' ? '전국' : esc(region)} 협약사 <b>${list.length}</b>곳` +
-        (region !== '전체' ? '<button type="button" class="plist__reset">전체 보기</button>' : '');
+      count.innerHTML = `${region === '전체' ? '전국' : esc(region)} 협약사 <b>${list.length}</b>곳`;
+      resetBtn.hidden = region === '전체';   // 확대된 지도 위에서 전국으로 돌아가는 버튼
       empty.hidden = list.length > 0;
       // 더 볼 것이 있으면 '더 보기', 한 번이라도 펼쳤으면 '접기'를 나란히. 처음부터 다 보이면 둘 다 없음
       const canMore = list.length > shown, canFold = shown > PAGE && list.length > PAGE;
@@ -229,7 +230,7 @@
       const g = e.target.closest('.pmap__pin');
       if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.region); }
     });
-    count.addEventListener('click', e => { if (e.target.closest('.plist__reset')) { region = '전체'; shown = PAGE; render(); } });
+    resetBtn.addEventListener('click', e => { e.stopPropagation(); region = '전체'; shown = PAGE; render(); });
     // 지도 위 지역이나 목록의 행에 올리면 그 지역을 살짝 강조
     const hint = r => [...areas, ...pins].forEach(el => el.classList.toggle('is-hint', !!r && el.dataset.region === r));
     pmap.addEventListener('mouseover', e => { const el = e.target.closest('[data-region]'); hint(el && el.dataset.region); });
