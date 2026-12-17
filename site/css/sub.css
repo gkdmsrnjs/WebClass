@@ -117,9 +117,9 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 /* 따라다니는 상담 배지 (하위 페이지용: 처음부터 오른쪽 아래) */
 .consult-badge.is-sub { position: fixed; right: 24px; bottom: 24px; }
 /* 기술공법: 시공 영상 보기 배지 (흰 동그라미 + 남색 테두리, 작업자는 원 안에) */
-.consult-badge--tv.is-fixed { width: 124px; height: 124px; padding: 0 0 13px; gap: 0; justify-content: flex-end; overflow: hidden;
+.consult-badge--tv.is-fixed { width: 156px; height: 156px; padding: 0 0 22px; gap: 0; justify-content: flex-end; overflow: hidden;
   border-radius: 50%; background: #fff; border: 1.5px solid var(--navy); box-shadow: 0 10px 28px rgba(24,28,97,.18); }
-.badge-worker { position: absolute; left: 50%; bottom: 46px; width: 62px; height: auto; margin-left: -31px; transform-origin: 50% 100%;
+.badge-worker { position: absolute; left: 50%; bottom: 60px; width: 70px; height: auto; margin-left: -35px; transform-origin: 50% 100%;
   filter: drop-shadow(0 6px 8px rgba(24,28,97,.22)); transition: transform .45s var(--ease-out); }
 /* 마우스 따라 살짝 기울어 입체처럼 */
 .consult-badge--tv .badge-worker { transform: perspective(320px) rotateY(var(--bry, 0deg)) rotateX(var(--brx, 0deg)); }
