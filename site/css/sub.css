@@ -650,3 +650,8 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .esg .card--hover:hover { transform: none; box-shadow: none; }
 .esg .card--hover > * { transform-origin: left center; transition: transform .5s var(--ease); }
 .esg .card--hover:hover > * { transform: scale(1.04); }
+
+/* 고객 지원 카드 사진: 카드 위쪽을 꽉 채움, 올리면 사진만 살짝 확대 */
+.card__img { display: block; margin: -36px -32px 12px; aspect-ratio: 16 / 7; overflow: hidden; background: #eceef3; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+a.card:hover .card__img img { transform: scale(1.06); }
