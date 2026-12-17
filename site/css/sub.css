@@ -261,9 +261,12 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 /* 구글 지도, 카카오맵, 네이버 지도 아이콘 */
 .place__maps { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
 .place__maps-label { font-size: 14px; color: var(--gray); margin-right: 8px; }
-.maplink { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); background: #fff; transition: border-color .3s, transform .3s var(--ease); }
-.maplink svg { width: 24px; height: 24px; display: block; }
-.maplink:hover { border-color: var(--navy); transform: translateY(-2px); }
+/* 카카오맵 로고는 노란 둥근 상자 그대로, 구글과 네이버는 같은 둥글기의 흰 상자에 연회색 선.
+   풍선(핀) 크기는 카카오 핀(상자 높이의 약 74%)에 맞춤 */
+.maplink { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 6px; overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.maplink img { display: block; }
+.maplink--box { background: #fff; border: 1px solid #dcdee3; }
+.maplink:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(24,28,97,.12); }
 
 /* =========================================================
    기술공법 및 사례
