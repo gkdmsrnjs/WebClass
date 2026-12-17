@@ -180,6 +180,27 @@
       g.setAttribute('aria-label', `${g.dataset.region} 협약사 ${n}곳`);
       return true;
     });
+    // 지도 확대: 고른 지역이 가운데에 꽉 차도록 지역 면은 키우고, 숫자 네모는 크기 그대로 자리만 옮김
+    const svg = $('.pmap__svg', pmap), areaG = $('.pmap__areas', pmap);
+    const [, , VW, VH] = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+    const pinXY = new Map();
+    pins.forEach(g => {
+      const m = g.getAttribute('transform').match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/);
+      pinXY.set(g, [+m[1], +m[2]]);
+      g.removeAttribute('transform');
+    });
+    function zoomTo(r) {
+      let k = 1, tx = 0, ty = 0;
+      const shape = r !== '전체' && areas.find(a => a.dataset.area === r);
+      if (shape) {
+        const b = shape.getBBox(), pad = 40;
+        k = Math.min(4, (VW - pad * 2) / b.width, (VH - pad * 2) / b.height);
+        tx = VW / 2 - (b.x + b.width / 2) * k;
+        ty = VH / 2 - (b.y + b.height / 2) * k;
+      }
+      areaG.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
+      pins.forEach(g => { const [x, y] = pinXY.get(g); g.style.transform = `translate(${x * k + tx}px, ${y * k + ty}px)`; });
+    }
     const search = $('#plistSearch'), count = $('#plistCount'), empty = $('#plistEmpty'), more = $('#plistMore');
     const PAGE = 20;
     let region = '전체', shown = PAGE;
@@ -196,6 +217,7 @@
       pmap.classList.toggle('is-filtered', region !== '전체');
       [...areas, ...pins].forEach(el => el.classList.toggle('is-on', el.dataset.region === region));
       pins.forEach(g => g.setAttribute('aria-pressed', g.dataset.region === region));
+      zoomTo(region);
     }
     const pick = r => { region = region === r ? '전체' : r; shown = PAGE; render(); };
     pmap.addEventListener('click', e => { const el = e.target.closest('[data-region]'); if (el) pick(el.dataset.region); });
@@ -215,6 +237,7 @@
     const q0 = new URLSearchParams(location.search).get('q');
     if (q0) search.value = q0;
     render();
+    requestAnimationFrame(() => requestAnimationFrame(() => pmap.classList.add('is-ready')));   // 첫 배치 뒤부터 움직임
   }
 
   /* ---------- 모달 공통 ---------- */
