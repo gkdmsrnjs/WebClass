@@ -3,33 +3,20 @@
    메인(style.css)의 색·글꼴·버튼·칩을 그대로 쓰고, 하위 페이지에만 필요한 부분을 더함
    ========================================================= */
 
-/* 상단 메뉴: 지금 보고 있는 페이지는 밑줄로 표시 (대표 이미지 위에서는 흰색, 흰 배경에서는 남색) */
+/* 상단 메뉴: 지금 보고 있는 페이지는 남색 밑줄로 표시 (하위 페이지는 처음부터 흰 배경) */
 .nav .nav__menu a[aria-current="page"]::after { width: 100%; left: 0; }
 .nav.is-solid .nav__menu a[aria-current="page"], .nav.is-open .nav__menu a[aria-current="page"] { color: var(--navy); }
 
-/* ---------- 상단 대표 이미지 띠 ---------- */
-.subhero {
-  position: relative; height: 520px; overflow: hidden; color: #fff; background: #0e1033;
-}
-.subhero__bg {
-  position: absolute; inset: -4% 0; background: var(--img) center / cover no-repeat;
-  transform: translateY(var(--py, 0px)) scale(1.04); animation: subheroZoom 2.4s var(--ease-out) both;
-}
-@keyframes subheroZoom { from { transform: scale(1.14); } }
-.subhero::before {
-  content: ''; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(90deg, rgba(14,16,51,.9) 0%, rgba(24,28,97,.72) 52%, rgba(14,16,51,.45) 100%);
-}
-.subhero__inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 72px; }
-.subhero__crumb { display: flex; gap: 8px; font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 28px; }
-.subhero__crumb a:hover { color: #fff; }
-.subhero__title { font-weight: 500; font-size: 64px; line-height: 1.15; letter-spacing: -2.6px; }
-.subhero__lead { margin-top: 20px; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 640px; }
-.subhero .eyebrow { color: rgba(255,255,255,.85); }
-.subhero__inner > * { opacity: 0; transform: translateY(24px); animation: riseIn .9s var(--ease-out) forwards; }
-.subhero__inner > *:nth-child(2) { animation-delay: .1s; }
-.subhero__inner > *:nth-child(3) { animation-delay: .2s; }
-.subhero__inner > *:nth-child(4) { animation-delay: .3s; }
+/* ---------- 페이지 제목 (흰 바탕에 큰 영문 제목만, 메인처럼 센 이미지 띠는 쓰지 않음) ---------- */
+.pagehead { padding-top: 62px; border-bottom: 1px solid var(--line); background: #fff; }
+.pagehead__inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-top: 72px; padding-bottom: 52px; }
+.pagehead__title { font-family: var(--en); font-weight: 500; font-size: 96px; line-height: .9; letter-spacing: -4px; color: var(--black); }
+.pagehead__dot { font-style: normal; color: var(--navy); margin-left: 2px; }
+.pagehead__crumb { display: flex; gap: 8px; padding-bottom: 6px; font-size: 13px; color: var(--gray); }
+.pagehead__crumb span:last-child { color: var(--black); }
+.pagehead__crumb a:hover { color: var(--navy); }
+.pagehead__inner > * { opacity: 0; transform: translateY(20px); animation: riseIn .9s var(--ease-out) forwards; }
+.pagehead__inner > *:nth-child(2) { animation-delay: .12s; }
 
 /* ---------- 섹션 바로가기 띠 (스크롤하면 메뉴 아래에 붙음) ---------- */
 .subtabs { position: sticky; top: 62px; z-index: 40; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); }

@@ -32,7 +32,7 @@
     if (t) addEventListener('load', () => setTimeout(() => scrollTo({ top: t.getBoundingClientRect().top + scrollY - offset() + 1, behavior: 'instant' }), 60));
   }
 
-  /* ---------- 상단 메뉴: 대표 이미지 위에서는 투명, 지나면 흰 배경 ---------- */
+  /* ---------- 상단 메뉴: 하위 페이지는 대표 이미지가 없어 처음부터 흰 배경 ---------- */
   const nav = $('.nav');
   const subhero = $('.subhero');
   const onScrollNav = () => {
