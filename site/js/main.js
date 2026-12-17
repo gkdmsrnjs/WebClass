@@ -326,7 +326,7 @@
     li.addEventListener('mouseenter', () => { stopAuto(); setTech(li.dataset.key); });
     name.addEventListener('click', () => { stopAuto(); setTech(li.dataset.key); });
     name.addEventListener('focus', () => { stopAuto(); setTech(li.dataset.key); });
-    $('.tech__cta', li).addEventListener('click', () => presetForm({ type: li.dataset.type || 'estimate', part: li.dataset.part }));
+    // '자세히 보기'는 tech.html의 해당 공법으로 이동 (상담 폼 미리 선택은 하지 않음)
   });
   $('.tech').addEventListener('mouseenter', stopAuto);
   new IntersectionObserver(([e]) => {
