@@ -408,76 +408,33 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 .plist__src { margin-top: 18px; font-size: 13px; color: var(--gray); }
 mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 
-/* ===== 기술공법: 건물로 공법 고르기 (CSS 3D, 실제 재질 색) ===== */
+/* ===== 기술공법: 건물로 공법 고르기 (실사 사진 + 깊이 지도) ===== */
 .bldg { padding: 100px 0 80px; overflow: hidden; }
 .bldg__in { display: grid; grid-template-columns: 300px 1fr; gap: 0; align-items: start; }
 .bldg__text { position: relative; z-index: 2; padding-top: 40px; }
 .bldg__eyebrow { color: var(--navy); }
 .bldg__desc { margin-top: 24px; font-size: 16px; line-height: 1.8; color: #555; word-break: keep-all; }
 
-.bldg__stage { position: relative; height: 760px; margin-right: calc(var(--pad) * -1); perspective: 5000px;
-  background: radial-gradient(ellipse 60% 50% at 52% 58%, #eef1f6 0%, rgba(238,241,246,0) 70%); }
-.b3 {
-  --rx: -30deg; --ry: -45deg;
-  position: absolute; left: 52%; top: 58%; width: 0; height: 0; transform-style: preserve-3d;
-  transform: scale3d(1.08,1.08,1.08) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 1s var(--ease-out);
-}
-.b3__part { position: absolute; left: 0; top: 0; display: block; transform-style: preserve-3d; cursor: pointer;
-  transform: translate3d(0,-70px,0); transition: transform 1.1s var(--ease-out); }
-.bldg__stage.is-in .b3__part { transform: none; }
-.bldg__stage.is-in .b3__part[data-part="wall"] { transition-delay: .12s; }
-.bldg__stage.is-in .b3__part[data-part="roof"] { transition-delay: .24s; }
-.bldg__stage.is-in .b3__part[data-part="drone"] { transition-delay: .4s; }
-.bldg__stage.is-in .b3__part[data-part="roof"].is-h { transform: translate3d(0,-28px,0); transition-delay: 0s; transition-duration: .6s; }
-.bldg__stage.is-in .b3__part[data-part="drone"].is-h { transform: translate3d(0,-14px,0); transition-delay: 0s; transition-duration: .6s; }
-.b3 .f { position: absolute; left: 0; top: 0; transform-origin: 0 0; box-sizing: border-box; background-repeat: repeat;
-  box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08); transition: filter .4s; }
-/* 재질 색: 정면은 밝게, 오른쪽 면은 그늘, 윗면은 햇빛 */
-.b3 .pwf { background: #ece9e3 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2230%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%239fb4c9%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%236b819b%22/%3E%3Cstop offset=%221%22 stop-color=%22%234c5f78%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%220%22 y=%220%22 width=%2220%22 height=%222%22 fill=%22%23000%22 fill-opacity=%22.06%22/%3E%3Crect x=%220%22 y=%228%22 width=%2220%22 height=%2215%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M0 8.5h20M0 22.5h20%22 stroke=%22%232f3644%22 stroke-opacity=%22.55%22/%3E%3Cpath d=%22M19.5 8v15%22 stroke=%22%232f3644%22 stroke-opacity=%22.7%22/%3E%3Cpath d=%22M3 21l8-12%22 stroke=%22%23fff%22 stroke-opacity=%22.25%22 stroke-width=%222%22/%3E%3C/svg%3E"); }
-.b3 .pwr { background: #d3cfc8 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2230%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%237d93aa%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%2353677f%22/%3E%3Cstop offset=%221%22 stop-color=%22%233c4d63%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%220%22 y=%220%22 width=%2220%22 height=%222%22 fill=%22%23000%22 fill-opacity=%22.06%22/%3E%3Crect x=%220%22 y=%228%22 width=%2220%22 height=%2215%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M0 8.5h20M0 22.5h20%22 stroke=%22%232f3644%22 stroke-opacity=%22.55%22/%3E%3Cpath d=%22M19.5 8v15%22 stroke=%22%232f3644%22 stroke-opacity=%22.7%22/%3E%3Cpath d=%22M3 21l8-12%22 stroke=%22%23fff%22 stroke-opacity=%22.25%22 stroke-width=%222%22/%3E%3C/svg%3E"); }
-.b3 .plf { background: #ece9e3 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2230%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%239fb4c9%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%236b819b%22/%3E%3Cstop offset=%221%22 stop-color=%22%234c5f78%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%220%22 y=%224%22 width=%2222%22 height=%2226%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M0 4.5h22%22 stroke=%22%232f3644%22 stroke-opacity=%22.7%22/%3E%3Cpath d=%22M21.5 4v26%22 stroke=%22%232f3644%22 stroke-opacity=%22.8%22/%3E%3Cpath d=%22M4 27l10-20%22 stroke=%22%23fff%22 stroke-opacity=%22.2%22 stroke-width=%222%22/%3E%3C/svg%3E"); }
-.b3 .plr { background: #d3cfc8 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2230%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%237d93aa%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%2353677f%22/%3E%3Cstop offset=%221%22 stop-color=%22%233c4d63%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%220%22 y=%224%22 width=%2222%22 height=%2226%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M0 4.5h22%22 stroke=%22%232f3644%22 stroke-opacity=%22.7%22/%3E%3Cpath d=%22M21.5 4v26%22 stroke=%22%232f3644%22 stroke-opacity=%22.8%22/%3E%3Cpath d=%22M4 27l10-20%22 stroke=%22%23fff%22 stroke-opacity=%22.2%22 stroke-width=%222%22/%3E%3C/svg%3E"); }
-.b3 .canopy.fz { background: #3a3f48; } .b3 .canopy.fx { background: #2c3038; } .b3 .canopy.fy { background: #4a505a; }
-.b3 .prf { background: #c9d2d6 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22%3E%3Cdefs%3E%3C/defs%3E%3Cpath d=%22M0 .5h24M.5 0v24%22 stroke=%22%23fff%22 stroke-opacity=%22.45%22/%3E%3C/svg%3E"); }
-.b3 .par.fz { background: #f1eee8; } .b3 .par.fx { background: #dcd8d1; }
-.b3 .fin { background: #b7b2aa; }
-.b3 .cap { background: transparent; border: 6px solid #f6f4f0; box-shadow: none; }
-.b3 .stair.fz { background: #ece9e3 linear-gradient(#5a6c82,#5a6c82) 10px 8px / 14px 24px no-repeat; }
-.b3 .stair.fx { background: #d3cfc8; } .b3 .stair.fy { background: #e6e3dd; }
-.b3 .hvac.fz { background: #c3c8cf repeating-linear-gradient(90deg, #9aa1ab 0 2px, transparent 2px 5px) 4px 3px / 20px 8px no-repeat; }
-.b3 .hvac.fx { background: #a9afb8; } .b3 .hvac.fy { background: #d3d7dd radial-gradient(circle, #8b929c 0 6px, transparent 7px) center / 100% 100% no-repeat; }
-.b3 .solar.fy { background: #23345a repeating-linear-gradient(90deg, transparent 0 16px, rgba(255,255,255,.35) 16px 17px), linear-gradient(135deg, #2f4778, #1b2a4a); }
-.b3 .solar.fz, .b3 .solar.fx { background: #8f959e; }
-.b3 .pg { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%22440%22%3E%3Cdefs%3E%3C/defs%3E%3Crect width=%22520%22 height=%22440%22 fill=%22%235b6068%22/%3E%3Crect x=%220%22 y=%220%22 width=%22520%22 height=%2216%22 fill=%22%238fb27a%22/%3E%3Crect x=%220%22 y=%220%22 width=%2216%22 height=%22440%22 fill=%22%238fb27a%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%22430%22 height=%2296%22 fill=%22%239cbd86%22/%3E%3Crect x=%2216%22 y=%22112%22 width=%2296%22 height=%22100%22 fill=%22%239cbd86%22/%3E%3Crect x=%22122%22 y=%22118%22 width=%22276%22 height=%22206%22 fill=%22%23d9d5ce%22/%3E%3Cpath d=%22M122 118h276v206H122z%22 fill=%22none%22 stroke=%22%23c4bfb6%22 stroke-width=%222%22/%3E%3Cpath d=%22M20 358H458V112%22 fill=%22none%22 stroke=%22%23f4f4f4%22 stroke-opacity=%22.7%22 stroke-width=%222%22 stroke-dasharray=%2212 10%22/%3E%3Cpath d=%22M130 380v52 M162 380v52 M194 380v52 M226 380v52 M258 380v52 M290 380v52 M322 380v52 M354 380v52 M386 380v52 M418 380v52 M450 380v52 M130 380H450%22 stroke=%22%23fff%22 stroke-opacity=%22.85%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M474 112h40 M474 144h40 M474 176h40 M474 208h40 M474 240h40 M474 272h40 M474 304h40 M474 336h40 M474 112V340%22 stroke=%22%23fff%22 stroke-opacity=%22.85%22 stroke-width=%221.5%22/%3E%3Crect x=%22136%22 y=%22386%22 width=%2220%22 height=%2240%22 rx=%225%22 fill=%22%23f4f4f2%22/%3E%3Crect x=%22138%22 y=%22394%22 width=%2216%22 height=%229%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%22200%22 y=%22386%22 width=%2220%22 height=%2240%22 rx=%225%22 fill=%22%23b9bec6%22/%3E%3Crect x=%22202%22 y=%22394%22 width=%2216%22 height=%229%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%22232%22 y=%22386%22 width=%2220%22 height=%2240%22 rx=%225%22 fill=%22%232b2e33%22/%3E%3Crect x=%22234%22 y=%22394%22 width=%2216%22 height=%229%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%22328%22 y=%22386%22 width=%2220%22 height=%2240%22 rx=%225%22 fill=%22%235d6f86%22/%3E%3Crect x=%22330%22 y=%22394%22 width=%2216%22 height=%229%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%22392%22 y=%22386%22 width=%2220%22 height=%2240%22 rx=%225%22 fill=%22%231f2a55%22/%3E%3Crect x=%22394%22 y=%22394%22 width=%2216%22 height=%229%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%22480%22 y=%22118%22 width=%2230%22 height=%2220%22 rx=%225%22 fill=%22%232b2e33%22/%3E%3Crect x=%22497%22 y=%22120%22 width=%229%22 height=%2216%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%22480%22 y=%22150%22 width=%2230%22 height=%2220%22 rx=%225%22 fill=%22%238a2f2f%22/%3E%3Crect x=%22497%22 y=%22152%22 width=%229%22 height=%2216%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%22480%22 y=%22246%22 width=%2230%22 height=%2220%22 rx=%225%22 fill=%22%23f4f4f2%22/%3E%3Crect x=%22497%22 y=%22248%22 width=%229%22 height=%2216%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%22480%22 y=%22310%22 width=%2230%22 height=%2220%22 rx=%225%22 fill=%22%23b9bec6%22/%3E%3Crect x=%22497%22 y=%22312%22 width=%229%22 height=%2216%22 rx=%222%22 fill=%22%2326303d%22 fill-opacity=%22.8%22/%3E%3Crect x=%2220%22 y=%22222%22 width=%2282%22 height=%22120%22 fill=%22%233a3e44%22/%3E%3Cpath d=%22M44 252l17 12 17-12M44 282l17 12 17-12M44 312l17 12 17-12%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.8%22 stroke-width=%222%22/%3E%3Cpath d=%22M20 222h82%22 stroke=%22%23f2c94c%22 stroke-width=%223%22 stroke-dasharray=%228 6%22/%3E%3C/svg%3E"); }
-.b3 .pbf { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%2270%22%3E%3Cdefs%3E%3C/defs%3E%3Crect width=%22520%22 height=%2270%22 fill=%22%233f444c%22/%3E%3Crect width=%22520%22 height=%2212%22 fill=%22%23bdb8b0%22/%3E%3Crect y=%2258%22 width=%22520%22 height=%2212%22 fill=%22%23a9a49c%22/%3E%3Crect y=%2212%22 width=%22520%22 height=%225%22 fill=%22%23fff%22 fill-opacity=%22.12%22/%3E%3Crect x=%2256%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22136%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%2296%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22216%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%22176%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22296%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%22256%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22376%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%22336%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22456%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%22416%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Cpath d=%22M82 57v-8q0-4 4-4h8l6-6h16l7 6h5q4 0 4 4v8z%22 fill=%22%23f4f4f2%22/%3E%3Ccircle cx=%2291%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Ccircle cx=%22113%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Cpath d=%22M242 57v-8q0-4 4-4h8l6-6h16l7 6h5q4 0 4 4v8z%22 fill=%22%238a2f2f%22/%3E%3Ccircle cx=%22251%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Ccircle cx=%22273%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Cpath d=%22M402 57v-8q0-4 4-4h8l6-6h16l7 6h5q4 0 4 4v8z%22 fill=%22%23b9bec6%22/%3E%3Ccircle cx=%22411%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Ccircle cx=%22433%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Ctext x=%2210%22 y=%2240%22 font-family=%22Inter,Arial%22 font-size=%2210%22 font-weight=%22600%22 letter-spacing=%221%22 fill=%22%23fff%22 fill-opacity=%22.75%22%3EB1%3C/text%3E%3C/svg%3E"); }
-.b3 .pbr { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22440%22 height=%2270%22%3E%3Cdefs%3E%3C/defs%3E%3Crect width=%22440%22 height=%2270%22 fill=%22%233f444c%22/%3E%3Crect width=%22440%22 height=%2212%22 fill=%22%23bdb8b0%22/%3E%3Crect y=%2258%22 width=%22440%22 height=%2212%22 fill=%22%23a9a49c%22/%3E%3Crect y=%2212%22 width=%22440%22 height=%225%22 fill=%22%23fff%22 fill-opacity=%22.12%22/%3E%3Crect x=%2256%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22136%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%2296%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22216%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%22176%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22296%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%22256%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Crect x=%22376%22 y=%2212%22 width=%228%22 height=%2246%22 fill=%22%239a958d%22/%3E%3Crect x=%22336%22 y=%2216%22 width=%2214%22 height=%222%22 fill=%22%23fff6d8%22 fill-opacity=%22.8%22/%3E%3Cpath d=%22M82 57v-8q0-4 4-4h8l6-6h16l7 6h5q4 0 4 4v8z%22 fill=%22%23f4f4f2%22/%3E%3Ccircle cx=%2291%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Ccircle cx=%22113%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Cpath d=%22M242 57v-8q0-4 4-4h8l6-6h16l7 6h5q4 0 4 4v8z%22 fill=%22%238a2f2f%22/%3E%3Ccircle cx=%22251%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Ccircle cx=%22273%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Cpath d=%22M402 57v-8q0-4 4-4h8l6-6h16l7 6h5q4 0 4 4v8z%22 fill=%22%23b9bec6%22/%3E%3Ccircle cx=%22411%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Ccircle cx=%22433%22 cy=%2257%22 r=%223.5%22 fill=%22%231b1d21%22/%3E%3Ctext x=%2210%22 y=%2240%22 font-family=%22Inter,Arial%22 font-size=%2210%22 font-weight=%22600%22 letter-spacing=%221%22 fill=%22%23fff%22 fill-opacity=%22.75%22%3EB1%3C/text%3E%3C/svg%3E"); filter: brightness(.82); }
-.b3__shadow { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: rgba(10,14,30,.35); filter: blur(14px); pointer-events: none; }
-.b3__pt { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-/* 고른 부위: 남색을 덧입힘. 다른 부위는 채도를 낮춤 */
-.b3 .f::after { content: ''; position: absolute; inset: 0; background: var(--navy); opacity: 0; transition: opacity .4s; }
-.b3 .cap::after { inset: -6px; background: transparent; box-shadow: inset 0 0 0 6px var(--navy); }
-.b3__part.is-h .f::after { opacity: .62; }
-.b3:has(.is-h) .b3__part:not(.is-h) .f { filter: grayscale(.85) brightness(1.06); }
-.b3:has(.is-h) .b3__part:not(.is-h) .pbr { filter: grayscale(.85) brightness(.9); }
-/* 화면을 늘 보도록 반대로 돌린 판(나무, 드론) */
-.b3__bill { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none;
-  transform: translate3d(var(--bx),var(--by),var(--bz)) rotateY(calc(var(--ry) * -1)) rotateX(calc(var(--rx) * -1)) translate(-50%,-100%); }
-.b3__dr { pointer-events: none; transform: translate3d(var(--bx),var(--by),var(--bz)) rotateY(calc(var(--ry) * -1)) rotateX(calc(var(--rx) * -1)) translate(-77%,-18%); }
-.b3__tree svg { display: block; transition: filter .4s; }
-.b3:has(.is-h) .b3__tree svg { filter: grayscale(.85) brightness(1.06); }
-/* 에어레카 드론 */
-.b3__bob { display: block; animation: b3Bob 3.2s ease-in-out infinite; }
-.b3__dr svg { display: block; overflow: visible; }
-.b3__body { pointer-events: bounding-box; }   /* 빔이 외벽을 가리지 않게, 드론 몸체만 눌림 */
-.b3__beam { fill: rgba(120,170,230,.16); stroke: rgba(80,130,200,.5); stroke-dasharray: 4 4; transition: fill .4s, stroke .4s; }
-.b3__arm { stroke: #2b2f36; stroke-width: 3; stroke-linecap: round; }
-.b3__hull { fill: #2b2f36; } .b3__cam { fill: #11131a; stroke: #6c7380; }
-.b3__prop { fill: rgba(200,205,214,.85); transform-box: fill-box; transform-origin: center; animation: b3Prop .18s linear infinite alternate; }
-.b3__part.is-h .b3__beam { fill: rgba(24,28,97,.3); stroke: var(--navy); }
-.b3__part.is-h .b3__hull, .b3__part.is-h .b3__arm { fill: var(--navy); stroke: var(--navy); }
-.b3:has(.is-h) .b3__part:not(.is-h) .b3__dr svg { filter: grayscale(.85); }
-@keyframes b3Bob { 50% { transform: translateY(-10px); } }
-@keyframes b3Prop { to { transform: scaleX(.35); } }
+.bldg__stage { position: relative; height: 760px; margin-right: calc(var(--pad) * -1); perspective: 1800px;
+  background: radial-gradient(ellipse 58% 48% at 50% 60%, #eef1f6 0%, rgba(238,241,246,0) 70%); }
+/* 실사 건물 사진 + 깊이 지도(WebGL)로 마우스 따라 입체감 */
+.bv { position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; margin: -372px 0 0 -460px;
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transform-style: preserve-3d; }
+.bv__img, .bv__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bv__gl { opacity: 0; transition: opacity .4s; }
+.bv.is-gl .bv__gl { opacity: 1; }
+.bv.is-gl .bv__img { visibility: hidden; }
+.bv.is-part { cursor: var(--cursor-brush-down); }
+.bv__drone { position: absolute; left: 73%; top: 9%; width: 22%; cursor: var(--cursor-brush-down);
+  transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0); }
+.bv__bob { position: relative; animation: bvBob 4s ease-in-out infinite; }
+.bv__drone img { display: block; width: 100%; height: auto; filter: drop-shadow(0 26px 18px rgba(20,24,60,.22)); transition: filter .4s; }
+.bv__tint { position: absolute; inset: 0; background: var(--navy); opacity: 0; transition: opacity .4s;
+  -webkit-mask: url(../images/pt_tech_drone.webp) center / 100% 100% no-repeat; mask: url(../images/pt_tech_drone.webp) center / 100% 100% no-repeat; }
+.bv__drone.is-h .bv__tint { opacity: .55; }
+.bldg__stage:has(.is-h) .bv__drone:not(.is-h) img { filter: grayscale(.85) brightness(1.06) drop-shadow(0 26px 18px rgba(20,24,60,.16)); }
+.bv__pt { position: absolute; width: 0; height: 0; }
+@keyframes bvBob { 50% { transform: translateY(-12px); } }
 /* 번호 말풍선 */
 .bldg__marks { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s .9s; }
 .bldg__stage.is-in .bldg__marks { opacity: 1; }
@@ -493,7 +450,7 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .mk.is-h .mk__lb { background: var(--navy); color: #fff; }
 .mk.is-h .mk__lb small { color: rgba(255,255,255,.75); }
 .mk:focus-visible .mk__lb { outline: 2px solid var(--navy); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .b3__bob, .b3__prop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bv__bob { animation: none; } }
 
 /* ===== 옥상남TV: 세로 메뉴에서 굵은 남색 선으로 나누고, 눌렀을 때만 따로 보임 ===== */
 .snb__list a[href="#tv"] { margin-top: -1px; border-top: 2px solid var(--navy); }   /* 위 회색 선 자리에 바로 남색 선 */

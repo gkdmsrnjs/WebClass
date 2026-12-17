@@ -390,32 +390,152 @@
     $('#searchOpen').addEventListener('click', () => { openModal(sModal, sInput); sInput.select(); });
   }
 
-  /* ---------- 기술공법: 건물 부위 강조, 번호 말풍선 위치, 마우스 따라 살짝 회전 ---------- */
+  /* ---------- 기술공법: 실사 건물 사진을 깊이 지도로 움직여 입체처럼, 부위 눌러 공법으로 ---------- */
   const stage = $('.bldg__stage');
   if (stage) {
-    const b3 = $('.b3', stage);
-    const all = $$('[data-part]');
-    const mark = (part, on) => all.forEach(el => el.classList.toggle('is-h', on && el.dataset.part === part));
-    all.forEach(el => {
-      el.addEventListener('mouseenter', () => mark(el.dataset.part, true));
-      el.addEventListener('mouseleave', () => mark(el.dataset.part, false));
-    });
-    // 3D 점이 화면 어디에 그려졌는지 읽어 말풍선을 붙임
-    const pairs = $$('.mk', stage).map(m => [m, $('.b3__pt[data-pt="' + m.dataset.mk + '"]', stage)]);
-    let live = false;
-    const place = () => {
-      const r = stage.getBoundingClientRect();
-      pairs.forEach(([m, p]) => { const q = p.getBoundingClientRect(); m.style.transform = 'translate(' + (q.left - r.left) + 'px,' + (q.top - r.top) + 'px)'; });
-      if (live) requestAnimationFrame(place);
+    const bv = $('.bv', stage), cv = $('.bv__gl', bv), drone = $('.bv__drone', bv);
+    const mks = $$('.mk', stage);
+    const PARTS = ['', 'roof', 'wall', 'floor', 'drone'];
+    const S = 0.022;          // 깊이에 따른 최대 이동(그림 크기 대비)
+    const FOCUS = 0.5;        // 이 깊이는 움직이지 않음
+    let cur = '';             // 지금 강조된 부위
+    const mark = part => {
+      if (part === cur) return; cur = part;
+      [...mks, drone].forEach(el => el.classList.toggle('is-h', !!part && el.dataset.part === part));
+      bv.classList.toggle('is-part', !!part);
     };
-    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !live) { live = true; place(); } else if (!v) live = false; }).observe(stage);
-    stage.addEventListener('pointermove', e => {
-      if (reduce) return;
-      const r = stage.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      b3.style.setProperty('--ry', (-45 + (px - .5) * 12) + 'deg');
-      b3.style.setProperty('--rx', (-30 + (py - .5) * -5) + 'deg');
+    mks.forEach(m => {
+      m.addEventListener('mouseenter', () => mark(m.dataset.part));
+      m.addEventListener('mouseleave', () => mark(''));
     });
-    stage.addEventListener('pointerleave', () => { b3.style.removeProperty('--ry'); b3.style.removeProperty('--rx'); });
+    drone.addEventListener('mouseenter', () => mark('drone'));
+    drone.addEventListener('mouseleave', () => mark(''));
+    drone.addEventListener('click', () => mks.find(m => m.dataset.part === 'drone').click());
+
+    // 깊이(R)와 부위(G)를 담은 지도 읽기
+    let map = null, MW = 0, MH = 0;
+    const mapImg = new Image();
+    mapImg.src = 'images/pt_tech_bldg_map.png';
+    const at = (u, v) => {
+      if (!map) return [0, 0];
+      const x = Math.min(MW - 1, Math.max(0, Math.round(u * MW))), y = Math.min(MH - 1, Math.max(0, Math.round(v * MH)));
+      const i = (y * MW + x) * 4;
+      return [map[i] / 200, Math.round(map[i + 1] / 85)];
+    };
+
+    // 움직임 상태: 목표값(t)으로 부드럽게 따라감(m)
+    const m = { x: 0, y: 0 }, t = { x: 0, y: 0 };
+    let inside = false;
+
+    // WebGL: 깊이만큼 픽셀을 밀어 시점이 바뀌는 것처럼
+    let gl = null, uM, uH;
+    const setupGL = (img) => {
+      gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+      if (!gl) return;
+      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      const pg = gl.createProgram();
+      gl.attachShader(pg, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+      gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, [
+        'precision mediump float;varying vec2 uv;uniform sampler2D img,dep;uniform vec2 m;uniform float h;',
+        'vec2 off(float d){return m*(d-' + FOCUS.toFixed(2) + ')*' + S.toFixed(3) + ';}',
+        'void main(){',
+        '  float d=texture2D(dep,uv).r*1.275;vec2 q=uv-off(d);',
+        '  d=texture2D(dep,q).r*1.275;q=uv-off(d);',
+        '  vec4 c=texture2D(img,q);float part=floor(texture2D(dep,q).g*3.+.5);',
+        '  if(h>.5){',
+        '    float l=dot(c.rgb,vec3(.299,.587,.114));',
+        '    if(abs(part-h)<.5) c.rgb=mix(c.rgb,vec3(.094,.11,.38),.55);',
+        '    else c.rgb=mix(c.rgb,vec3(l),.85)*1.06;',
+        '  }',
+        '  gl_FragColor=vec4(c.rgb*c.a,c.a);',
+        '}'].join('\n')));
+      gl.linkProgram(pg);
+      if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) { gl = null; return; }
+      gl.useProgram(pg);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pg, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      const tex = (unit, src, name) => {
+        const o = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, o);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform1i(gl.getUniformLocation(pg, name), unit);
+      };
+      tex(0, img, 'img'); tex(1, mapImg, 'dep');
+      uM = gl.getUniformLocation(pg, 'm'); uH = gl.getUniformLocation(pg, 'h');
+      bv.classList.add('is-gl');
+    };
+    const draw = () => {
+      if (!gl) return;
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uM, m.x, m.y); gl.uniform1f(uH, PARTS.indexOf(cur) > 0 && cur !== 'drone' ? PARTS.indexOf(cur) : (cur === 'drone' ? 9 : 0));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+
+    // 말풍선 위치: 점 + 그 깊이만큼의 이동
+    const pts = $$('.bv__pt', bv).map(p => ({ p, u: parseFloat(p.style.left) / 100, v: parseFloat(p.style.top) / 100, d: null }));
+    const pairs = mks.map(mk => [mk, pts.find(o => o.p.dataset.pt === mk.dataset.mk)]);
+    const place = () => {
+      const W = bv.offsetWidth, r = stage.getBoundingClientRect();
+      pts.forEach(o => {
+        const d = o.p.dataset.pt === 'drone' ? 1.25 : (o.d == null && map ? (o.d = at(o.u, o.v)[0]) : (o.d || FOCUS));
+        o.p.style.transform = 'translate(' + (m.x * (d - FOCUS) * S * W) + 'px,' + (m.y * (d - FOCUS) * S * W) + 'px)';
+      });
+      pairs.forEach(([mk, o]) => { const q = o.p.getBoundingClientRect(); mk.style.transform = 'translate(' + (q.left - r.left) + 'px,' + (q.top - r.top) + 'px)'; });
+    };
+
+    // 프레임마다: 따라가기, 그리기, 말풍선
+    let live = false, t0 = performance.now();
+    const tick = now => {
+      if (!inside && !reduce) { const k = (now - t0) / 1000; t.x = Math.sin(k * .45) * .7; t.y = Math.cos(k * .33) * .35; }
+      m.x += (t.x - m.x) * .08; m.y += (t.y - m.y) * .08;
+      bv.style.setProperty('--ty', (m.x * 4) + 'deg'); bv.style.setProperty('--tx', (m.y * -3) + 'deg');
+      drone.style.setProperty('--dx', (m.x * (1.25 - FOCUS) * S * bv.offsetWidth) + 'px');
+      drone.style.setProperty('--dy', (m.y * (1.25 - FOCUS) * S * bv.offsetWidth) + 'px');
+      draw(); place();
+      if (live) requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !live) { live = true; requestAnimationFrame(tick); } else if (!v) live = false; }).observe(stage);
+
+    const photo = $('.bv__img', bv);
+    const ready = () => {
+      const c = document.createElement('canvas'); MW = c.width = mapImg.naturalWidth; MH = c.height = mapImg.naturalHeight;
+      const x = c.getContext('2d'); x.drawImage(mapImg, 0, 0); map = x.getImageData(0, 0, MW, MH).data;
+      try { setupGL(photo); } catch (e) { gl = null; }
+    };
+    let n = 0; const one = () => { if (++n === 2) ready(); };
+    [mapImg, photo].forEach(im => { if (im.complete && im.naturalWidth) one(); else im.addEventListener('load', one, { once: true }); });
+
+    // 마우스: 시점 이동 + 사진 위 부위 고르기
+    const partAt = e => {
+      const r = bv.getBoundingClientRect();
+      const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+      if (u < 0 || u > 1 || v < 0 || v > 1) return '';
+      let d = at(u, v)[0];
+      let q = [u - m.x * (d - FOCUS) * S, v - m.y * (d - FOCUS) * S];
+      d = at(q[0], q[1])[0]; q = [u - m.x * (d - FOCUS) * S, v - m.y * (d - FOCUS) * S];
+      return PARTS[at(q[0], q[1])[1]] || '';
+    };
+    stage.addEventListener('pointermove', e => {
+      inside = true;
+      if (!reduce) {
+        const r = stage.getBoundingClientRect();
+        t.x = ((e.clientX - r.left) / r.width - .5) * 2; t.y = ((e.clientY - r.top) / r.height - .5) * 2;
+      }
+      if (e.target.closest('.mk, .bv__drone')) return;
+      mark(e.target.closest('.bv') ? partAt(e) : '');
+    });
+    stage.addEventListener('pointerleave', () => { inside = false; t0 = performance.now() - Math.asin(Math.max(-1, Math.min(1, m.x / .7))) / .45 * 1000; mark(''); });
+    bv.addEventListener('click', e => {
+      if (e.target.closest('.bv__drone')) return;
+      const part = partAt(e);
+      const mk = part && mks.find(x => x.dataset.part === part);
+      if (mk) mk.click();
+    });
   }
 })();
