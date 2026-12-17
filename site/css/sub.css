@@ -3,12 +3,7 @@
    메인(style.css)의 색·글꼴·버튼·칩을 그대로 쓰고, 하위 페이지에만 필요한 부분을 더함
    ========================================================= */
 
-/* 상단 메뉴: 지금 보고 있는 페이지는 남색 사각형 안에 흰 글자 (밑줄 대신)
-   좌우 여백만큼 음수 여백을 줘서 메뉴 글자 위치는 그대로 */
-.nav .nav__menu a[aria-current="page"],
-.nav.is-solid .nav__menu a[aria-current="page"], .nav.is-open .nav__menu a[aria-current="page"],
-.nav .nav__menu a[aria-current="page"]:hover { padding: 6px 12px; margin: 0 -12px; background: var(--navy); color: #fff; }
-.nav .nav__menu a[aria-current="page"]::after { display: none; }
+/* 상단 메뉴의 지금 페이지 표시(남색 사각형)는 style.css에서 호버와 함께 처리 */
 
 /* ---------- 페이지 제목 + 섹션 바로가기 ----------
    큰 한글 제목은 왼쪽, 바로가기는 같은 줄 오른쪽(제목 아래 선 위)에 놓고,
