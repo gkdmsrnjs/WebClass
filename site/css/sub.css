@@ -16,7 +16,7 @@
 
 .subtabs {
   position: sticky; top: 62px; z-index: 40; margin-top: -61px; pointer-events: none;
-  background: transparent; border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s;
+  background: #fff; border-bottom: 1px solid var(--line); transition: background-color .3s;   /* 탭 줄은 색 없이 흰 바탕, 연한 색은 제목 부분에만 */
 }
 .subtabs.is-stuck { background: rgba(255,255,255,.96); border-bottom-color: var(--line); }
 .subtabs__inner { display: flex; justify-content: flex-start; gap: 32px; height: 60px; align-items: stretch; overflow-x: auto; scrollbar-width: none; }
