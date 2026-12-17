@@ -15,11 +15,11 @@
   }
   /* ---------- 기술공법: 위에는 늘 건물, 누르면 아래 내용이 바뀌고 그 설명으로 부드럽게 내려감 ---------- */
   const layout = $('.sublayout--tech');
-  const PART_OF = { roof: 'roof', polyurea: 'roof', wall: 'wall', floor: 'floor', road: 'floor', airreka: 'drone' };
+  const PART_OF = { roof: 'roof', polyurea: 'roof floor', wall: 'wall', floor: 'floor', road: 'floor', airreka: 'drone' };
   const setView = (id, jump) => {
     if (!layout) return;
     // 폴리우레아는 지붕, 바닥 두 곳의 공법: #polyurea-floor면 바닥에서 온 것
-    if (id === 'polyurea' || id === 'polyurea-floor') { const from = id === 'polyurea-floor' ? 'floor' : 'roof'; layout.dataset.from = from; PART_OF.polyurea = from; id = 'polyurea'; }
+    if (id === 'polyurea' || id === 'polyurea-floor') { const from = id === 'polyurea-floor' ? 'floor' : 'roof'; layout.dataset.from = from; id = 'polyurea'; }
     const views = $$(':scope > .sec:not(#building)', layout);
     const v = views.find(x => x.id === id);   // 아무것도 안 고르면 아래는 비워 둠
     if (!v) return;
