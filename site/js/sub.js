@@ -19,7 +19,8 @@
   const setView = (id, jump) => {
     if (!layout) return;
     const views = $$(':scope > .sec:not(#building)', layout);
-    const v = views.find(x => x.id === id) || views[0];
+    const v = views.find(x => x.id === id);   // 아무것도 안 고르면 아래는 비워 둠
+    if (!v) return;
     if (layout.dataset.view !== v.id) {
       layout.dataset.view = v.id;
       views.forEach(x => x.classList.toggle('is-view', x === v));
