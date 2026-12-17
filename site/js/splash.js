@@ -32,12 +32,37 @@
   const st = el.style;
   st.setProperty('--sw', SW + 'px');
   st.setProperty('--ww', WW + 'px');
-  st.setProperty('--c', (SW / 2 - SYM_W / 2) + 'px');
   // 새로고침해도 맨 위에서 시작 (네비 로고가 히어로 위 흰색일 때 심볼과 같은 모양)
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
   document.documentElement.classList.add('is-splash');
   document.body.prepend(el);
+
+  // 심볼 움직임 (3.5초 중 비율 offset)
+  //  - 0 ~ 0.62: Figma 값 그대로 (줌아웃 → 가운데 → 워드마크 옆 자리)
+  //  - 0.62 ~ 0.93: 네비 로고 자리로 비행. 크기를 비율로 줄여(로그 보간) 끝에서 갑자기 작아지지 않게,
+  //    부드러운 가속·감속으로 내려앉음. 배경은 그 도중(0.72~)부터 걷힘 (css/splash.css)
+  const c = SW / 2 - SYM_W / 2;               // 심볼이 무대 가운데 오는 거리
+  const T = (x, y, s) => `translate(${x}px, ${y}px) scale(${s})`;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const FLY_A = .62, FLY_B = .93, STEPS = 30;
+  const frames = (ex, ey, es) => {
+    const f = [
+      { offset: 0, transform: T(c + 16, -12, 1.95) },
+      { offset: .04857, transform: T(c + 8, -6, 1.8), easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' },
+      { offset: .20857, transform: T(c, 0, 1.38) },
+      { offset: .26857, transform: T(c, 0, 1.38), easing: 'ease-in-out' },
+      { offset: .41714, transform: T(0, 0, 1) },
+    ];
+    for (let i = 0; i <= STEPS; i++) {
+      const p = ease(i / STEPS);
+      f.push({ offset: FLY_A + (FLY_B - FLY_A) * i / STEPS, transform: T(ex * p, ey * p, Math.pow(es, p)) });
+    }
+    f.push({ offset: 1, transform: T(ex, ey, es) });
+    return f;
+  };
+  const sym = el.querySelector('.splash__sym');
+  let anim = null;
 
   // 화면 크기에 맞춰 무대를 줄이고, 심볼이 내려앉을 헤더 로고 자리를 계산
   const fit = () => {
@@ -45,13 +70,17 @@
     st.setProperty('--k', k);
     const logo = document.querySelector('.nav img[src*="logo.svg"], header img[src*="logo.svg"]');
     const r = logo && logo.getBoundingClientRect();
-    if (!r || !r.width) { st.setProperty('--ex', '0px'); st.setProperty('--ey', '0px'); st.setProperty('--es', 1); return; }
-    // 심볼 중심의 화면 위치 (변형 전)
-    const sx = innerWidth / 2 + (SYM_W / 2 - SW / 2) * k;
-    const sy = innerHeight / 2 + (4.1 + SYM_H / 2 - 119.5 / 2) * k;
-    st.setProperty('--ex', ((r.left + r.width / 2 - sx) / k) + 'px');
-    st.setProperty('--ey', ((r.top + r.height / 2 - sy) / k) + 'px');
-    st.setProperty('--es', r.width / (SYM_W * k));
+    let ex = 0, ey = 0, es = 1;
+    if (r && r.width) {
+      // 심볼 중심의 화면 위치 (변형 전)
+      const sx = innerWidth / 2 + (SYM_W / 2 - SW / 2) * k;
+      const sy = innerHeight / 2 + (4.1 + SYM_H / 2 - 119.5 / 2) * k;
+      ex = (r.left + r.width / 2 - sx) / k;
+      ey = (r.top + r.height / 2 - sy) / k;
+      es = r.width / (SYM_W * k);
+    }
+    if (anim) anim.effect.setKeyframes(frames(ex, ey, es));
+    else anim = sym.animate(frames(ex, ey, es), { duration: 3500, fill: 'forwards' });
   };
   fit();
   document.addEventListener('DOMContentLoaded', fit);

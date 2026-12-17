@@ -2,7 +2,7 @@
    스플래시 (메인 첫 화면) — Figma "PENTECH · Splash / Motion — Refined Reveal"
    3.5초 한 번 재생: 심볼 줌아웃 → 워드마크 밀려 나옴 → 다시 가려짐
    → 심볼이 헤더 로고 자리로 줄어들며 이동 → 남색 배경 사라짐
-   키프레임 시점과 이징은 Figma 모션 값 그대로
+   앞부분은 Figma 모션 값 그대로, 마지막 로고 비행과 배경 걷힘은 더 자연스럽게 다듬음
    ========================================================= */
 html.is-splash { overflow: hidden; }
 /* 스플래시 동안 진짜 네비 로고는 숨겨 두고, 끝날 때 심볼과 같은 자리에서 바꿔 끼움 */
@@ -29,8 +29,7 @@ html.is-splash .nav__logo img { visibility: hidden; }
   z-index: 1;   /* Figma 레이어 순서: 심볼이 맨 위 */
   position: absolute; left: 0; top: 4.1px;
   width: 157.5px; height: 111.304px;
-  transform-origin: 50% 50%;
-  animation: splash-sym 3.5s linear forwards;
+  transform-origin: 50% 50%;   /* 움직임은 js/splash.js (네비 로고 자리를 계산해야 해서) */
 }
 .splash__sym img, .splash__wm img { display: block; }
 .splash__word {
@@ -54,21 +53,11 @@ html.is-splash .nav__logo img { visibility: hidden; }
   0%, 75.429% { visibility: visible; }
   75.5%, 100% { visibility: hidden; }
 }
-@keyframes splash-field {
+@keyframes splash-field {   /* 심볼이 네비로 날아가는 도중부터 배경이 걷힘 (Figma보다 일찍 겹치게) */
   0% { opacity: 1; }
-  81.714% { animation-timing-function: ease-in-out; opacity: 1; }
+  72% { animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); opacity: 1; }
+  95% { opacity: 0; }
   100% { opacity: 0; visibility: hidden; }
-}
-/* --c: 심볼이 무대 가운데 오도록 하는 거리, --ex/--ey/--es: 헤더 로고 자리 (JS가 계산) */
-@keyframes splash-sym {
-  0% { transform: translate(calc(var(--c) + 16px), -12px) scale(1.95); }
-  4.857% { animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1); transform: translate(calc(var(--c) + 8px), -6px) scale(1.8); }
-  20.857% { transform: translate(var(--c), 0px) scale(1.38); }
-  26.857% { animation-timing-function: ease-in-out; transform: translate(var(--c), 0px) scale(1.38); }
-  41.714% { transform: translate(0px, 0px) scale(1); }
-  64.857% { animation-timing-function: ease-in-out; transform: translate(0px, 0px) scale(1); }
-  84.571% { transform: translate(var(--ex), var(--ey)) scale(var(--es)); }
-  100% { transform: translate(var(--ex), var(--ey)) scale(var(--es)); }
 }
 @keyframes splash-wm {
   0% { transform: translateX(-65px); }
