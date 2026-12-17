@@ -71,6 +71,52 @@
       </div>
     </nav>
 
+    <!-- ===== 건물로 공법 고르기 ===== -->
+    <section class="sec bldg" id="building">
+      <div class="container bldg__in">
+        <div class="bldg__text reveal">
+          <p class="eyebrow bldg__eyebrow">TECHNOLOGY</p>
+          <h2 class="title-56">고칠 곳을<br>눌러 보세요<i class="sq-dot" aria-hidden="true"></i></h2>
+          <p class="bldg__desc">지붕, 외벽, 바닥부터 드론 진단까지. 건물에서 신경 쓰이는 곳을 누르면 맞는 공법으로 바로 이동합니다.</p>
+          <ul class="bldg__legend">
+            <li><a href="#roof" data-part="roof"><span class="bldg__en">ROOF</span><b>지붕</b><small>루프가드</small><span class="arr" aria-hidden="true">→</span></a></li>
+            <li><a href="#wall" data-part="wall"><span class="bldg__en">WALL</span><b>외벽</b><small>월터가드</small><span class="arr" aria-hidden="true">→</span></a></li>
+            <li><a href="#floor" data-part="floor"><span class="bldg__en">FLOOR</span><b>바닥</b><small>펜터가드, 로드가드</small><span class="arr" aria-hidden="true">→</span></a></li>
+            <li><a href="#airreka" data-part="drone"><span class="bldg__en">DRONE</span><b>에어레카</b><small>AI 드론 진단</small><span class="arr" aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+        <div class="bldg__stage reveal" aria-hidden="true">
+          <div class="b3">
+            <a class="b3__part" href="#floor" data-part="floor" data-tip="바닥|펜터가드, 로드가드" tabindex="-1">
+              <span class="f g-top"></span><span class="f g-front"></span><span class="f g-right"></span>
+            </a>
+            <a class="b3__part" href="#wall" data-part="wall" data-tip="외벽|월터가드" tabindex="-1">
+              <span class="f w-front"></span><span class="f w-right"></span><span class="f w-door"></span>
+            </a>
+            <a class="b3__part" href="#roof" data-part="roof" data-tip="지붕|루프가드" tabindex="-1">
+              <span class="f r-top"></span><span class="f r-pf"></span><span class="f r-pr"></span><span class="f r-pb"></span><span class="f r-pl"></span>
+              <span class="f r-sf"></span><span class="f r-sr"></span><span class="f r-st"></span>
+            </a>
+            <a class="b3__part b3__drone" href="#airreka" data-part="drone" data-tip="에어레카|AI 드론 진단" tabindex="-1">
+              <span class="b3__bill"><span class="b3__bob">
+                <svg viewBox="0 0 150 130" width="150" height="130">
+                  <polygon class="b3__beam" points="112,38 18,112 66,126"/>
+                  <g class="b3__body">
+                    <path d="M95 16 L135 34 M135 16 L95 34"/>
+                    <rect x="104" y="18" width="22" height="13"/>
+                    <circle cx="115" cy="35" r="3"/>
+                    <ellipse class="b3__prop" cx="95" cy="13" rx="12" ry="2.5"/><ellipse class="b3__prop" cx="135" cy="13" rx="12" ry="2.5"/>
+                    <ellipse class="b3__prop" cx="95" cy="31" rx="12" ry="2.5"/><ellipse class="b3__prop" cx="135" cy="31" rx="12" ry="2.5"/>
+                  </g>
+                </svg>
+              </span></span>
+            </a>
+          </div>
+          <p class="bldg__tip"><small></small><b></b></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== 01 지붕: 루프가드 ===== -->
     <section class="sec" id="roof">
       <div class="container">

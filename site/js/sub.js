@@ -13,6 +13,33 @@
     const y = el === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - offset() + 1;
     scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
   }
+  /* ---------- 기술공법: 옥상남TV는 눌렀을 때만 따로 보이고, 다른 공법을 누르면 다시 공법 화면으로 ---------- */
+  const layout = $('.sublayout');
+  const tvSec = $('#tv');
+  const setTv = on => {
+    if (!tvSec || !layout || layout.classList.contains('is-tv') === on) return;
+    layout.classList.toggle('is-tv', on);
+    if (on) scrollTo({ top: 0, behavior: 'instant' });
+    dispatchEvent(new Event('scroll'));
+  };
+  if (tvSec) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || a.target) return;
+      const url = new URL(a.href);
+      if (url.pathname !== location.pathname || !url.hash) return;
+      setTv(url.hash === '#tv');
+    }, true);
+    if (location.hash === '#tv') setTv(true);
+    // 주소창이나 뒤로 가기로 #만 바뀌었을 때도 화면 전환
+    addEventListener('hashchange', () => {
+      const on = location.hash === '#tv';
+      setTv(on);
+      const t = !on && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t) scrollToEl(t);
+    });
+  }
+
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (!a || a.target) return;
@@ -74,7 +101,7 @@
     const spy = () => {
       const line = offset() + innerHeight * 0.25;
       let cur = null;
-      secs.forEach(s => { if (s.getBoundingClientRect().top <= line) cur = s; });
+      secs.forEach(s => { if (s.offsetParent && s.getBoundingClientRect().top <= line) cur = s; });   // 숨긴 섹션(옥상남TV)은 건너뜀
       links.forEach(a => {
         const on = cur && a.getAttribute('href') === '#' + cur.id;
         a.classList.toggle('is-on', !!on);
@@ -361,5 +388,31 @@
     sInput.addEventListener('input', render);
     sInput.addEventListener('keydown', e => { if (e.key === 'Enter' && hits[0]) { e.preventDefault(); $('a', sResults).click(); } });
     $('#searchOpen').addEventListener('click', () => { openModal(sModal, sInput); sInput.select(); });
+  }
+
+  /* ---------- 기술공법: 건물 부위에 마우스를 올리면 강조하고 이름표, 마우스 따라 살짝 돌아감 ---------- */
+  const stage = $('.bldg__stage');
+  if (stage) {
+    const b3 = $('.b3', stage);
+    const tip = $('.bldg__tip', stage);
+    const all = $$('[data-part]');
+    const mark = (part, on) => all.forEach(el => el.classList.toggle('is-h', on && el.dataset.part === part));
+    all.forEach(el => {
+      el.addEventListener('mouseenter', () => mark(el.dataset.part, true));
+      el.addEventListener('mouseleave', () => mark(el.dataset.part, false));
+    });
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      if (!reduce) { b3.style.setProperty('--ry', (-38 + (px - .5) * 14) + 'deg'); b3.style.setProperty('--rx', (-26 + (py - .5) * -6) + 'deg'); }
+      const p = e.target.closest('.b3__part');
+      tip.classList.toggle('is-on', !!p);
+      if (p) {
+        const [name, how] = p.dataset.tip.split('|');
+        $('b', tip).textContent = name; $('small', tip).textContent = how;
+        tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
+      }
+    });
+    stage.addEventListener('pointerleave', () => { tip.classList.remove('is-on'); b3.style.removeProperty('--ry'); b3.style.removeProperty('--rx'); });
   }
 })();
