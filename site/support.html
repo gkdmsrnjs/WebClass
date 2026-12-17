@@ -11,6 +11,7 @@
   <link rel="icon" href="images/logo.svg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sub.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body class="page-support">
 
@@ -36,7 +37,7 @@
           <button type="button" class="nav__icon" aria-label="언어 선택" aria-haspopup="true"><img src="images/language.svg" alt="" width="22" height="22" /></button>
           <div class="nav__pop nav__pop--lang">
             <span class="is-current" aria-current="true" lang="ko">KR</span>
-            <a href="https://www.pentech.kr/eng/" target="_blank" rel="noopener" lang="en" aria-label="English (새 창)">EN</a>
+            <span class="is-soon" lang="en" title="영문 버전 준비 중">EN</span>
           </div>
         </div>
         <div class="nav__drop nav__drop--end">
@@ -51,6 +52,7 @@
           <button type="button" class="nav__icon" id="searchOpen" aria-label="검색" aria-describedby="searchTip"><img src="images/search.svg" alt="" width="22" height="22" /></button>
           <div class="nav__pop nav__pop--tip" id="searchTip" role="tooltip">검색</div>
         </div>
+        <button type="button" class="nav__burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -238,6 +240,7 @@
     </div>
   </div>
 
+  <script src="js/menu.js"></script>
   <script src="js/partners.js"></script>
   <script src="js/sub.js"></script>
 </body>

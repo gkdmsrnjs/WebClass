@@ -44,6 +44,7 @@
       const id = decodeURIComponent(url.hash.slice(1));
       if (url.pathname !== location.pathname || !isView(id)) return;
       e.preventDefault(); e.stopImmediatePropagation();
+      if (a.dataset.tv) { const t = document.getElementById('tvt-' + a.dataset.tv); if (t) t.click(); }   // 공법 설명의 '시공 영상 더 보기': 그 부위 탭을 열어 둠
       if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
       setView(id, a.closest('#building') ? 'smooth' : true);
     }, true);
