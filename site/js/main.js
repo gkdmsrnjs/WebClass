@@ -342,7 +342,7 @@
 
   /* ---------- 8. 시공 전후 비교: 세로선을 끌어서 비교 ---------- */
   // 선은 첫 창문 기둥 옆(16%)에 서서 '움찔움찔' 끌어 보라는 신호를 보냄.
-  // 클릭한 채로 끌어야만 움직임(키보드는 ← →). 85% 이상 당기면 라벨이 '시공 후'로 바뀜
+  // 클릭한 채로 끌어야만 움직임(키보드는 ← →), 시작 지점보다 왼쪽으로는 못 감. 85% 이상 당기면 라벨이 '시공 후'로 바뀜
   const stage = $('#baStage');
   const baChip = $('#baChip');
   const BA_START = 16;
@@ -350,7 +350,7 @@
   const CHIP_AFTER = '시공 후&nbsp;&nbsp;/&nbsp;&nbsp;방수막 형성, 빗물 흘러내림';
   let baX = BA_START, baDown = false, baTouched = false, baAfter = false, baWiggle = null, chipT;
   function setBa(x) {
-    baX = Math.min(100, Math.max(0, x));
+    baX = Math.min(100, Math.max(BA_START, x));   // 시작 지점(16%)보다 왼쪽으로는 못 넘김
     stage.style.setProperty('--x', baX + '%');
     stage.setAttribute('aria-valuenow', Math.round(baX));
     const after = baX >= 85;                  // 85% 이상 당기면 시공 후
