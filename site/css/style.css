@@ -170,14 +170,8 @@ address { font-style: normal; }
 .nav__icons { display: flex; gap: 40px; justify-content: flex-end; }
 .nav__icon { position: relative; display: block; transition: transform .3s var(--ease); }
 .nav__icon:hover { transform: translateY(-2px); }
-.nav__icon::after {
-  content: attr(data-tip); position: absolute; top: calc(100% + 10px); left: 50%; transform: translate(-50%, -4px);
-  background: var(--black); color: #fff; font-size: 11px; font-family: var(--en); letter-spacing: .3px; padding: 5px 9px; border-radius: 4px;
-  white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
-}
-.nav__icon:hover::after { opacity: 1; transform: translate(-50%, 0); }
 
-/* 아이콘 아래 말풍선 (언어 선택 / 스토어 준비 중) — 올리거나 누르면 펼쳐짐 */
+/* 아이콘 아래 말풍선 (언어 선택 / 스토어 준비 중 / 검색) — 올리거나 키보드로 들어오면 펼쳐짐 */
 .nav__drop { position: relative; }
 .nav__drop::before { content: ''; position: absolute; left: -24px; right: -24px; top: 100%; height: 24px; } /* 말풍선까지 마우스가 끊기지 않게 */
 .nav__pop {
@@ -194,23 +188,19 @@ address { font-style: normal; }
 .nav__drop:hover .nav__pop, .nav__drop:has(:focus-visible) .nav__pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
 .nav__drop:hover > .nav__icon, .nav__drop:has(:focus-visible) > .nav__icon { transform: translateY(-2px); }
 
-.nav__pop--lang { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px; min-width: 76px; font-family: var(--en); font-weight: 600; font-size: 14px; letter-spacing: .6px; text-align: center; }
+.nav__pop--lang { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px; min-width: 76px; font-family: var(--en); font-weight: 400; font-size: 14px; letter-spacing: .6px; text-align: center; }
 .nav__pop--lang > * { position: relative; display: block; padding: 9px 12px; border-radius: 8px; color: var(--muted); transition: color .2s, background-color .2s; }
-.nav__pop--lang .is-current { color: var(--navy); }
+.nav__pop--lang .is-current { color: var(--navy); font-weight: 500; }
 .nav__pop--lang .is-current::after { content: ''; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--navy); }
 .nav__pop--lang a:hover, .nav__pop--lang a:focus-visible { color: var(--navy); background: var(--navy-soft); }
 
-/* 스토어 말풍선은 화면 오른쪽 끝에 붙어 있어 오른쪽 정렬 */
-.nav__pop--store { left: auto; right: -18px; width: 248px; padding: 20px 22px 18px; text-align: left; transform: translateY(-8px); }
-.nav__pop--store::before { left: auto; right: 22px; margin-left: 0; }
-.nav__drop:hover .nav__pop--store, .nav__drop:has(:focus-visible) .nav__pop--store { transform: none; }
-.nav__pop-label { display: inline-block; font-family: var(--en); font-weight: 600; font-size: 11px; letter-spacing: 1.2px; color: var(--navy); background: var(--navy-soft); padding: 4px 8px; border-radius: 999px; }
-.nav__pop-title { margin-top: 12px; font-family: var(--kr); font-weight: 700; font-size: 16px; letter-spacing: -.4px; }
-.nav__pop-text { margin-top: 6px; font-family: var(--kr); font-size: 13px; line-height: 1.6; color: var(--gray); letter-spacing: -.2px; }
-.nav__pop-link { display: inline-flex; gap: 4px; margin-top: 14px; padding-top: 14px; width: 100%; border-top: 1px solid var(--line); font-family: var(--kr); font-weight: 500; font-size: 13px; color: var(--black); transition: color .2s; }
-.nav__pop-link span { transition: transform .3s var(--ease); }
-.nav__pop-link:hover { color: var(--navy); }
-.nav__pop-link:hover span { transform: translateX(3px); }
+/* 안내 말풍선 (스토어 준비 중 / 검색) — 화면 오른쪽 끝이라 오른쪽 정렬 */
+.nav__pop--note { left: auto; right: -12px; width: 236px; padding: 18px 20px 20px; text-align: left; transform: translateY(-8px); }
+.nav__pop--note::before { left: auto; right: 16px; margin-left: 0; }
+.nav__drop:hover .nav__pop--note, .nav__drop:has(:focus-visible) .nav__pop--note { transform: none; }
+.nav__pop-label { display: inline-block; font-family: var(--kr); font-weight: 500; font-size: 11px; letter-spacing: .2px; color: var(--navy); background: var(--navy-soft); padding: 3px 9px; border-radius: 999px; }
+.nav__pop-title { margin-top: 10px; font-family: var(--kr); font-weight: 500; font-size: 15px; letter-spacing: -.3px; }
+.nav__pop-text { margin-top: 5px; font-family: var(--kr); font-weight: 400; font-size: 13px; line-height: 1.6; color: var(--gray); letter-spacing: -.2px; }
 
 /* ================= 히어로 ================= */
 .hero { position: relative; height: 818px; background: #000; overflow: hidden; color: #fff; }
