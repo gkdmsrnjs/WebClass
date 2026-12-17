@@ -176,7 +176,7 @@ address { font-style: normal; }
 .nav__drop::before { content: ''; position: absolute; left: -24px; right: -24px; top: 100%; height: 24px; } /* 말풍선까지 마우스가 끊기지 않게 */
 .nav__pop {
   position: absolute; top: calc(100% + 20px); left: 50%; z-index: 2;
-  background: #fff; color: var(--black); border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; color: var(--black); border: 1px solid var(--line); border-radius: 0;
   box-shadow: 0 18px 40px rgba(14,16,51,.10);
   opacity: 0; visibility: hidden; transform: translate(-50%, -8px);
   transition: opacity .25s, transform .4s var(--ease), visibility 0s .4s;
@@ -189,13 +189,13 @@ address { font-style: normal; }
 .nav__drop:hover > .nav__icon, .nav__drop:has(:focus-visible) > .nav__icon { transform: translateY(-2px); }
 
 .nav__pop--lang { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px; min-width: 76px; font-family: var(--en); font-weight: 400; font-size: 14px; letter-spacing: .6px; text-align: center; }
-.nav__pop--lang > * { position: relative; display: block; padding: 9px 12px; border-radius: 8px; color: var(--muted); transition: color .2s, background-color .2s; }
+.nav__pop--lang > * { position: relative; display: block; padding: 9px 12px; border-radius: 0; color: var(--muted); transition: color .2s, background-color .2s; }
 .nav__pop--lang .is-current { color: var(--navy); font-weight: 500; }
 .nav__pop--lang .is-current::after { content: ''; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--navy); }
 .nav__pop--lang a:hover, .nav__pop--lang a:focus-visible { color: var(--navy); background: var(--navy-soft); }
 
 /* 검색: '검색' 두 글자만 있는 작은 말풍선 */
-.nav__pop--tip { padding: 7px 13px; border-radius: 8px; font-family: var(--kr); font-weight: 400; font-size: 13px; letter-spacing: -.2px; white-space: nowrap; }
+.nav__pop--tip { padding: 7px 13px; font-family: var(--kr); font-weight: 400; font-size: 13px; letter-spacing: -.2px; white-space: nowrap; }
 .nav__pop--tip::before { top: -5px; width: 9px; height: 9px; margin-left: -5px; }
 
 /* 안내 말풍선 (스토어 준비 중) — 화면 오른쪽 끝이라 오른쪽 정렬 */
