@@ -390,29 +390,32 @@
     $('#searchOpen').addEventListener('click', () => { openModal(sModal, sInput); sInput.select(); });
   }
 
-  /* ---------- 기술공법: 건물 부위에 마우스를 올리면 강조하고 이름표, 마우스 따라 살짝 돌아감 ---------- */
+  /* ---------- 기술공법: 건물 부위 강조, 번호 말풍선 위치, 마우스 따라 살짝 회전 ---------- */
   const stage = $('.bldg__stage');
   if (stage) {
     const b3 = $('.b3', stage);
-    const tip = $('.bldg__tip', stage);
     const all = $$('[data-part]');
     const mark = (part, on) => all.forEach(el => el.classList.toggle('is-h', on && el.dataset.part === part));
     all.forEach(el => {
       el.addEventListener('mouseenter', () => mark(el.dataset.part, true));
       el.addEventListener('mouseleave', () => mark(el.dataset.part, false));
     });
+    // 3D 점이 화면 어디에 그려졌는지 읽어 말풍선을 붙임
+    const pairs = $$('.mk', stage).map(m => [m, $('.b3__pt[data-pt="' + m.dataset.mk + '"]', stage)]);
+    let live = false;
+    const place = () => {
+      const r = stage.getBoundingClientRect();
+      pairs.forEach(([m, p]) => { const q = p.getBoundingClientRect(); m.style.transform = 'translate(' + (q.left - r.left) + 'px,' + (q.top - r.top) + 'px)'; });
+      if (live) requestAnimationFrame(place);
+    };
+    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !live) { live = true; place(); } else if (!v) live = false; }).observe(stage);
     stage.addEventListener('pointermove', e => {
+      if (reduce) return;
       const r = stage.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      if (!reduce) { b3.style.setProperty('--ry', (-38 + (px - .5) * 14) + 'deg'); b3.style.setProperty('--rx', (-26 + (py - .5) * -6) + 'deg'); }
-      const p = e.target.closest('.b3__part');
-      tip.classList.toggle('is-on', !!p);
-      if (p) {
-        const [name, how] = p.dataset.tip.split('|');
-        $('b', tip).textContent = name; $('small', tip).textContent = how;
-        tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
-      }
+      b3.style.setProperty('--ry', (-45 + (px - .5) * 12) + 'deg');
+      b3.style.setProperty('--rx', (-30 + (py - .5) * -5) + 'deg');
     });
-    stage.addEventListener('pointerleave', () => { tip.classList.remove('is-on'); b3.style.removeProperty('--ry'); b3.style.removeProperty('--rx'); });
+    stage.addEventListener('pointerleave', () => { b3.style.removeProperty('--ry'); b3.style.removeProperty('--rx'); });
   }
 })();
