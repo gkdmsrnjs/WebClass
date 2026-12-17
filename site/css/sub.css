@@ -502,6 +502,21 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .tk-why__en { display: block; margin-top: 20px; font-family: var(--en); font-weight: 500; font-size: 11px; letter-spacing: 1px; color: var(--gray); }
 .tk-why__item b { display: block; margin-top: 4px; font-weight: 500; font-size: 20px; letter-spacing: -.4px; }
 .tk-why__item p { margin-top: 10px; font-size: 14px; line-height: 1.65; color: #444; word-break: keep-all; }
+/* 세대별 진화: 번호 대신 GEN, 마지막(월터가드)만 남색 */
+.tk-why--gen .tk-why__item::before { content: none; }
+.tk-why--gen .tk-why__en { margin-top: 0; font-size: 13px; color: var(--navy); }
+.tk-why__item.is-ours { background: var(--navy); color: #fff; }
+.tk-why__item.is-ours .tk-why__en, .tk-why__item.is-ours p { color: rgba(255,255,255,.8); }
+/* 균열 보수: 일반 공법과 펜테크 공법 사진 비교 */
+.tk-ba__row { display: grid; grid-template-columns: 280px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); }
+.tk-ba__row:last-child { border-bottom: 1px solid var(--line); }
+.tk-ba__lb span { display: inline-block; padding: 3px 8px; background: #e4e6ec; font-size: 12px; font-weight: 500; color: #444; }
+.tk-ba__row.is-ours .tk-ba__lb span { background: var(--navy); color: #fff; }
+.tk-ba__lb b { display: block; margin-top: 14px; font-weight: 500; font-size: 20px; line-height: 1.4; letter-spacing: -.4px; }
+.tk-ba__row.is-ours .tk-ba__lb b { color: var(--navy); }
+.tk-ba__lb p { margin-top: 10px; font-size: 14px; line-height: 1.65; color: var(--gray); word-break: keep-all; }
+.tk-ba__imgs { display: flex; gap: 8px; height: 220px; }
+.tk-ba__imgs img { flex: 1; min-width: 0; height: 100%; object-fit: cover; }
 /* 원인이 이어지는 흐름 */
 .tk-chain { display: flex; margin-top: 24px; }
 .tk-chain li { position: relative; flex: 1; padding: 18px 28px 18px 20px; background: #f3f4f8; font-size: 15px; font-weight: 500; word-break: keep-all; }
@@ -512,6 +527,14 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 /* 하자 사진 */
 .tk-photos { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 20px; margin-top: 24px; }
 .tk-photos .photo { aspect-ratio: 16 / 9; }
+.tk-photos--auto { align-items: start; }
+.tk-photos--auto .photo { aspect-ratio: auto; }
+.tk-photos--auto .photo img { height: auto; display: block; }
+.tk-photos--auto .photo { overflow: visible; background: none; }
+.tk-photos--auto .photo:hover img { transform: none; }
+.tk-photos--auto figcaption { position: static; padding: 12px 0 0; background: none; color: var(--gray); }
+.tk-vs + .tk-photos { margin-top: 32px; }
+.tk-photos + .compare { margin-top: 48px; }
 
 /* 핵심 기술 카드 */
 .tk-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -552,7 +575,8 @@ mark { background: rgba(24,28,97,.12); color: inherit; padding: 0 2px; }
 .tk-pat li { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; word-break: keep-all; }
 .tk-pat li span { flex: none; font-family: var(--en); font-size: 13px; color: var(--navy); }
 .tk-cert { display: flex; gap: 16px; align-items: baseline; margin-bottom: 8px; font-size: 15px; }
-.tk-cert b { font-family: var(--en); font-weight: 500; font-size: 22px; color: var(--navy); }
+.tk-cert b { min-width: 72px; font-family: var(--en); font-weight: 500; font-size: 22px; color: var(--navy); }
+.tk-cert + .tk-pat { margin-top: 24px; }
 
 /* 바닥: 실내, 실외 공법 나누는 띠 */
 .tk-split { display: flex; align-items: baseline; gap: 20px; margin-top: 120px; padding: 28px 36px; background: var(--navy); color: #fff; }
