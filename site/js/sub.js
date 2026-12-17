@@ -15,7 +15,7 @@
   }
   /* ---------- 기술공법: 위에는 늘 건물, 누르면 아래 내용이 바뀌고 그 설명으로 부드럽게 내려감 ---------- */
   const layout = $('.sublayout--tech');
-  const PART_OF = { roof: 'roof', polyurea: 'roof', wall: 'wall', floor: 'floor', airreka: 'drone' };
+  const PART_OF = { roof: 'roof', polyurea: 'roof floor', wall: 'wall', floor: 'floor', airreka: 'drone' };
   const setView = (id, jump) => {
     if (!layout) return;
     const views = $$(':scope > .sec:not(#building)', layout);
@@ -26,7 +26,7 @@
       views.forEach(x => x.classList.toggle('is-view', x === v));
     }
     // 건물에서 고른 부위 표시
-    $$('.mk, .bv__drone', layout).forEach(el => el.classList.toggle('is-sel', el.dataset.part === PART_OF[v.id]));
+    $$('.mk, .bv__drone', layout).forEach(el => el.classList.toggle('is-sel', (PART_OF[v.id] || '').split(' ').includes(el.dataset.part)));
     const tv = $('.consult-badge--tv'); if (tv) tv.classList.toggle('is-sel', v.id === 'tv');
     dispatchEvent(new CustomEvent('techview', { detail: PART_OF[v.id] || '' }));
     // 건물에서 누르면 부드럽게, 상단 메뉴나 다른 페이지에서 오면 바로 설명 위치로
@@ -460,7 +460,7 @@
       const pg = gl.createProgram();
       gl.attachShader(pg, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
       gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, [
-        'precision mediump float;varying vec2 uv;uniform sampler2D img,dep;uniform vec2 m;uniform float h,sl;',
+        'precision mediump float;varying vec2 uv;uniform sampler2D img,dep;uniform vec2 m;uniform float h;uniform vec2 sl;',
         'vec2 off(float d){return m*(d-' + FOCUS.toFixed(2) + ')*' + S.toFixed(3) + ';}',
         'void main(){',
         '  float d=texture2D(dep,uv).r*1.275;vec2 q=uv-off(d);',
@@ -470,7 +470,7 @@
         '    float l=dot(c.rgb,vec3(.299,.587,.114));',
         '    if(abs(part-h)<.5) c.rgb=mix(c.rgb,vec3(.094,.11,.38),.55);',
         '    else c.rgb=mix(c.rgb,vec3(l),.85)*1.06;',
-        '  } else if(abs(part-sl)<.5) c.rgb=mix(c.rgb,vec3(.094,.11,.38),.32);',
+        '  } else if(abs(part-sl.x)<.5||abs(part-sl.y)<.5) c.rgb=mix(c.rgb,vec3(.094,.11,.38),.32);',
         '  gl_FragColor=vec4(c.rgb*c.a,c.a);',
         '}'].join('\n')));
       gl.linkProgram(pg);
@@ -498,7 +498,8 @@
       gl.viewport(0, 0, cv.width, cv.height);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uM, m.x, m.y); gl.uniform1f(uH, PARTS.indexOf(cur) > 0 && cur !== 'drone' ? PARTS.indexOf(cur) : (cur === 'drone' ? 9 : 0));
-      gl.uniform1f(uS, PARTS.indexOf(sel) > 0 && sel !== 'drone' ? PARTS.indexOf(sel) : 0);
+      const ix = p => PARTS.indexOf(p) > 0 && p !== 'drone' ? PARTS.indexOf(p) : 0, ss = (sel || '').split(' ');   // 폴리우레아는 지붕, 바닥 둘 다
+      gl.uniform2f(uS, ix(ss[0]), ix(ss[1] || ''));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 

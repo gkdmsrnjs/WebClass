@@ -283,6 +283,12 @@ a.card:hover .card__more .arr { transform: translateX(6px); }
 /* =========================================================
    기술공법 및 사례
    ========================================================= */
+/* 지붕, 바닥, 폴리우레아: 같은 부위에 쓰는 공법끼리 오가는 탭 */
+.tech-tabs { display: flex; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
+.tech-tab { padding: 14px 0 16px; margin-right: 48px; margin-bottom: -1px; border-bottom: 3px solid transparent; font-size: 18px; font-weight: 500; letter-spacing: -.4px; color: var(--gray); transition: color .2s, border-color .2s; cursor: var(--cursor-brush-down); }
+.tech-tab small { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0; color: var(--gray); }
+.tech-tab:hover { color: var(--navy); }
+.tech-tab.is-on { color: var(--navy); border-bottom-color: var(--navy); }
 .tech-sec__top { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
 .tech-sec__cat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }   /* 카테고리(부위)가 맨 위, 공법명이 제목 */
 .tech-sec__cat b { padding: 5px 12px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 500; }
