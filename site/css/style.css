@@ -359,47 +359,35 @@ address { font-style: normal; }
 .tech__cta:hover .arr { transform: translateX(6px); }   /* 밑줄 대신 화살표가 살짝 밀림 */
 .tech__name { cursor: pointer; }
 
-/* ================= 시공 전후 비교 ================= */
-.ba { padding: 120px 0 112px; }
+/* ================= 시공 전후 비교 =================
+   사진 한 장(위: 시공 전 / 아래: 시공 후)을 겹쳐 두고, 세로선 왼쪽만 '시공 후'를 보여 줌 */
+.ba { padding: 120px 0 120px; }
 .ba__stage {
-  position: relative; margin-top: 66px; height: 576px; overflow: hidden; cursor: none; touch-action: none;
+  --x: 16%;                                  /* 비교선 위치 (main.js가 바꿈) */
+  position: relative; margin-top: 66px; height: 576px; overflow: hidden; cursor: ew-resize; touch-action: pan-y;
   user-select: none; outline: none;
 }
-.ba__before {
-  position: absolute; inset: 0; background-image: url(../images/beforeafter.jpg); background-size: 100% 200%;
-}
-.ba__before { background-position: 0 0; }
-.ba__paint { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ba__stage:focus-visible .ba__knob { outline: 2px solid var(--navy); outline-offset: 3px; }
+.ba__img { position: absolute; inset: 0; background-image: url(../images/beforeafter.jpg); background-size: 100% 200%; }
+.ba__img--before { background-position: 0 0; }
+.ba__img--after { background-position: 0 100%; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .ba__rain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.ba__cursor { /* 붓 크기 = 실제로 칠해지는 영역 */
-  position: absolute; left: 0; top: 0; width: var(--brush, 120px); height: var(--brush, 120px); border: 2.3px solid #fff; background: rgba(255,255,255,.07);
-  transform: translate(calc(var(--cx, 660px) - var(--brush, 120px) / 2), calc(var(--cy, 288px) - var(--brush, 120px) / 2)); pointer-events: none;
-  z-index: 2; opacity: 0; transition: opacity .2s;
+.ba__line {
+  position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; z-index: 2; pointer-events: none;
+  box-shadow: 0 0 12px rgba(0,0,0,.18);
 }
-.ba__stage:hover .ba__cursor, .ba__stage.is-down .ba__cursor { opacity: 1; }
-.ba__stage.is-down .ba__cursor { background: rgba(255,255,255,.25); }
+.ba__knob {
+  position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; border-radius: 50%; transform: translate(-50%, -50%);
+  background: #fff; color: var(--navy); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  transition: transform .3s var(--ease-out);
+}
+.ba__stage:hover .ba__knob, .ba__stage.is-down .ba__knob { transform: translate(-50%, -50%) scale(1.1); }
 .ba__chip {
   position: absolute; top: 29px; background: #fff; color: var(--black); border-radius: 999px; padding: 7px 14px; font-size: 15px; white-space: pre;
-  z-index: 3;
+  z-index: 3; pointer-events: none;
 }
 .ba__chip--left { left: var(--pad); }
 .ba__chip--right { right: var(--pad); }
-.ba__hint {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, 40px); z-index: 3; pointer-events: none;
-  background: rgba(10,10,10,.7); color: #fff; font-size: 14px; padding: 8px 14px; border-radius: 999px;
-  animation: hintFloat 1.8s ease-in-out infinite; transition: opacity .4s;
-}
-.ba__hint.is-gone { opacity: 0; }
-@keyframes hintFloat { 0%,100% { transform: translate(-50%, 40px); } 50% { transform: translate(calc(-50% + 14px), 40px); } }
-.ba__foot { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 21px; }
-.ba__status { font-size: 18.5px; }
-.ba__principle { margin-top: 6px; font-size: 15px; color: var(--gray); }
-.ba__ctrl { display: flex; align-items: center; gap: 22px; }
-.ba__step { font-family: var(--en); font-size: 18px; font-variant-numeric: tabular-nums; }
-.ba__reset { display: inline-flex; align-items: center; gap: 6px; padding: 12px; font-size: 15px; border-radius: 999px; transition: background-color .25s; }
-.ba__reset:hover { background: #f2f2f2; }
-.ba__reset:hover svg { transform: rotate(-200deg); }
-.ba__reset svg { transition: transform .6s var(--ease); }
 
 /* ================= 협약사 모집 ================= */
 .partner { border-top: 1px solid var(--line); max-width: calc(var(--max) - var(--pad) * 2); margin: 0 auto; }

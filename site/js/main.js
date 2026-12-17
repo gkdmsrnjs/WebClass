@@ -165,7 +165,7 @@
   /* ---------- 3. 무료 상담 배지 ---------- */
   const badge = $('#consultBadge');
   const contact = $('#contact');
-  const guards = () => $$('.banner, .tech__item.is-active .tech__cta, .ba__ctrl, .ba__chip--right, .partner__btns, .banner .pill, .footer__menus, .footer__bottom address');
+  const guards = () => $$('.banner, .tech__item.is-active .tech__cta, .ba__chip--right, .partner__btns, .banner .pill, .footer__menus, .footer__bottom address');
   const overlap = (a, b, pad = 16) => !(a.right + pad < b.left || a.left - pad > b.right || a.bottom + pad < b.top || a.top - pad > b.bottom);
   let badgeTick = false;
   function updateBadge() {
@@ -327,147 +327,60 @@
   }, { threshold: 0.5 }).observe($('.tech'));
   $$('a[data-tech]').forEach(a => a.addEventListener('click', () => { stopAuto(); setTech(a.dataset.tech); }));
 
-  /* ---------- 8. 시공 전후 비교: 드래그한 자리에 방수막 칠하기 ---------- */
+  /* ---------- 8. 시공 전후 비교: 세로선을 밀어서 비교 ---------- */
+  // 화면에 들어오면 첫 창문 기둥 옆(16%)에서 출발해 벽을 훑고 가운데에 멈춤.
+  // 그다음엔 마우스를 따라가거나(데스크톱) 끌어서(터치) 옮김. 키보드는 ← → 로 이동
   const stage = $('#baStage');
-  const paint = $('#baPaint');
-  const pctx = paint.getContext('2d');
-  const status = $('#baStatus');
-  const stepEl = $('#baStep');
-  const chipR = $('#baChipRight');
-  const hint = $('#baHint');
-  const MSG_START = '마우스를 드래그해 외벽 방수 시공 전후를 비교해 보세요.';
-  const MSG_DONE = '방수막 형성 체험이 완료되었습니다.';
-  const CHIP_START = '시공 전&nbsp;&nbsp;/&nbsp;&nbsp;층간 균열, 빗물 침투 흔적';
-  const GX = 72, GY = 29;                 // 칠한 면적 계산용 격자
-  const BRUSH = 120;                      // 붓(커서 네모) 크기 = 실제로 칠해지는 크기
-  stage.style.setProperty('--brush', BRUSH + 'px');
-  let grid = new Uint8Array(GX * GY), strokes = [], painting = false, last = null, done = false, fillAnim = 0;
-  const afterImg = new Image();
-  afterImg.src = 'images/beforeafter.jpg';
-  const ready = () => afterImg.complete && afterImg.naturalWidth > 0;
-
-  function sizePaint() {
-    const r = stage.getBoundingClientRect();
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    paint.width = Math.round(r.width * dpr);
-    paint.height = Math.round(r.height * dpr);
-    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    redraw();
+  const BA_START = 16;
+  let baX = BA_START, baIntro = null, baReady = false, baDown = false;
+  function setBa(x) {
+    baX = Math.min(100, Math.max(0, x));
+    stage.style.setProperty('--x', baX + '%');
+    stage.setAttribute('aria-valuenow', Math.round(baX));
   }
-  function drawAll(alpha = 1) {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const sw = afterImg.naturalWidth, sh = afterImg.naturalHeight / 2;
-    pctx.globalAlpha = alpha;
-    pctx.drawImage(afterImg, 0, sh, sw, sh, 0, 0, w, h);
-    pctx.globalAlpha = 1;
-  }
-  // 칠한 자리에 '시공 후' 사진의 같은 위치 조각을 그림
-  function stamp(fx, fy) {
-    if (!ready()) return;
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const x = fx * w - BRUSH / 2, y = fy * h - BRUSH / 2;
-    const sw = afterImg.naturalWidth, sh = afterImg.naturalHeight / 2;
-    pctx.drawImage(afterImg, (x / w) * sw, sh + (y / h) * sh, (BRUSH / w) * sw, (BRUSH / h) * sh, x, y, BRUSH, BRUSH);
-  }
-  function mark(fx, fy) {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const x0 = Math.floor((fx - BRUSH / 2 / w) * GX), x1 = Math.ceil((fx + BRUSH / 2 / w) * GX);
-    const y0 = Math.floor((fy - BRUSH / 2 / h) * GY), y1 = Math.ceil((fy + BRUSH / 2 / h) * GY);
-    for (let y = Math.max(0, y0); y < Math.min(GY, y1); y++)
-      for (let x = Math.max(0, x0); x < Math.min(GX, x1); x++) grid[y * GX + x] = 1;
-  }
-  function redraw() {
-    pctx.clearRect(0, 0, stage.clientWidth, stage.clientHeight);
-    if (!ready()) return;
-    if (done) { drawAll(); return; }
-    strokes.forEach(([fx, fy]) => stamp(fx, fy));
-  }
-  afterImg.onload = redraw;
-
-  function coverage() { let n = 0; for (let i = 0; i < grid.length; i++) n += grid[i]; return n / grid.length; }
-  function updateStep() {
-    const c = coverage();
-    // 01: 시작 / 02: 35% 이상 칠함 / 03: 70% 이상 / 04: 다 칠함
-    const step = done ? 4 : c >= 0.7 ? 3 : c >= 0.35 ? 2 : 1;
-    stepEl.textContent = `0${step} / 04`;
-    stage.setAttribute('aria-valuenow', done ? 100 : Math.round(c * 100));
-    if (!done && c >= 0.92) finish();     // 거의 다 칠하면 남은 틈을 마저 채워 완료
-  }
-  function finish() {
-    done = true;
-    stepEl.textContent = '04 / 04';
-    status.textContent = MSG_DONE;
-    chipR.textContent = '방수막 형성 완료';
-    stage.setAttribute('aria-valuenow', 100);
+  const pctAt = e => { const r = stage.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+  function playIntro() {
+    // 16% → 78% → 50%: 한 번 쭉 훑어서 차이를 보여 준 뒤 가운데에 정착
+    const keys = [[0, BA_START], [1500, 78], [2400, 50]];
+    const ease = t => 1 - Math.pow(1 - t, 3);
     const t0 = performance.now();
-    cancelAnimationFrame(fillAnim);
     const step = now => {
-      if (!done) return;
-      const k = Math.min(1, (now - t0) / 500);
-      drawAll(k);
-      if (k < 1) fillAnim = requestAnimationFrame(step);
+      const t = now - t0;
+      let i = 1; while (i < keys.length - 1 && t > keys[i][0]) i++;
+      const [ta, xa] = keys[i - 1], [tb, xb] = keys[i];
+      const k = Math.min(1, Math.max(0, (t - ta) / (tb - ta)));
+      setBa(xa + (xb - xa) * ease(k));
+      if (t < keys[keys.length - 1][0]) baIntro = requestAnimationFrame(step);
+      else { baIntro = null; baReady = true; }
     };
-    fillAnim = requestAnimationFrame(step);
+    baIntro = requestAnimationFrame(step);
   }
-  function paintAt(fx, fy) {
-    if (done) return;
-    fx = Math.min(1, Math.max(0, fx)); fy = Math.min(1, Math.max(0, fy));
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const pts = [];
-    if (last) {   // 빠르게 움직여도 빈틈이 없도록 이전 점과의 사이를 촘촘히 채움
-      const n = Math.max(1, Math.ceil(Math.hypot((fx - last[0]) * w, (fy - last[1]) * h) / (BRUSH / 4)));
-      for (let i = 1; i <= n; i++) pts.push([last[0] + (fx - last[0]) * i / n, last[1] + (fy - last[1]) * i / n]);
-    } else pts.push([fx, fy]);
-    pts.forEach(([x, y]) => { strokes.push([x, y]); stamp(x, y); mark(x, y); });
-    last = [fx, fy];
-    updateStep();
+  const stopIntro = () => { if (baIntro) cancelAnimationFrame(baIntro); baIntro = null; baReady = true; };
+  setBa(BA_START);
+  if (reduce) { setBa(50); baReady = true; }
+  else {
+    const baIO = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { baIO.disconnect(); setTimeout(playIntro, 300); }
+    }, { threshold: 0.55 });
+    baIO.observe(stage);
   }
-  function pos(e) {
-    const r = stage.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    stage.style.setProperty('--cx', x + 'px');
-    stage.style.setProperty('--cy', y + 'px');
-    return [x / r.width, y / r.height];
-  }
-  stage.addEventListener('pointermove', e => { const p = pos(e); if (painting) paintAt(...p); });
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' ? baReady || baDown : baDown) setBa(pctAt(e));
+  });
   stage.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
-    painting = true; last = null;
-    stage.classList.add('is-down');
-    stage.setPointerCapture(e.pointerId);
-    hint.classList.add('is-gone');
-    paintAt(...pos(e));
+    stopIntro(); baDown = true; stage.classList.add('is-down');
+    stage.setPointerCapture(e.pointerId); setBa(pctAt(e));
   });
-  const stopPaint = () => { painting = false; last = null; stage.classList.remove('is-down'); };
-  stage.addEventListener('pointerup', stopPaint);
-  stage.addEventListener('pointercancel', stopPaint);
-  stage.addEventListener('lostpointercapture', stopPaint);
-  let kx = 0.06, ky = 0.5;
+  const baUp = () => { baDown = false; stage.classList.remove('is-down'); };
+  stage.addEventListener('pointerup', baUp);
+  stage.addEventListener('pointercancel', baUp);
   stage.addEventListener('keydown', e => {
-    const d = { ArrowRight: [0.04, 0], ArrowLeft: [-0.04, 0], ArrowDown: [0, 0.1], ArrowUp: [0, -0.1] }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    hint.classList.add('is-gone');
-    last = [kx, ky];
-    kx = Math.min(1, Math.max(0, kx + d[0])); ky = Math.min(1, Math.max(0, ky + d[1]));
-    paintAt(kx, ky);
-    last = null;
+    const d = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key];
+    if (d === undefined) return;
+    e.preventDefault(); stopIntro(); setBa(baX + d);
   });
-  $('#baReset').addEventListener('click', () => {
-    cancelAnimationFrame(fillAnim);
-    grid = new Uint8Array(GX * GY); strokes = []; done = false; last = null; painting = false; kx = 0.06; ky = 0.5;
-    stage.classList.remove('is-down');
-    redraw();
-    stepEl.textContent = '01 / 04';
-    status.textContent = MSG_START;
-    chipR.innerHTML = CHIP_START;
-    stage.setAttribute('aria-valuenow', 0);
-    hint.classList.remove('is-gone');
-  });
-  sizePaint();
-  addEventListener('resize', sizePaint);
 
-  // 빗줄기: 칠하지 않은 곳은 흐리게 스며들고, 칠한 곳은 밝게 흘러내림
+  // 빗줄기: 선 왼쪽(시공 후)은 밝게 흘러내리고, 오른쪽(시공 전)은 흐리게 스며듦
   const canvas = $('#baRain');
   const ctx = canvas.getContext('2d');
   let drops = [], rainOn = false;
@@ -480,13 +393,11 @@
   }
   function rain() {
     if (!rainOn) return;
-    const w = canvas.width, h = canvas.height;
+    const w = canvas.width, h = canvas.height, edge = w * baX / 100;
     ctx.clearRect(0, 0, w, h);
     ctx.lineWidth = 1;
     drops.forEach(d => {
-      const gx = Math.min(GX - 1, Math.max(0, Math.floor(d.x / w * GX)));
-      const gy = Math.min(GY - 1, Math.max(0, Math.floor(d.y / h * GY)));
-      ctx.strokeStyle = (done || grid[gy * GX + gx]) ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.28)';
+      ctx.strokeStyle = d.x < edge ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.28)';
       ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 1.5, d.y + d.l); ctx.stroke();
       d.y += d.v; d.x -= 0.3;
       if (d.y > h) { d.y = -d.l; d.x = Math.random() * w; }
